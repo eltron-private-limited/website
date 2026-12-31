@@ -3,246 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel - ELTRON PRIVATE Ltd.</title>
+  <title>ELTRON PRIVATE Ltd. — Admin</title>
   <style>
-    :root { --bg:#0f172a; --card:#ffffff; --text:#0f172a; --muted:#64748b; --accent:#d97706; --primary:#1e293b; --border:#cbd5e1; --danger:#dc2626; --success:#16a34a; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f1f5f9; color:var(--text); }
-    header { background:var(--bg); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:30; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; }
-    .brand img { height:34px; background:#fff; padding:3px 6px; border-radius:6px; }
-    .container { max-width:960px; margin:24px auto; padding:0 16px 60px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
-    .login-box { max-width:400px; margin:60px auto; }
-    h2, h3 { margin-top:0; color:var(--primary); }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-    label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#334155; }
-    input, textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; margin-bottom:14px; }
-    input:focus, textarea:focus { outline:none; border-color:var(--accent); }
-    textarea { min-height:90px; resize:vertical; }
-    .btn { background:var(--primary); color:#fff; border:none; padding:10px 18px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
-    .btn:hover { opacity:.92; }
-    .btn-accent { background:var(--accent); }
-    .btn-success { background:var(--success); font-size:15px; padding:12px 24px; }
-    .btn-danger { background:var(--danger); padding:6px 12px; font-size:12px; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; border-bottom:2px solid #e2e8f0; padding-bottom:10px; }
-    .tab-btn { background:#e2e8f0; color:var(--text); border:none; padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
-    .tab-btn.active { background:var(--bg); color:#fff; }
-    .tab-panel { display:none; }
-    .tab-panel.active { display:block; }
-    .item-box { border:1px solid #e2e8f0; background:#f8fafc; padding:16px; border-radius:10px; margin-bottom:14px; position:relative; }
-    .preview-img { width:80px; height:80px; object-fit:contain; border-radius:8px; border:1px solid var(--border); display:block; margin-bottom:10px; background:#fff; padding:4px; }
-    .status-bar { position:fixed; bottom:16px; right:16px; background:var(--bg); color:#fff; padding:12px 20px; border-radius:10px; font-size:14px; display:none; z-index:50; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-    .hidden { display:none !important; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f1f5f9; color:#0f172a; }
+    header { background:#0b1220; color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .btn { border:none; border-radius:8px; padding:9px 14px; cursor:pointer; font-weight:600; font-size:14px; }
+    .btn-primary { background:#d97706; color:#fff; }
+    .btn-dark { background:#1e293b; color:#fff; text-decoration:none; display:inline-block; }
+    .btn-danger { background:#dc2626; color:#fff; }
+    .btn-soft { background:#e2e8f0; color:#0f172a; }
+    main { max-width:1040px; margin:20px auto; padding:0 16px 64px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tab-btn { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600; }
+    .tab-btn.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .panel { display:none; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
+    .panel.active { display:block; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+    input, textarea, select { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box; }
+    textarea { min-height:84px; }
+    .item-card { border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-top:12px; background:#f8fafc; }
+    .sticky-save { position:sticky; bottom:12px; background:#0f172a; color:#fff; padding:12px 16px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap; }
+    #loginBox { max-width:400px; margin:60px auto; background:#fff; padding:24px; border-radius:14px; border:1px solid #e2e8f0; }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="brand">
-      <img id="adminHeaderLogo" src="assets/logo.png" alt="ELTRON" onerror="this.style.display='none'" />
-      <span>ELTRON PRIVATE Ltd. — Admin Control</span>
-    </div>
-    <div id="headerActions" class="hidden" style="display:flex;gap:10px;align-items:center;">
-      <a href="index.html" target="_blank" class="btn" style="text-decoration:none;background:#334155;">পাবলিক সাইট দেখুন ↗</a>
-      <button id="logoutBtn" class="btn btn-danger" style="padding:9px 14px;font-size:13px;">লগআউট</button>
+    <strong>ELTRON PRIVATE Ltd. — Admin</strong>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a class="btn btn-dark" href="./" target="_blank">পাবলিক সাইট ↗</a>
+      <button id="btnLogout" class="btn btn-danger" style="display:none;">লগআউট</button>
     </div>
   </header>
 
-  <div id="loginSection" class="container">
-    <div class="card login-box">
-      <h2 style="text-align:center;">অ্যাডমিন লগইন</h2>
-      <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px;">শুধুমাত্র অনুমোদিত অ্যাডমিনদের জন্য</p>
-      <form id="loginForm">
-        <label>অ্যাডমিন ইমেইল</label>
-        <input type="email" id="loginEmail" required placeholder="admin@eltron.com" />
-        <label>পাসওয়ার্ড</label>
-        <input type="password" id="loginPassword" required placeholder="••••••••" />
-        <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;">লগইন করুন</button>
-      </form>
-      <p id="loginError" style="color:var(--danger);font-size:13px;margin-top:12px;text-align:center;"></p>
-    </div>
+  <div id="loginBox">
+    <h2 style="margin-top:0;">অ্যাডমিন লগইন</h2>
+    <label>ইমেইল</label><input id="loginEmail" type="email" />
+    <label>পাসওয়ার্ড</label><input id="loginPass" type="password" />
+    <button id="btnLogin" class="btn btn-primary" style="width:100%;margin-top:14px;">লগইন</button>
+    <div id="loginMsg" style="color:#dc2626;margin-top:8px;font-size:13px;"></div>
   </div>
 
-  <div id="dashboardSection" class="container hidden">
+  <main id="adminApp" style="display:none;">
     <div class="tabs">
-      <button class="tab-btn active" data-tab="general">১. কোম্পানি ও লোগো</button>
-      <button class="tab-btn" data-tab="leadership">২. চেয়ারম্যান ও বাণী</button>
-      <button class="tab-btn" data-tab="directors">৩. ডিরেক্টরস তালিকা</button>
-      <button class="tab-btn" data-tab="plans">৪. মিশন, ভিশন ও পরিকল্পনা</button>
-      <button class="tab-btn" data-tab="products">৫. পণ্য ও কার্যক্রম</button>
+      <button class="tab-btn active" data-tab="home">হোম পেজ সেটিংস</button>
+      <button class="tab-btn" data-tab="about">এবাউট সেটিংস</button>
+      <button class="tab-btn" data-tab="directors">ডিরেক্টরস সেটিংস</button>
+      <button class="tab-btn" data-tab="plans">মিশন ও ভিশন সেটিংস</button>
+      <button class="tab-btn" data-tab="products">পণ্য ও কার্যক্রম সেটিংস</button>
     </div>
 
-    <div id="tab-general" class="tab-panel active card">
-      <h3>লোগো, সাধারণ তথ্য ও কোম্পানি সম্পর্কে (About)</h3>
+    <section id="tab-home" class="panel active">
+      <h3>হোম পেজ সেটিংস</h3>
       <div class="grid-2">
-        <div>
-          <label>নতুন লোগো আপলোড (ভবিষ্যতে যেকোনো সময় বদলানো যাবে)</label>
-          <input type="file" id="logoFileInput" accept="image/*" />
-          <img id="logoPreview" src="assets/logo.png" class="preview-img" alt="Logo preview" />
-        </div>
-        <div>
-          <label>অথবা লোগোর ইমেজ URL (ঐচ্ছিক)</label>
-          <input type="text" id="logoUrlInput" placeholder="https://... অথবা assets/logo.png" />
-          <button type="button" id="clearLogoBtn" class="btn btn-danger">লোগো রিসেট (Fallback)</button>
-        </div>
+        <div><label>কোম্পানির নাম (বাংলা)</label><input id="companyName_bn" /></div>
+        <div><label>Company Name (English)</label><input id="companyName_en" /></div>
+        <div><label>ট্যাগলাইন (বাংলা)</label><input id="companyTag_bn" /></div>
+        <div><label>Tagline (English)</label><input id="companyTag_en" /></div>
       </div>
       <div class="grid-2">
-        <div>
-          <label>কোম্পানির নাম (বাংলা)</label>
-          <input type="text" id="companyName_bn" />
-        </div>
-        <div>
-          <label>Company Name (English)</label>
-          <input type="text" id="companyName_en" />
-        </div>
+        <div><label>লোগো আপলোড</label><input id="logoFile" type="file" accept="image/*" /><input id="logo" placeholder="URL বা assets/logo.png" style="margin-top:6px;" /></div>
+        <div><label>ফুল-স্ক্রিন ওয়ালপেপার / ব্যাকগ্রাউন্ড আপলোড</label><input id="wallFile" type="file" accept="image/*" /><input id="wallpaper" placeholder="URL বা data:image/..." style="margin-top:6px;" /></div>
       </div>
       <div class="grid-2">
-        <div>
-          <label>ট্যাগলাইন (বাংলা)</label>
-          <input type="text" id="companyTag_bn" />
-        </div>
-        <div>
-          <label>Tagline (English)</label>
-          <input type="text" id="companyTag_en" />
-        </div>
+        <div><label>সংক্ষিপ্ত বিবরণ (বাংলা)</label><textarea id="heroDesc_bn"></textarea></div>
+        <div><label>Short Summary (English)</label><textarea id="heroDesc_en"></textarea></div>
+        <div><label>বিস্তারিত বর্ণনা (বাংলা)</label><textarea id="heroDetail_bn"></textarea></div>
+        <div><label>Detailed Overview (English)</label><textarea id="heroDetail_en"></textarea></div>
       </div>
-      <div class="grid-2">
-        <div>
-          <label>হোম পেজ সংক্ষিপ্ত বিবরণ (বাংলা)</label>
-          <textarea id="heroDesc_bn"></textarea>
-        </div>
-        <div>
-          <label>Home Page Short Intro (English)</label>
-          <textarea id="heroDesc_en"></textarea>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>কোম্পানি সম্পর্কে বিস্তারিত - About (বাংলা)</label>
-          <textarea id="about_bn" style="min-height:130px;"></textarea>
-        </div>
-        <div>
-          <label>About Company Details (English)</label>
-          <textarea id="about_en" style="min-height:130px;"></textarea>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>ফুটার লেখা (বাংলা)</label>
-          <input type="text" id="footerText_bn" />
-        </div>
-        <div>
-          <label>Footer Text (English)</label>
-          <input type="text" id="footerText_en" />
-        </div>
-      </div>
-    </div>
 
-    <div id="tab-leadership" class="tab-panel card">
-      <h3>চেয়ারম্যান, ম্যানেজিং ডিরেক্টর ও চেয়ারম্যানের বাণী</h3>
+      <hr style="margin:20px 0;" />
+      <h4>সাইকেল / কম্বাইন সেকশন সেটিংস</h4>
       <div class="grid-2">
+        <div><label>সাইকেল শিরোনাম (বাংলা)</label><input id="cycleTitle_bn" /></div>
+        <div><label>Cycle Title (English)</label><input id="cycleTitle_en" /></div>
+        <div><label>সাবটাইটেল (বাংলা)</label><input id="cycleSub_bn" /></div>
+        <div><label>Subtitle (English)</label><input id="cycleSub_en" /></div>
         <div>
-          <label>চেয়ারম্যানের নাম (বাংলা)</label>
-          <input type="text" id="chairmanName_bn" />
+          <label>লেআউট ধরণ</label>
+          <select id="cycleLayout">
+            <option value="grid">গ্রিড + কার্ড</option>
+            <option value="circle">সার্কেল ফ্লো + কার্ড</option>
+            <option value="vertical">লম্বালম্বি (Vertical)</option>
+          </select>
         </div>
-        <div>
-          <label>Chairman Name (English)</label>
-          <input type="text" id="chairmanName_en" />
-        </div>
+        <div><label>কম্বাইন ছবি আপলোড</label><input id="combinedFile" type="file" accept="image/*" /><input id="combinedPhoto" placeholder="URL" style="margin-top:6px;" /></div>
       </div>
-      <div class="grid-2">
-        <div>
-          <label>ম্যানেজিং ডিরেক্টরের নাম (বাংলা)</label>
-          <input type="text" id="mdName_bn" />
-        </div>
-        <div>
-          <label>Managing Director Name (English)</label>
-          <input type="text" id="mdName_en" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>চেয়ারম্যানের বাণী (বাংলা)</label>
-          <textarea id="chairmanMsg_bn" style="min-height:130px;"></textarea>
-        </div>
-        <div>
-          <label>Chairman's Message (English)</label>
-          <textarea id="chairmanMsg_en" style="min-height:130px;"></textarea>
-        </div>
-      </div>
-    </div>
+      <button id="btnAddCycle" class="btn btn-soft" style="margin-top:10px;">+ সাইকেল/কার্ড ধাপ যোগ করুন</button>
+      <div id="cycleList"></div>
+    </section>
 
-    <div id="tab-directors" class="tab-panel card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-        <h3 style="margin:0;">ডিরেক্টরস তালিকা (চাইলে খালি রাখতে পারেন)</h3>
-        <button type="button" id="addDirectorBtn" class="btn btn-accent">+ নতুন ডিরেক্টর যোগ করুন</button>
+    <section id="tab-about" class="panel">
+      <h3>এবাউট সেটিংস</h3>
+      <div class="grid-2">
+        <div><label>কোম্পানির পরিচিতি (বাংলা)</label><textarea id="about_bn"></textarea></div>
+        <div><label>About Company (English)</label><textarea id="about_en"></textarea></div>
+        <div><label>ঠিকানা (বাংলা)</label><input id="address_bn" /></div>
+        <div><label>Address (English)</label><input id="address_en" /></div>
       </div>
-      <div id="directorsContainer"></div>
-    </div>
+      <label>মোবাইল / যোগাযোগ নম্বর</label><input id="phone" />
 
-    <div id="tab-plans" class="tab-panel card">
-      <h3>মিশন, ভিশন ও পরিকল্পনা</h3>
+      <h4 style="margin-top:18px;">কার্যক্রম এলাকা (যেমন: চট্টগ্রাম, ঢাকা)</h4>
+      <button id="btnAddArea" class="btn btn-soft">+ এলাকা যোগ করুন</button>
+      <div id="areaList"></div>
+
+      <h4 style="margin-top:18px;">ব্যবসা ও পণ্যসমূহের তালিকা</h4>
+      <button id="btnAddBiz" class="btn btn-soft">+ ব্যবসার খাত যোগ করুন</button>
+      <div id="bizList"></div>
+    </section>
+
+    <section id="tab-directors" class="panel">
+      <h3>ডিরেক্টরস সেটিংস (পদবি ও বাণী ডাইনামিক)</h3>
+      <button id="btnAddDir" class="btn btn-soft">+ সদস্য / বাণী যোগ করুন</button>
+      <div id="dirList"></div>
+    </section>
+
+    <section id="tab-plans" class="panel">
+      <h3>মিশন ও ভিশন সেটিংস</h3>
       <div class="grid-2">
-        <div>
-          <label>মিশন (বাংলা)</label>
-          <textarea id="mission_bn"></textarea>
-        </div>
-        <div>
-          <label>Mission (English)</label>
-          <textarea id="mission_en"></textarea>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>ভিশন (বাংলা)</label>
-          <textarea id="vision_bn"></textarea>
-        </div>
-        <div>
-          <label>Vision (English)</label>
-          <textarea id="vision_en"></textarea>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>বর্তমান পরিকল্পনা (বাংলা)</label>
-          <textarea id="currentPlan_bn"></textarea>
-        </div>
-        <div>
-          <label>Current Plans (English)</label>
-          <textarea id="currentPlan_en"></textarea>
-        </div>
+        <div><label>মিশন (বাংলা)</label><textarea id="mission_bn"></textarea></div>
+        <div><label>Mission (English)</label><textarea id="mission_en"></textarea></div>
+        <div><label>ভিশন (বাংলা)</label><textarea id="vision_bn"></textarea></div>
+        <div><label>Vision (English)</label><textarea id="vision_en"></textarea></div>
+        <div><label>বর্তমান পরিকল্পনা (বাংলা)</label><textarea id="currentPlan_bn"></textarea></div>
+        <div><label>Current Plans (English)</label><textarea id="currentPlan_en"></textarea></div>
+        <div><label>ভবিষ্যৎ পরিকল্পনা (বাংলা)</label><textarea id="futurePlan_bn"></textarea></div>
+        <div><label>Future Plans (English)</label><textarea id="futurePlan_en"></textarea></div>
       </div>
       <div class="grid-2">
-        <div>
-          <label>ভবিষ্যৎ পরিকল্পনা (বাংলা)</label>
-          <textarea id="futurePlan_bn"></textarea>
-        </div>
-        <div>
-          <label>Future Plans (English)</label>
-          <textarea id="futurePlan_en"></textarea>
-        </div>
+        <div><label>ফুটার (বাংলা)</label><input id="footerText_bn" /></div>
+        <div><label>Footer (English)</label><input id="footerText_en" /></div>
       </div>
-    </div>
+    </section>
 
-    <div id="tab-products" class="tab-panel card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-        <h3 style="margin:0;">পণ্য ও কার্যক্রমসমূহ</h3>
-        <button type="button" id="addProductBtn" class="btn btn-accent">+ নতুন পণ্য যোগ করুন</button>
-      </div>
-      <div id="productsContainer"></div>
-    </div>
+    <section id="tab-products" class="panel">
+      <h3>পণ্য ও কার্যক্রম সেটিংস</h3>
+      <button id="btnAddProd" class="btn btn-soft">+ পণ্য যোগ করুন</button>
+      <div id="prodList"></div>
+    </section>
 
-    <div style="text-align:right;margin-top:20px;">
-      <button id="saveAllBtn" class="btn btn-success">সব তথ্য সেভ ও পাবলিশ করুন</button>
+    <div class="sticky-save">
+      <span id="saveStatus">প্রস্তুত</span>
+      <button id="btnSaveAll" class="btn btn-primary">সব তথ্য সেভ ও পাবলিশ করুন</button>
     </div>
-  </div>
-
-  <div id="statusToast" class="status-bar"></div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -260,46 +168,21 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    const textFields = [
-      "companyName_bn", "companyName_en", "companyTag_bn", "companyTag_en",
-      "heroDesc_bn", "heroDesc_en", "footerText_bn", "footerText_en",
-      "about_bn", "about_en", "chairmanName_bn", "chairmanName_en",
-      "mdName_bn", "mdName_en", "chairmanMsg_bn", "chairmanMsg_en",
-      "mission_bn", "mission_en", "vision_bn", "vision_en",
-      "currentPlan_bn", "currentPlan_en", "futurePlan_bn", "futurePlan_en"
-    ];
+    let state = { businessAreas: [], businessLines: [], cycleItems: [], directors: [], products: [] };
+    const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {}).filter(Boolean);
 
-    let logoValue = "";
-    let directors = [];
-    let products = [];
-
-    function notify(msg, isError = false) {
-      const toast = document.getElementById("statusToast");
-      toast.textContent = msg;
-      toast.style.background = isError ? "#dc2626" : "#16a34a";
-      toast.style.display = "block";
-      setTimeout(() => { toast.style.display = "none"; }, 3500);
-    }
-
-    function applyLogoPreview(val) {
-      const src = (val || "").trim() || "assets/logo.png";
-      document.getElementById("logoPreview").src = src;
-      document.getElementById("adminHeaderLogo").src = src;
-    }
-
-    function compressImage(file, maxWidth = 500, mime = "image/png") {
+    function compressImage(file, maxW = 900, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
             const canvas = document.createElement("canvas");
-            const scale = Math.min(1, maxWidth / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(mime === "image/png" ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.78));
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.src = e.target.result;
         };
@@ -307,175 +190,201 @@
       });
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    function bindFile(fileId, inputId, maxW = 900) {
+      document.getElementById(fileId).addEventListener("change", async (e) => {
+        if (e.target.files?.[0]) document.getElementById(inputId).value = await compressImage(e.target.files[0], maxW);
       });
-    });
-
-    document.getElementById("logoFileInput").addEventListener("change", async (e) => {
-      if (e.target.files && e.target.files[0]) {
-        logoValue = await compressImage(e.target.files[0], 420, "image/png");
-        document.getElementById("logoUrlInput").value = "";
-        applyLogoPreview(logoValue);
-      }
-    });
-
-    document.getElementById("logoUrlInput").addEventListener("input", (e) => {
-      logoValue = e.target.value.trim();
-      applyLogoPreview(logoValue);
-    });
-
-    document.getElementById("clearLogoBtn").addEventListener("click", () => {
-      logoValue = "";
-      document.getElementById("logoFileInput").value = "";
-      document.getElementById("logoUrlInput").value = "";
-      applyLogoPreview("");
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        document.getElementById("loginSection").classList.add("hidden");
-        document.getElementById("dashboardSection").classList.remove("hidden");
-        document.getElementById("headerActions").classList.remove("hidden");
-        await loadExistingData();
-      } else {
-        document.getElementById("loginSection").classList.remove("hidden");
-        document.getElementById("dashboardSection").classList.add("hidden");
-        document.getElementById("headerActions").classList.add("hidden");
-      }
-    });
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim();
-      const pass = document.getElementById("loginPassword").value;
-      document.getElementById("loginError").textContent = "";
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        notify("সফলভাবে লগইন হয়েছে!");
-      } catch (err) {
-        document.getElementById("loginError").textContent = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।";
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    async function loadExistingData() {
-      try {
-        const snap = await get(ref(db, "eltron_website"));
-        if (snap.exists()) {
-          const data = snap.val();
-          textFields.forEach(id => {
-            if (document.getElementById(id)) document.getElementById(id).value = data[id] || "";
-          });
-          logoValue = data.logo || "";
-          if (logoValue && !logoValue.startsWith("data:")) {
-            document.getElementById("logoUrlInput").value = logoValue;
-          }
-          applyLogoPreview(logoValue);
-          directors = Array.isArray(data.directors) ? data.directors : Object.values(data.directors || {});
-          products = Array.isArray(data.products) ? data.products : Object.values(data.products || {});
-        }
-        renderDirectors();
-        renderProducts();
-      } catch (err) {
-        notify("ডেটা লোড করতে সমস্যা হয়েছে: " + err.message, true);
-      }
     }
+    bindFile("logoFile", "logo", 400);
+    bindFile("wallFile", "wallpaper", 1280);
+    bindFile("combinedFile", "combinedPhoto", 1100);
 
-    function renderDirectors() {
-      const box = document.getElementById("directorsContainer");
-      if (!directors.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:14px;">কোনো ডিরেক্টর যুক্ত নেই। চাইলে "+ নতুন ডিরেক্টর যোগ করুন" বাটনে ক্লিক করুন অথবা খালি রাখুন।</p>`;
-        return;
-      }
-      box.innerHTML = directors.map((d, i) => `
-        <div class="item-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong>ডিরেক্টর #${i + 1}</strong>
-            <button type="button" class="btn btn-danger" onclick="removeDirector(${i})">মুছে ফেলুন</button>
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("tab-" + b.dataset.tab).classList.add("active");
+    }));
+
+    function renderDynamicLists() {
+      const areaBox = document.getElementById("areaList");
+      areaBox.innerHTML = state.businessAreas.map((a, i) => `
+        <div class="item-card grid-2">
+          <input value="${a.name_bn || ""}" placeholder="এলাকা (বাংলা)" data-a="${i}" data-k="name_bn" />
+          <div style="display:flex;gap:8px;">
+            <input value="${a.name_en || ""}" placeholder="Area (English)" data-a="${i}" data-k="name_en" />
+            <button class="btn btn-danger" data-dela="${i}">✕</button>
           </div>
-          ${d.photo ? `<img src="${d.photo}" class="preview-img" />` : ""}
-          <label>ছবি আপলোড (ঐচ্ছিক)</label>
-          <input type="file" accept="image/*" onchange="uploadDirPhoto(${i}, this)" />
+        </div>
+      `).join("");
+      areaBox.querySelectorAll("input").forEach(inp => inp.oninput = () => state.businessAreas[inp.dataset.a][inp.dataset.k] = inp.value);
+      areaBox.querySelectorAll("[data-dela]").forEach(b => b.onclick = () => { state.businessAreas.splice(b.dataset.dela, 1); renderDynamicLists(); });
+
+      const bizBox = document.getElementById("bizList");
+      bizBox.innerHTML = state.businessLines.map((b, i) => `
+        <div class="item-card">
           <div class="grid-2">
-            <div>
-              <label>নাম (বাংলা / English)</label>
-              <input type="text" value="${d.name || ""}" oninput="directors[${i}].name = this.value" placeholder="ডিরেক্টরের নাম" />
-            </div>
-            <div>
-              <label>পদবি (Role)</label>
-              <input type="text" value="${d.role || ""}" oninput="directors[${i}].role = this.value" placeholder="যেমন: Director / পরিচালক" />
-            </div>
+            <input value="${b.title_bn || ""}" placeholder="খাতের নাম (বাংলা)" data-b="${i}" data-k="title_bn" />
+            <input value="${b.title_en || ""}" placeholder="Sector (English)" data-b="${i}" data-k="title_en" />
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <textarea placeholder="বিস্তারিত (বাংলা)" data-b="${i}" data-k="desc_bn">${b.desc_bn || ""}</textarea>
+            <textarea placeholder="Details (English)" data-b="${i}" data-k="desc_en">${b.desc_en || ""}</textarea>
+          </div>
+          <button class="btn btn-danger" style="margin-top:8px;" data-delb="${i}">মুছুন</button>
+        </div>
+      `).join("");
+      bizBox.querySelectorAll("[data-b]").forEach(el => el.oninput = () => state.businessLines[el.dataset.b][el.dataset.k] = el.value);
+      bizBox.querySelectorAll("[data-delb]").forEach(b => b.onclick = () => { state.businessLines.splice(b.dataset.delb, 1); renderDynamicLists(); });
+
+      const cycBox = document.getElementById("cycleList");
+      cycBox.innerHTML = state.cycleItems.map((c, i) => `
+        <div class="item-card">
+          <div class="grid-2">
+            <input value="${c.step || i + 1}" placeholder="ধাপ নম্বর" data-c="${i}" data-k="step" />
+            <input value="${c.order || i + 1}" type="number" placeholder="ক্রম (Order)" data-c="${i}" data-k="order" />
+            <input value="${c.title_bn || ""}" placeholder="শিরোনাম (বাংলা)" data-c="${i}" data-k="title_bn" />
+            <input value="${c.title_en || ""}" placeholder="Title (English)" data-c="${i}" data-k="title_en" />
+            <input value="${c.purpose_bn || ""}" placeholder="উদ্দেশ্য (বাংলা)" data-c="${i}" data-k="purpose_bn" />
+            <input value="${c.purpose_en || ""}" placeholder="Purpose (English)" data-c="${i}" data-k="purpose_en" />
+            <input value="${c.benefits_bn || ""}" placeholder="সুবিধা (বাংলা)" data-c="${i}" data-k="benefits_bn" />
+            <input value="${c.benefits_en || ""}" placeholder="Benefits (English)" data-c="${i}" data-k="benefits_en" />
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <textarea placeholder="বিস্তারিত (বাংলা)" data-c="${i}" data-k="desc_bn">${c.desc_bn || ""}</textarea>
+            <textarea placeholder="Details (English)" data-c="${i}" data-k="desc_en">${c.desc_en || ""}</textarea>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <input type="file" accept="image/*" data-cfile="${i}" />
+            <input value="${c.photo || ""}" placeholder="ছবির URL" data-c="${i}" data-k="photo" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <label style="margin:0;"><input type="checkbox" ${c.visible !== false ? "checked" : ""} data-cvis="${i}" style="width:auto;" /> দৃশ্যমান</label>
+            <button class="btn btn-danger" data-delc="${i}">মুছুন</button>
           </div>
         </div>
       `).join("");
-    }
-
-    window.removeDirector = (i) => { directors.splice(i, 1); renderDirectors(); };
-    window.uploadDirPhoto = async (i, input) => {
-      if (input.files && input.files[0]) {
-        directors[i].photo = await compressImage(input.files[0], 400, "image/jpeg");
-        renderDirectors();
-      }
-    };
-    document.getElementById("addDirectorBtn").addEventListener("click", () => {
-      directors.push({ name: "", role: "", photo: "" });
-      renderDirectors();
-    });
-
-    function renderProducts() {
-      const box = document.getElementById("productsContainer");
-      if (!products.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:14px;">কোনো পণ্য যুক্ত নেই। "+ নতুন পণ্য যোগ করুন" বাটনে ক্লিক করে পণ্য যোগ করুন।</p>`;
-        return;
-      }
-      box.innerHTML = products.map((p, i) => `
-        <div class="item-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong>পণ্য / কার্যক্রম #${i + 1}</strong>
-            <button type="button" class="btn btn-danger" onclick="removeProduct(${i})">মুছে ফেলুন</button>
-          </div>
-          ${p.photo ? `<img src="${p.photo}" class="preview-img" />` : ""}
-          <label>পণ্যের ছবি আপলোড</label>
-          <input type="file" accept="image/*" onchange="uploadProdPhoto(${i}, this)" />
-          <label>পণ্যের নাম</label>
-          <input type="text" value="${p.name || ""}" oninput="products[${i}].name = this.value" placeholder="পণ্যের নাম লিখুন" />
-          <label>পণ্যের বিবরণ</label>
-          <textarea oninput="products[${i}].desc = this.value" placeholder="পণ্যের বিস্তারিত তথ্য লিখুন">${p.desc || ""}</textarea>
-        </div>
-      `).join("");
-    }
-
-    window.removeProduct = (i) => { products.splice(i, 1); renderProducts(); };
-    window.uploadProdPhoto = async (i, input) => {
-      if (input.files && input.files[0]) {
-        products[i].photo = await compressImage(input.files[0], 600, "image/jpeg");
-        renderProducts();
-      }
-    };
-    document.getElementById("addProductBtn").addEventListener("click", () => {
-      products.push({ name: "", desc: "", photo: "" });
-      renderProducts();
-    });
-
-    document.getElementById("saveAllBtn").addEventListener("click", async () => {
-      const urlInput = document.getElementById("logoUrlInput").value.trim();
-      if (urlInput) logoValue = urlInput;
-      const payload = { logo: logoValue, directors, products, updatedAt: Date.now() };
-      textFields.forEach(id => {
-        payload[id] = document.getElementById(id).value.trim();
+      cycBox.querySelectorAll("[data-c]").forEach(el => el.oninput = () => state.cycleItems[el.dataset.c][el.dataset.k] = el.value);
+      cycBox.querySelectorAll("[data-cvis]").forEach(el => el.onchange = () => state.cycleItems[el.dataset.cvis].visible = el.checked);
+      cycBox.querySelectorAll("[data-cfile]").forEach(el => el.onchange = async (e) => {
+        if (e.target.files?.[0]) { state.cycleItems[el.dataset.cfile].photo = await compressImage(e.target.files[0], 900); renderDynamicLists(); }
       });
-      try {
-        await set(ref(db, "eltron_website"), payload);
-        notify("সফলভাবে সেভ হয়েছে! পাবলিক ওয়েবসাইটে এখন নতুন তথ্য দেখা যাবে।");
-      } catch (err) {
-        notify("সেভ করা যায়নি (Permission বা নেটওয়ার্ক সমস্যা): " + err.message, true);
-      }
+      cycBox.querySelectorAll("[data-delc]").forEach(b => b.onclick = () => { state.cycleItems.splice(b.dataset.delc, 1); renderDynamicLists(); });
+
+      const dirBox = document.getElementById("dirList");
+      dirBox.innerHTML = state.directors.map((d, i) => `
+        <div class="item-card">
+          <div class="grid-2">
+            <input value="${d.order || i + 1}" type="number" placeholder="ক্রম" data-d="${i}" data-k="order" />
+            <input value="${d.role_bn || d.role || ""}" placeholder="পদবি (যেকোনো পদবি: চেয়ারম্যান/MD/CFO/পরামর্শদাতা)" data-d="${i}" data-k="role_bn" />
+            <input value="${d.name_bn || d.name || ""}" placeholder="নাম (বাংলা)" data-d="${i}" data-k="name_bn" />
+            <input value="${d.name_en || ""}" placeholder="Name (English)" data-d="${i}" data-k="name_en" />
+            <input value="${d.messageTitle_bn || ""}" placeholder="বাণীর শিরোনাম (বাংলা)" data-d="${i}" data-k="messageTitle_bn" />
+            <input value="${d.messageTitle_en || ""}" placeholder="Message Title (English)" data-d="${i}" data-k="messageTitle_en" />
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <textarea placeholder="প্রোফাইল / অভিজ্ঞতা (বাংলা)" data-d="${i}" data-k="profile_bn">${d.profile_bn || ""}</textarea>
+            <textarea placeholder="বাণী / পরামর্শ (বাংলা — ডান পাশে শো করবে)" data-d="${i}" data-k="message_bn">${d.message_bn || ""}</textarea>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <input type="file" accept="image/*" data-dfile="${i}" />
+            <input value="${d.photo || ""}" placeholder="ছবির URL" data-d="${i}" data-k="photo" />
+          </div>
+          <button class="btn btn-danger" style="margin-top:8px;" data-deld="${i}">মুছুন</button>
+        </div>
+      `).join("");
+      dirBox.querySelectorAll("[data-d]").forEach(el => el.oninput = () => state.directors[el.dataset.d][el.dataset.k] = el.value);
+      dirBox.querySelectorAll("[data-dfile]").forEach(el => el.onchange = async (e) => {
+        if (e.target.files?.[0]) { state.directors[el.dataset.dfile].photo = await compressImage(e.target.files[0], 700); renderDynamicLists(); }
+      });
+      dirBox.querySelectorAll("[data-deld]").forEach(b => b.onclick = () => { state.directors.splice(b.dataset.deld, 1); renderDynamicLists(); });
+
+      const prodBox = document.getElementById("prodList");
+      prodBox.innerHTML = state.products.map((p, i) => `
+        <div class="item-card">
+          <div class="grid-2">
+            <input value="${p.name_bn || p.name || ""}" placeholder="পণ্যের নাম (বাংলা)" data-p="${i}" data-k="name_bn" />
+            <input value="${p.name_en || ""}" placeholder="Product Name (English)" data-p="${i}" data-k="name_en" />
+            <input value="${p.category_bn || ""}" placeholder="ধরণ (বাংলা)" data-p="${i}" data-k="category_bn" />
+            <input value="${p.order || i + 1}" type="number" placeholder="ক্রম" data-p="${i}" data-k="order" />
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <textarea placeholder="বিস্তারিত বিবরণ (বাংলা)" data-p="${i}" data-k="desc_bn">${p.desc_bn || p.desc || ""}</textarea>
+            <textarea placeholder="Description (English)" data-p="${i}" data-k="desc_en">${p.desc_en || ""}</textarea>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <input type="file" accept="image/*" data-pfile="${i}" />
+            <input value="${p.photo || ""}" placeholder="ছবির URL" data-p="${i}" data-k="photo" />
+          </div>
+          <button class="btn btn-danger" style="margin-top:8px;" data-delp="${i}">মুছুন</button>
+        </div>
+      `).join("");
+      prodBox.querySelectorAll("[data-p]").forEach(el => el.oninput = () => state.products[el.dataset.p][el.dataset.k] = el.value);
+      prodBox.querySelectorAll("[data-pfile]").forEach(el => el.onchange = async (e) => {
+        if (e.target.files?.[0]) { state.products[el.dataset.pfile].photo = await compressImage(e.target.files[0], 900); renderDynamicLists(); }
+      });
+      prodBox.querySelectorAll("[data-delp]").forEach(b => b.onclick = () => { state.products.splice(b.dataset.delp, 1); renderDynamicLists(); });
+    }
+
+    document.getElementById("btnAddArea").onclick = () => { state.businessAreas.push({ name_bn: "", name_en: "" }); renderDynamicLists(); };
+    document.getElementById("btnAddBiz").onclick = () => { state.businessLines.push({ title_bn: "", title_en: "", desc_bn: "", desc_en: "" }); renderDynamicLists(); };
+    document.getElementById("btnAddCycle").onclick = () => { state.cycleItems.push({ step: state.cycleItems.length + 1, order: state.cycleItems.length + 1, visible: true }); renderDynamicLists(); };
+    document.getElementById("btnAddDir").onclick = () => { state.directors.push({ order: state.directors.length + 1 }); renderDynamicLists(); };
+    document.getElementById("btnAddProd").onclick = () => { state.products.push({ order: state.products.length + 1 }); renderDynamicLists(); };
+
+    const fields = ["companyName_bn","companyName_en","companyTag_bn","companyTag_en","logo","wallpaper","heroDesc_bn","heroDesc_en","heroDetail_bn","heroDetail_en","about_bn","about_en","address_bn","address_en","phone","mission_bn","mission_en","vision_bn","vision_en","currentPlan_bn","currentPlan_en","futurePlan_bn","futurePlan_en","footerText_bn","footerText_en"];
+
+    async function loadData() {
+      const snap = await get(ref(db, "eltron_website"));
+      if (!snap.exists()) { renderDynamicLists(); return; }
+      const d = snap.val();
+      fields.forEach(k => { if (document.getElementById(k) && d[k] !== undefined) document.getElementById(k).value = d[k]; });
+      const meta = d.homeCycleMeta || {};
+      document.getElementById("cycleTitle_bn").value = meta.title_bn || "";
+      document.getElementById("cycleTitle_en").value = meta.title_en || "";
+      document.getElementById("cycleSub_bn").value = meta.subtitle_bn || "";
+      document.getElementById("cycleSub_en").value = meta.subtitle_en || "";
+      document.getElementById("cycleLayout").value = meta.layout || "grid";
+      document.getElementById("combinedPhoto").value = meta.combinedPhoto || "";
+      state.businessAreas = toArr(d.businessAreas);
+      state.businessLines = toArr(d.businessLines);
+      state.cycleItems = toArr(d.cycleItems);
+      state.directors = toArr(d.directors);
+      state.products = toArr(d.products);
+      renderDynamicLists();
+    }
+
+    document.getElementById("btnSaveAll").onclick = async () => {
+      const payload = {
+        homeCycleMeta: {
+          title_bn: document.getElementById("cycleTitle_bn").value,
+          title_en: document.getElementById("cycleTitle_en").value,
+          subtitle_bn: document.getElementById("cycleSub_bn").value,
+          subtitle_en: document.getElementById("cycleSub_en").value,
+          layout: document.getElementById("cycleLayout").value,
+          combinedPhoto: document.getElementById("combinedPhoto").value
+        },
+        businessAreas: state.businessAreas,
+        businessLines: state.businessLines,
+        cycleItems: state.cycleItems,
+        directors: state.directors,
+        products: state.products
+      };
+      fields.forEach(k => payload[k] = document.getElementById(k).value);
+      await set(ref(db, "eltron_website"), payload);
+      document.getElementById("saveStatus").textContent = "সেভ ও পাবলিশ হয়েছে ✓";
+    };
+
+    document.getElementById("btnLogin").onclick = async () => {
+      try { await signInWithEmailAndPassword(auth, loginEmail.value, loginPass.value); }
+      catch (e) { loginMsg.textContent = e.message; }
+    };
+    document.getElementById("btnLogout").onclick = () => signOut(auth);
+    onAuthStateChanged(auth, async (u) => {
+      loginBox.style.display = u ? "none" : "block";
+      adminApp.style.display = u ? "block" : "none";
+      btnLogout.style.display = u ? "inline-block" : "none";
+      if (u) await loadData();
     });
   </script>
 </body>
