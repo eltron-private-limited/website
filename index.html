@@ -1,1492 +1,230 @@
 <!DOCTYPE html>
-<html lang="bn" class="scroll-smooth">
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELTRON PRIVATE Ltd. | এলট্রন প্রাইভেট লিমিটেড</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Hind Siliguri -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1e3a8a',
-                            900: '#0f172a',
-                            950: '#080d1a',
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            overflow-x: hidden;
-        }
-        .hero-bg {
-            background-color: #0f172a;
-            background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
-                              radial-gradient(rgba(30, 58, 138, 0.22) 1px, #0f172a 1px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
-        }
-        /* Custom scrollbar for Admin Sidebar/Tabs */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
-            border-radius: 9999px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELTRON PRIVATE Ltd.</title>
+  <style>
+    :root { --bg:#0b1220; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f8fafc; color:var(--text); }
+    header { position:sticky; top:0; z-index:20; background:var(--bg); color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
+    .nav-wrap { max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand img { height:40px; width:auto; background:#fff; padding:4px 8px; border-radius:8px; }
+    .brand-title { font-weight:700; font-size:15px; line-height:1.2; }
+    nav { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .nav-btn { background:transparent; color:#e2e8f0; border:1px solid transparent; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
+    .nav-btn.active, .nav-btn:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); color:#fff; }
+    .lang-btn { background:var(--accent); color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
+    main { max-width:1100px; margin:24px auto; padding:0 16px 48px; }
+    .page { display:none; }
+    .page.active { display:block; }
+    .hero { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:32px; border-radius:16px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    .hero img { max-height:96px; background:#fff; padding:10px 14px; border-radius:12px; }
+    .dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .muted { color:var(--muted); }
+    .quote { border-left:4px solid var(--accent); padding:12px 16px; background:#fffbeb; border-radius:8px; margin:16px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .person-img, .prod-img { width:100%; height:190px; object-fit:cover; border-radius:10px; background:#e2e8f0; margin-bottom:12px; }
+    .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:#fff; }
+    footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:#fff; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-slate-950">
-
-    <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-[100] hidden transform transition-all duration-300 max-w-sm">
-        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center space-x-3">
-            <i id="toastIcon" class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
-            <span id="toastMessage" class="text-sm font-medium">সফলভাবে সংরক্ষণ করা হয়েছে!</span>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <img id="headerLogo" src="assets/logo.png" alt="ELTRON Logo" />
+        <div>
+          <div class="brand-title" id="companyName">ELTRON PRIVATE Ltd.</div>
+          <div class="muted" style="color:#cbd5e1;font-size:12px;" id="companyTag"></div>
         </div>
+      </div>
+      <nav id="menuBar">
+        <button class="nav-btn active" data-page="home" data-bn="হোম" data-en="Home">হোম</button>
+        <button class="nav-btn" data-page="about" data-bn="এবাউট" data-en="About">এবাউট</button>
+        <button class="nav-btn" data-page="directors" data-bn="ডিরেক্টরস" data-en="Directors">ডিরেক্টরস</button>
+        <button class="nav-btn" data-page="plans" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">মিশন ও ভিশন</button>
+        <button class="nav-btn" data-page="products" data-bn="পণ্য ও কার্যক্রম" data-en="Products">পণ্য ও কার্যক্রম</button>
+        <button class="lang-btn" id="langToggle">English</button>
+      </nav>
     </div>
+  </header>
 
-    <!-- ==================== PUBLIC WEBSITE VIEW ==================== -->
-    <div id="publicWebsiteView">
-        <!-- 1. STICKY HEADER & NAVBAR -->
-        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-20">
-                    <!-- Brand Logo -->
-                    <a href="#home" class="flex items-center space-x-3 group">
-                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-amber-600 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform">
-                            <i class="fa-solid fa-bolt text-xl"></i>
-                        </div>
-                        <div>
-                            <span id="navCompanyName" class="block text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
-                                ELTRON PRIVATE Ltd.
-                            </span>
-                            <span id="navCompanySub" class="block text-xs font-medium text-slate-500 mt-1">
-                                এলট্রন প্রাইভেট লিমিটেড
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Desktop Navigation Links -->
-                    <nav class="hidden xl:flex items-center space-x-6 text-sm font-semibold text-slate-700">
-                        <a href="#home" class="hover:text-blue-900 transition-colors ui-label" data-bn="হোম" data-en="Home">হোম</a>
-                        <a href="#about" class="hover:text-blue-900 transition-colors ui-label" data-bn="কোম্পানি সম্পর্কে" data-en="About">কোম্পানি সম্পর্কে</a>
-                        <a href="#mission" class="hover:text-blue-900 transition-colors ui-label" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">মিশন ও ভিশন</a>
-                        <a href="#plans" class="hover:text-blue-900 transition-colors ui-label" data-bn="পরিকল্পনা" data-en="Plans">পরিকল্পনা</a>
-                        <a href="#leadership" class="hover:text-blue-900 transition-colors ui-label" data-bn="পরিচালনা পর্ষদ" data-en="Leadership">পরিচালনা পর্ষদ</a>
-                        <a href="#products" class="hover:text-blue-900 transition-colors ui-label" data-bn="পণ্য ও কার্যক্রম" data-en="Products">পণ্য ও কার্যক্রম</a>
-                        <a href="#contact" class="hover:text-blue-900 transition-colors ui-label" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
-                    </nav>
-
-                    <!-- Action Controls: Language Toggle + Admin Login -->
-                    <div class="flex items-center space-x-2 sm:space-x-3">
-                        <button onclick="toggleLanguage()" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                            <i class="fa-solid fa-globe text-blue-900"></i>
-                            <span id="langSwitchText">English</span>
-                        </button>
-
-                        <button onclick="openAdminModal()" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-900 text-amber-400 text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
-                            <i class="fa-solid fa-user-lock"></i>
-                            <span class="ui-label" data-bn="অ্যাডমিন প্যানেল" data-en="Admin Login">অ্যাডমিন প্যানেল</span>
-                        </button>
-
-                        <!-- Mobile Menu Button -->
-                        <button onclick="toggleMobileMenu()" aria-label="Menu" class="xl:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
-                            <i class="fa-solid fa-bars text-xl"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile Drawer -->
-            <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
-                <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="হোম" data-en="Home">হোম</a>
-                <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="কোম্পানি সম্পর্কে" data-en="About">কোম্পানি সম্পর্কে</a>
-                <a href="#mission" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">মিশন ও ভিশন</a>
-                <a href="#plans" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="বর্তমান ও ভবিষ্যৎ পরিকল্পনা" data-en="Plans">বর্তমান ও ভবিষ্যৎ পরিকল্পনা</a>
-                <a href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="চেয়ারম্যান ও ডিরেক্টর" data-en="Leadership">চেয়ারম্যান ও ডিরেক্টর</a>
-                <a href="#products" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="পণ্য ও কার্যক্রম" data-en="Products">পণ্য ও কার্যক্রম</a>
-                <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100 ui-label" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
-            </div>
-        </header>
-
-        <!-- 2. HERO SECTION -->
-        <section id="home" class="hero-bg relative text-white py-20 sm:py-28 lg:py-32 overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="max-w-3xl">
-                    <!-- Dynamic Registration Badge -->
-                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-medium mb-6">
-                        <i class="fa-solid fa-certificate"></i>
-                        <span id="heroRegBadge">RJSC নিবন্ধিত প্রাইভেট লিমিটেড কোম্পানি • বাংলাদেশ</span>
-                    </div>
-
-                    <!-- Dynamic Title & Tagline -->
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-                        <span id="heroCompanyTitle" class="block text-white">ELTRON PRIVATE Ltd.</span>
-                        <span id="heroTagline" class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-200 mt-2 text-2xl sm:text-4xl lg:text-5xl">
-                            আধুনিক প্রযুক্তি, ইলেকট্রিক্যাল ও ইন্ডাস্ট্রিয়াল সলিউশনে বিশ্বস্ত অংশীদার
-                        </span>
-                    </h1>
-
-                    <!-- Dynamic Subtitle -->
-                    <p id="heroSubtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
-                        এলট্রন প্রাইভেট লিমিটেড বাংলাদেশের শিল্প, বাণিজ্য ও কর্পোরেট খাতে মানসম্মত ইলেকট্রনিক্স, বৈদ্যুতিক সরঞ্জাম, ইন্ডাস্ট্রিয়াল মেশিনারি যন্ত্রাংশ সরবরাহ এবং আধুনিক ব্যবসায়িক সমাধান প্রদানে প্রতিশ্রুতিবদ্ধ।
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#products" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-900/30 transition-all text-center">
-                            <span class="ui-label" data-bn="পণ্য ও কার্যক্রম দেখুন" data-en="Explore Products">পণ্য ও কার্যক্রম দেখুন</span>
-                            <i class="fa-solid fa-arrow-right ml-2"></i>
-                        </a>
-                        <a href="#plans" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition-all text-center">
-                            <i class="fa-solid fa-chart-line mr-2 text-amber-400"></i>
-                            <span class="ui-label" data-bn="আমাদের পরিকল্পনা ও ভিশন" data-en="Our Plans & Vision">আমাদের পরিকল্পনা ও ভিশন</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. ABOUT US SECTION -->
-        <section id="about" class="py-16 sm:py-24 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Corporate Identity Card -->
-                    <div class="lg:col-span-5">
-                        <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-8 text-white shadow-xl border border-slate-800">
-                            <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-6">
-                                <i class="fa-solid fa-building-shield text-2xl"></i>
-                            </div>
-                            <h3 id="aboutCardCompany" class="text-2xl font-bold mb-1">ELTRON PRIVATE Ltd.</h3>
-                            <p class="text-amber-400 text-sm font-medium mb-6 ui-label" data-bn="কর্পোরেট পরিচিতি ও নিবন্ধন" data-en="Corporate Profile & Governance">
-                                কর্পোরেট পরিচিতি ও নিবন্ধন
-                            </p>
-                            <div class="space-y-4 text-sm text-slate-300 border-t border-white/10 pt-6">
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-slate-400 ui-label" data-bn="প্রতিষ্ঠানের ধরন:" data-en="Entity Type:">প্রতিষ্ঠানের ধরন:</span>
-                                    <span class="font-semibold text-white text-right">Private Limited Company</span>
-                                </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-slate-400 ui-label" data-bn="নিবন্ধন তথ্য:" data-en="Registration:">নিবন্ধন তথ্য:</span>
-                                    <span id="aboutRegNumber" class="font-semibold text-amber-300 text-right">RJSC Registered, Bangladesh</span>
-                                </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-slate-400 ui-label" data-bn="মূল খাতসমূহ:" data-en="Core Sectors:">মূল খাতসমূহ:</span>
-                                    <span id="aboutCoreSectors" class="font-semibold text-white text-right">Electronics, Machinery & Supply</span>
-                                </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-slate-400 ui-label" data-bn="পরিচালনা কাঠামো:" data-en="Governance:">পরিচালনা কাঠামো:</span>
-                                    <span class="font-semibold text-emerald-400 text-right ui-label" data-bn="বোর্ড অব ডিরেক্টরস" data-en="Board of Directors">বোর্ড অব ডিরেক্টরস</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dynamic About Narrative -->
-                    <div class="lg:col-span-7">
-                        <span class="text-sm font-bold uppercase tracking-wider text-amber-600 ui-label" data-bn="কোম্পানি সম্পর্কে" data-en="About Us">
-                            কোম্পানি সম্পর্কে
-                        </span>
-                        <h2 id="aboutHeading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-6">
-                            বাংলাদেশের শিল্প ও বাণিজ্যিক অগ্রযাত্রায় এলট্রন প্রাইভেট লিমিটেড
-                        </h2>
-                        <div id="aboutBodyText" class="text-slate-600 leading-relaxed space-y-4 text-base sm:text-lg whitespace-pre-line">
-                            এলট্রন প্রাইভেট লিমিটেড (ELTRON PRIVATE Ltd.) একটি সুসংগঠিত ও আইনগতভাবে নিবন্ধিত প্রাইভেট লিমিটেড কোম্পানি। আধুনিক প্রযুক্তিনির্ভর পণ্য, মানসম্মত ইলেকট্রনিক্স ও বৈদ্যুতিক সরঞ্জাম, ইন্ডাস্ট্রিয়াল মেশিনারি যন্ত্রাংশ আমদানি ও সরবরাহ এবং কর্পোরেট সলিউশন প্রদানের লক্ষ্যে কোম্পানিটি প্রতিষ্ঠিত হয়েছে।
-
-                            আমাদের পরিচালনা পর্ষদ এবং দক্ষ ব্যবস্থাপনা টিম প্রতিটি শেয়ারহোল্ডার, ব্যবসায়ী অংশীদার এবং গ্রাহকের জন্য সর্বোচ্চ স্বচ্ছতা, গুণগত মান এবং দীর্ঘমেয়াদী মুনাফা নিশ্চিত করতে কাজ করে যাচ্ছে।
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. MISSION & VISION SECTION -->
-        <section id="mission" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
-                    <span class="text-sm font-bold uppercase tracking-wider text-amber-600 ui-label" data-bn="আমাদের আদর্শ ও লক্ষ্য" data-en="Purpose & Direction">
-                        আমাদের আদর্শ ও লক্ষ্য
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 ui-label" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">
-                        মিশন ও ভিশন
-                    </h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Mission Card -->
-                    <div class="bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-slate-200 relative overflow-hidden">
-                        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mb-6 shadow-md">
-                            <i class="fa-solid fa-bullseye text-2xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-4 ui-label" data-bn="আমাদের মিশন (Our Mission)" data-en="Our Mission">
-                            আমাদের মিশন (Our Mission)
-                        </h3>
-                        <p id="missionText" class="text-slate-600 leading-relaxed text-base sm:text-lg whitespace-pre-line">
-                            সাশ্রয়ী মূল্যে সর্বোচ্চ মানসম্পন্ন ইলেকট্রনিক্স, বৈদ্যুতিক সরঞ্জাম ও ইন্ডাস্ট্রিয়াল মেশিনারি যন্ত্রাংশ সরবরাহের মাধ্যমে দেশের শিল্প ও বাণিজ্যিক প্রতিষ্ঠানের উৎপাদনশীলতা বৃদ্ধি করা এবং গ্রাহক ও শেয়ারহোল্ডারদের আস্থা অর্জন করা।
-                        </p>
-                    </div>
-
-                    <!-- Vision Card -->
-                    <div class="bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-slate-200 relative overflow-hidden">
-                        <div class="w-14 h-14 rounded-2xl bg-blue-900 text-amber-400 flex items-center justify-center mb-6 shadow-md">
-                            <i class="fa-solid fa-eye text-2xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-4 ui-label" data-bn="আমাদের ভিশন (Our Vision)" data-en="Our Vision">
-                            আমাদের ভিশন (Our Vision)
-                        </h3>
-                        <p id="visionText" class="text-slate-600 leading-relaxed text-base sm:text-lg whitespace-pre-line">
-                            বাংলাদেশের অন্যতম শীর্ষস্থানীয়, নির্ভরযোগ্য এবং উদ্ভাবনী কর্পোরেট ও ইন্ডাস্ট্রিয়াল সাপ্লাই প্রতিষ্ঠানে পরিণত হওয়া—যা জাতীয় অর্থনীতিতে ইতিবাচক অবদান রাখবে এবং শেয়ারহোল্ডারদের জন্য টেকসই সমৃদ্ধি বয়ে আনবে।
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. CURRENT & FUTURE PLANS SECTION (বর্তমান ও ভবিষ্যৎ পরিকল্পনা) -->
-        <section id="plans" class="py-16 sm:py-24 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
-                    <span class="text-sm font-bold uppercase tracking-wider text-amber-600 ui-label" data-bn="কৌশলগত রোডম্যাপ" data-en="Strategic Roadmap">
-                        কৌশলগত রোডম্যাপ
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 ui-label" data-bn="বর্তমান ও ভবিষ্যৎ পরিকল্পনা" data-en="Current & Future Plans">
-                        বর্তমান ও ভবিষ্যৎ পরিকল্পনা
-                    </h2>
-                    <p class="text-slate-600 mt-3 ui-label" data-bn="শেয়ারহোল্ডার ও অংশীদারদের জন্য আমাদের চলমান কার্যক্রম এবং আগামী দিনের সম্প্রসারণ পরিকল্পনা" data-en="Our ongoing operational priorities and long-term expansion roadmap for shareholders and partners">
-                        শেয়ারহোল্ডার ও অংশীদারদের জন্য আমাদের চলমান কার্যক্রম এবং আগামী দিনের সম্প্রসারণ পরিকল্পনা
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- Current Plans Card -->
-                    <div class="rounded-2xl bg-slate-900 text-white p-8 sm:p-10 shadow-xl border border-slate-800">
-                        <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-xl font-bold">
-                                <i class="fa-solid fa-gears"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400 ui-label" data-bn="চলমান কার্যক্রম" data-en="Ongoing Execution">চলমান কার্যক্রম</span>
-                                <h3 class="text-2xl font-bold text-white ui-label" data-bn="বর্তমান পরিকল্পনা (Current Plans)" data-en="Current Plans">বর্তমান পরিকল্পনা (Current Plans)</h3>
-                            </div>
-                        </div>
-                        <div id="currentPlansText" class="text-slate-300 leading-relaxed space-y-3 text-base whitespace-pre-line">
-• দেশের প্রধান শিল্পাঞ্চল ও কর্পোরেট প্রতিষ্ঠানে মানসম্মত ইলেকট্রনিক্স ও ইন্ডাস্ট্রিয়াল ইলেকট্রিক্যাল সরঞ্জাম সরবরাহ নেটওয়ার্ক শক্তিশালী করা।
-• আন্তর্জাতিক মানসম্পন্ন মেশিনারি স্পেয়ার পার্টস সরাসরি আমদানি ও নিরবচ্ছিন্ন স্টক নিশ্চিত করা।
-• কর্পোরেট গ্রাহকদের জন্য দ্রুত ডেলিভারি এবং নির্ভরযোগ্য বিক্রয়োত্তর কারিগরি সেবা চালু রাখা।
-                        </div>
-                    </div>
-
-                    <!-- Future Plans Card -->
-                    <div class="rounded-2xl bg-gradient-to-br from-blue-950 to-slate-900 text-white p-8 sm:p-10 shadow-xl border border-blue-900/60">
-                        <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl font-bold">
-                                <i class="fa-solid fa-rocket"></i>
-                            </div>
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400 ui-label" data-bn="আগামী দিনের লক্ষ্য" data-en="Long-Term Expansion">আগামী দিনের লক্ষ্য</span>
-                                <h3 class="text-2xl font-bold text-white ui-label" data-bn="ভবিষ্যৎ পরিকল্পনা (Future Plans)" data-en="Future Plans">ভবিষ্যৎ পরিকল্পনা (Future Plans)</h3>
-                            </div>
-                        </div>
-                        <div id="futurePlansText" class="text-slate-300 leading-relaxed space-y-3 text-base whitespace-pre-line">
-• নিজস্ব ব্র্যান্ডের অধীনে ইলেকট্রিক্যাল ও ইন্ডাস্ট্রিয়াল অটোমেশন পণ্যের অ্যাসেম্বলি প্ল্যান্ট স্থাপন।
-• সারা বাংলাদেশের প্রতিটি বিভাগীয় শহরে আঞ্চলিক ডিস্ট্রিবিউশন সেন্টার ও শোরুম সম্প্রসারণ।
-• নবায়নযোগ্য জ্বালানি (Solar & Smart Power Solutions) খাতে বৃহৎ পরিসরে বিনিয়োগ ও প্রকল্প বাস্তবায়ন।
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. BOARD OF DIRECTORS / LEADERSHIP SECTION -->
-        <section id="leadership" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
-                    <span class="text-sm font-bold uppercase tracking-wider text-amber-600 ui-label" data-bn="পরিচালনা পর্ষদ" data-en="Board of Directors">
-                        পরিচালনা পর্ষদ
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 ui-label" data-bn="চেয়ারম্যান ও ডিরেক্টরবৃন্দ" data-en="Chairman & Board of Directors">
-                        চেয়ারম্যান ও ডিরেক্টরবৃন্দ
-                    </h2>
-                    <p class="text-slate-600 mt-3 ui-label" data-bn="এলট্রন প্রাইভেট লিমিটেডের দূরদর্শী নেতৃত্ব ও পরিচালনা পর্ষদের সম্মানিত সদস্যবৃন্দ" data-en="The visionary leadership and governance board steering ELTRON PRIVATE Ltd.">
-                        এলট্রন প্রাইভেট লিমিটেডের দূরদর্শী নেতৃত্ব ও পরিচালনা পর্ষদের সম্মানিত সদস্যবৃন্দ
-                    </p>
-                </div>
-
-                <!-- Dynamic Directors Grid -->
-                <div id="publicDirectorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Populated dynamically via JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. PRODUCTS & SERVICES SHOWCASE -->
-        <section id="products" class="py-16 sm:py-24 bg-slate-900 text-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                    <div>
-                        <span class="text-sm font-bold uppercase tracking-wider text-amber-400 ui-label" data-bn="আমাদের পণ্য ও কার্যক্রম" data-en="Business Portfolio">
-                            আমাদের পণ্য ও কার্যক্রম
-                        </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 ui-label" data-bn="কোম্পানির পণ্যসমূহ ও সেবাসমূহ" data-en="Products & Services Showcase">
-                            কোম্পানির পণ্যসমূহ ও সেবাসমূহ
-                        </h2>
-                    </div>
-
-                    <!-- Dynamic Category Filters -->
-                    <div id="publicProductFilters" class="flex flex-wrap gap-2">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-
-                <!-- Dynamic Products Grid -->
-                <div id="publicProductsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Populated dynamically via JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. CONTACT & CORPORATE OFFICE SECTION -->
-        <section id="contact" class="py-16 sm:py-24 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    <!-- Contact Info -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <span class="text-sm font-bold uppercase tracking-wider text-amber-600 ui-label" data-bn="যোগাযোগ করুন" data-en="Get In Touch">
-                            যোগাযোগ করুন
-                        </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 ui-label" data-bn="কর্পোরেট অফিস ও যোগাযোগ" data-en="Corporate Office & Contact">
-                            কর্পোরেট অফিস ও যোগাযোগ
-                        </h2>
-                        <p class="text-slate-600 leading-relaxed ui-label" data-bn="ব্যবসায়িক অনুসন্ধান, পণ্যের কোটেশন অথবা শেয়ারহোল্ডার সংক্রান্ত যেকোনো তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন।" data-en="Contact our corporate desk for business inquiries, product quotations, or shareholder relations.">
-                            ব্যবসায়িক অনুসন্ধান, পণ্যের কোটেশন অথবা শেয়ারহোল্ডার সংক্রান্ত যেকোনো তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন।
-                        </p>
-
-                        <div class="space-y-4 pt-2">
-                            <div class="flex items-start space-x-4 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                                <div class="w-11 h-11 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-900 ui-label" data-bn="কর্পোরেট অফিস ঠিকানা" data-en="Corporate Office Address">কর্পোরেট অফিস ঠিকানা</h4>
-                                    <p id="contactAddress" class="text-sm text-slate-600 mt-1">আগ্রাবাদ বাণিজ্যিক এলাকা, চট্টগ্রাম, বাংলাদেশ</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start space-x-4 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                                <div class="w-11 h-11 rounded-lg bg-blue-900 text-amber-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-phone"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-900 ui-label" data-bn="ফোন নম্বর" data-en="Phone Number">ফোন নম্বর</h4>
-                                    <p id="contactPhone" class="text-sm text-slate-600 mt-1 font-medium">+880 1800-000000</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start space-x-4 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                                <div class="w-11 h-11 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-900 ui-label" data-bn="অফিসিয়াল ইমেইল" data-en="Official Email">অফিসিয়াল ইমেইল</h4>
-                                    <p id="contactEmail" class="text-sm text-slate-600 mt-1 font-medium">info@eltronprivateltd.com</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Inquiry Form -->
-                    <div class="lg:col-span-7">
-                        <div class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm">
-                            <h3 class="text-2xl font-bold text-slate-900 mb-2 ui-label" data-bn="সরাসরি বার্তা পাঠান" data-en="Send Direct Inquiry">সরাসরি বার্তা পাঠান</h3>
-                            <p class="text-sm text-slate-500 mb-6 ui-label" data-bn="নিচের ফর্মটি পূরণ করে আপনার প্রস্তাব বা জিজ্ঞাসা পাঠান।" data-en="Complete the form below and our corporate team will get back to you.">
-                                নিচের ফর্মটি পূরণ করে আপনার প্রস্তাব বা জিজ্ঞাসা পাঠান।
-                            </p>
-
-                            <form onsubmit="handlePublicInquiry(event)" class="space-y-5">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label class="block text-sm font-semibold text-slate-700 mb-1.5 ui-label" data-bn="আপনার নাম *" data-en="Full Name *">আপনার নাম *</label>
-                                        <input type="text" required placeholder="আপনার পূর্ণ নাম" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-semibold text-slate-700 mb-1.5 ui-label" data-bn="মোবাইল নম্বর *" data-en="Mobile Number *">মোবাইল নম্বর *</label>
-                                        <input type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5 ui-label" data-bn="বিষয়" data-en="Subject">বিষয়</label>
-                                    <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm bg-white">
-                                        <option value="product">পণ্য ও কোটেশন অনুসন্ধান (Product Quotation)</option>
-                                        <option value="shareholder">শেয়ারহোল্ডার তথ্য (Shareholder Relations)</option>
-                                        <option value="partnership">ব্যবসায়িক অংশীদারিত্ব (Business Partnership)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5 ui-label" data-bn="বার্তা *" data-en="Message *">বার্তা *</label>
-                                    <textarea rows="4" required placeholder="আপনার বিস্তারিত বার্তা লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                                </div>
-                                <button type="submit" class="px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-900 text-amber-400 font-bold shadow-md transition-all cursor-pointer flex items-center space-x-2">
-                                    <i class="fa-solid fa-paper-plane"></i>
-                                    <span class="ui-label" data-bn="বার্তা পাঠান" data-en="Submit Message">বার্তা পাঠান</span>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. FOOTER -->
-        <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-slate-800">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950">
-                            <i class="fa-solid fa-bolt text-lg"></i>
-                        </div>
-                        <div>
-                            <span id="footerCompanyName" class="block text-lg font-extrabold text-white">ELTRON PRIVATE Ltd.</span>
-                            <span id="footerRegText" class="block text-xs text-slate-400">RJSC Registered Private Limited Company • Bangladesh</span>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-6 text-sm">
-                        <a href="#about" class="hover:text-white transition-colors ui-label" data-bn="কোম্পানি সম্পর্কে" data-en="About">কোম্পানি সম্পর্কে</a>
-                        <a href="#mission" class="hover:text-white transition-colors ui-label" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">মিশন ও ভিশন</a>
-                        <a href="#plans" class="hover:text-white transition-colors ui-label" data-bn="পরিকল্পনা" data-en="Plans">পরিকল্পনা</a>
-                        <a href="#leadership" class="hover:text-white transition-colors ui-label" data-bn="পরিচালনা পর্ষদ" data-en="Leadership">পরিচালনা পর্ষদ</a>
-                        <a href="#products" class="hover:text-white transition-colors ui-label" data-bn="পণ্যসমূহ" data-en="Products">পণ্যসমূহ</a>
-                    </div>
-                </div>
-                <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-                    <p>&copy; <span id="currentYear"></span> <span id="copyrightCompany">ELTRON PRIVATE Ltd.</span> All Rights Reserved.</p>
-                    <button onclick="openAdminModal()" class="text-slate-400 hover:text-amber-400 transition-colors cursor-pointer">
-                        <i class="fa-solid fa-lock mr-1"></i> Admin Control Panel
-                    </button>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
-    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
-            <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl mb-5 shadow-md">
-                <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <h3 class="text-2xl font-extrabold text-slate-900">অ্যাডমিন প্যানেল লগইন</h3>
-            <p class="text-sm text-slate-500 mt-1 mb-6">
-                ওয়েবসাইটের সকল তথ্য, ডিরেক্টর, পরিকল্পনা ও পণ্য পরিবর্তন করতে অ্যাডমিন পিন দিন।
-            </p>
-
-            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">অ্যাডমিন পাসওয়ার্ড / PIN</label>
-                    <input id="adminPinInput" type="password" required placeholder="পিন লিখুন (ডিফল্ট: 123456)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none text-base tracking-widest">
-                    <p id="loginErrorMsg" class="hidden text-xs text-rose-600 font-semibold mt-1.5">
-                        <i class="fa-solid fa-circle-exclamation mr-1"></i> ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।
-                    </p>
-                </div>
-
-                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                    <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
-                    প্রথমবার লগইনের জন্য ডিফল্ট পিন: <strong>123456</strong> (ভেতরে গিয়ে পরিবর্তন করতে পারবেন)।
-                </div>
-
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-blue-900 text-amber-400 font-bold shadow-md transition-all cursor-pointer">
-                    <i class="fa-solid fa-right-to-bracket mr-2"></i> অ্যাডমিন প্যানেলে প্রবেশ করুন
-                </button>
-            </form>
+  <main>
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <img id="heroLogo" src="assets/logo.png" alt="ELTRON Logo" />
+        <div>
+          <h1 id="heroTitle" style="margin:0 0 8px;">ELTRON PRIVATE Ltd.</h1>
+          <p id="heroDesc" style="margin:0;color:#e2e8f0;max-width:640px;"></p>
         </div>
-    </div>
+      </div>
+      <div class="dash-grid">
+        <div class="card"><div class="muted" id="lblDashDirs">ডিরেক্টর সংখ্যা</div><h2 id="statDirs" style="margin:6px 0 0;">0</h2></div>
+        <div class="card"><div class="muted" id="lblDashProds">পণ্য ও কার্যক্রম</div><h2 id="statProds" style="margin:6px 0 0;">0</h2></div>
+        <div class="card"><div class="muted" id="lblDashStatus">স্ট্যাটাস</div><h2 id="statStatus" style="margin:6px 0 0;">Live</h2></div>
+      </div>
+    </section>
 
-    <!-- ==================== INTEGRATED ADMIN PANEL DASHBOARD ==================== -->
-    <div id="adminDashboardView" class="hidden min-h-screen bg-slate-100">
-        <!-- Admin Top Bar -->
-        <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-lg">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <div>
-                        <span class="font-bold text-base sm:text-lg block leading-none">ELTRON Admin CMS</span>
-                        <span class="text-[11px] text-amber-400 flex items-center gap-1 mt-0.5">
-                            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-                            <span id="syncStatusText">ক্লাউড সিঙ্ক সক্রিয় (সবার জন্য লাইভ)</span>
-                        </span>
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-2 sm:space-x-3">
-                    <button onclick="exitAdminPanel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center space-x-1.5">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>লাইভ ওয়েবসাইট দেখুন</span>
-                    </button>
-                    <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                        <i class="fa-solid fa-power-off"></i>
-                        <span class="hidden sm:inline ml-1">লগআউট</span>
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <!-- Admin Main Layout -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-            <!-- Navigation Tabs -->
-            <div class="flex overflow-x-auto gap-2 pb-3 mb-6 border-b border-slate-200">
-                <button onclick="switchAdminTab('general')" class="admin-tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-amber-400 transition-all cursor-pointer" data-tab="general">
-                    <i class="fa-solid fa-building mr-1.5"></i> ১. সাধারণ ও কোম্পানি পরিচিতি
-                </button>
-                <button onclick="switchAdminTab('plans')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all cursor-pointer" data-tab="plans">
-                    <i class="fa-solid fa-bullseye mr-1.5"></i> ২. মিশন, ভিশন ও পরিকল্পনা
-                </button>
-                <button onclick="switchAdminTab('directors')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all cursor-pointer" data-tab="directors">
-                    <i class="fa-solid fa-users-gear mr-1.5"></i> ৩. চেয়ারম্যান ও ডিরেক্টরবৃন্দ
-                </button>
-                <button onclick="switchAdminTab('products')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all cursor-pointer" data-tab="products">
-                    <i class="fa-solid fa-boxes-stacked mr-1.5"></i> ৪. পণ্য ও ছবি ব্যবস্থাপনা
-                </button>
-                <button onclick="switchAdminTab('settings')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all cursor-pointer" data-tab="settings">
-                    <i class="fa-solid fa-key mr-1.5"></i> ৫. পাসওয়ার্ড ও ব্যাকআপ
-                </button>
-            </div>
-
-            <!-- TAB 1: GENERAL & ABOUT -->
-            <div id="tab-general" class="admin-tab-panel bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                <h2 class="text-xl font-extrabold text-slate-900 mb-1">সাধারণ তথ্য ও কোম্পানি পরিচিতি (About Us)</h2>
-                <p class="text-sm text-slate-500 mb-6">এখানে পরিবর্তন করে নিচের "সংরক্ষণ করুন" বাটনে ক্লিক করলেই ওয়েবসাইটে তাৎক্ষণিক আপডেট হয়ে যাবে।</p>
-
-                <form onsubmit="saveGeneralSettings(event)" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">কোম্পানির নাম (ইংরেজি)</label>
-                            <input id="inpCompanyName" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">কোম্পানির নাম (বাংলা)</label>
-                            <input id="inpCompanySub" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">নিবন্ধন তথ্য / ব্যাজ (RJSC Info)</label>
-                            <input id="inpRegBadge" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">মূল ব্যবসায়িক খাতসমূহ</label>
-                            <input id="inpCoreSectors" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">হোম পেজ প্রধান স্লোগান (Hero Tagline)</label>
-                        <input id="inpHeroTagline" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">হোম পেজ সংক্ষিপ্ত পরিচিতি (Hero Subtitle)</label>
-                        <textarea id="inpHeroSubtitle" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                    </div>
-
-                    <hr class="border-slate-200">
-
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">কোম্পানি সম্পর্কে শিরোনাম (About Heading)</label>
-                        <input id="inpAboutHeading" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1">কোম্পানি সম্পর্কে বিস্তারিত বিবরণ (About Us Details)</label>
-                        <textarea id="inpAboutBody" rows="5" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                    </div>
-
-                    <hr class="border-slate-200">
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">অফিসের ঠিকানা</label>
-                            <input id="inpAddress" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">ফোন নম্বর (ইংরেজি ডিজিটে)</label>
-                            <input id="inpPhone" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">অফিসিয়াল ইমেইল</label>
-                            <input id="inpEmail" type="email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                    </div>
-
-                    <button type="submit" class="px-7 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold shadow-md transition-all cursor-pointer">
-                        <i class="fa-solid fa-floppy-disk mr-2"></i> সাধারণ তথ্য সংরক্ষণ করুন
-                    </button>
-                </form>
-            </div>
-
-            <!-- TAB 2: MISSION, VISION & PLANS -->
-            <div id="tab-plans" class="admin-tab-panel hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                <h2 class="text-xl font-extrabold text-slate-900 mb-1">মিশন, ভিশন, বর্তমান ও ভবিষ্যৎ পরিকল্পনা</h2>
-                <p class="text-sm text-slate-500 mb-6">শেয়ারহোল্ডার ও দর্শনার্থীদের জন্য কোম্পানির লক্ষ্য এবং পরিকল্পনা আপডেট করুন।</p>
-
-                <form onsubmit="savePlansSettings(event)" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">আমাদের মিশন (Mission)</label>
-                            <textarea id="inpMission" rows="5" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">আমাদের ভিশন (Vision)</label>
-                            <textarea id="inpVision" rows="5" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">বর্তমান পরিকল্পনা (Current Plans)</label>
-                            <textarea id="inpCurrentPlans" rows="6" required placeholder="প্রতিটি পয়েন্ট নতুন লাইনে লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">ভবিষ্যৎ পরিকল্পনা (Future Plans)</label>
-                            <textarea id="inpFuturePlans" rows="6" required placeholder="প্রতিটি পয়েন্ট নতুন লাইনে লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="px-7 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold shadow-md transition-all cursor-pointer">
-                        <i class="fa-solid fa-floppy-disk mr-2"></i> মিশন, ভিশন ও পরিকল্পনা সংরক্ষণ করুন
-                    </button>
-                </form>
-            </div>
-
-            <!-- TAB 3: BOARD OF DIRECTORS -->
-            <div id="tab-directors" class="admin-tab-panel hidden space-y-6">
-                <!-- Add/Edit Director Form -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                    <h2 id="directorFormTitle" class="text-xl font-extrabold text-slate-900 mb-1">নতুন চেয়ারম্যান / ডিরেক্টর যোগ করুন</h2>
-                    <p class="text-sm text-slate-500 mb-6">নাম, পদবি, সংক্ষিপ্ত পরিচিতি এবং ছবি আপলোড করে পরিচালনা পর্ষদ হালনাগাদ করুন।</p>
-
-                    <form onsubmit="saveDirector(event)" class="space-y-5">
-                        <input type="hidden" id="editDirectorId" value="">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">নাম *</label>
-                                <input id="dirName" type="text" required placeholder="যেমন: আলহাজ্ব মোঃ রফিকুল ইসলাম" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">পদবি (Designation) *</label>
-                                <input id="dirRole" type="text" required placeholder="যেমন: চেয়ারম্যান / ম্যানেজিং ডিরেক্টর" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">ছবি আপলোড করুন (ঐচ্ছিক)</label>
-                                <input id="dirPhotoFile" type="file" accept="image/*" onchange="handleImageUpload(event, 'dirPhotoPreview', 'dirPhotoData')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50">
-                                <input type="hidden" id="dirPhotoData" value="">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                            <div class="md:col-span-9">
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">সংক্ষিপ্ত পরিচিতি / দায়িত্ব *</label>
-                                <textarea id="dirBio" rows="2" required placeholder="কোম্পানিতে তাঁর ভূমিকা ও অভিজ্ঞতা লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                            </div>
-                            <div class="md:col-span-3 flex items-center space-x-3">
-                                <img id="dirPhotoPreview" src="https://placehold.co/100x100/0f172a/fbbf24?text=Photo" alt="Preview" class="w-16 h-16 rounded-full object-cover border-2 border-slate-300">
-                                <button type="button" onclick="clearDirectorPhoto()" class="text-xs text-rose-600 hover:underline cursor-pointer">ছবি মুছুন</button>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-3">
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900 text-amber-400 font-bold shadow-md transition-all cursor-pointer">
-                                <i class="fa-solid fa-user-plus mr-2"></i> <span id="dirSubmitBtnText">পরিচালনা পর্ষদে যুক্ত করুন</span>
-                            </button>
-                            <button type="button" id="cancelDirEditBtn" onclick="resetDirectorForm()" class="hidden px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm cursor-pointer">
-                                বাতিল করুন
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Existing Directors List -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                    <h3 class="text-lg font-extrabold text-slate-900 mb-4">বর্তমান পরিচালনা পর্ষদ তালিকা</h3>
-                    <div id="adminDirectorsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        <!-- Rendered dynamically -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 4: PRODUCTS & GALLERY MANAGEMENT -->
-            <div id="tab-products" class="admin-tab-panel hidden space-y-6">
-                <!-- Add/Edit Product Form -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                    <h2 id="productFormTitle" class="text-xl font-extrabold text-slate-900 mb-1">নতুন পণ্য ও ছবি যুক্ত করুন</h2>
-                    <p class="text-sm text-slate-500 mb-6">আপনার কোম্পানির পণ্য বা মেশিনারির ছবি আপলোড করুন এবং বিবরণ দিন।</p>
-
-                    <form onsubmit="saveProduct(event)" class="space-y-5">
-                        <input type="hidden" id="editProductId" value="">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">পণ্যের নাম *</label>
-                                <input id="prodName" type="text" required placeholder="যেমন: ইন্ডাস্ট্রিয়াল সার্কিট ব্রেকার" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">ক্যাটাগরি *</label>
-                                <input id="prodCategory" type="text" required placeholder="যেমন: ইলেকট্রিক্যাল / মেশিনারি" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">পণ্যের ছবি আপলোড করুন *</label>
-                                <input id="prodPhotoFile" type="file" accept="image/*" onchange="handleImageUpload(event, 'prodPhotoPreview', 'prodPhotoData')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50">
-                                <input type="hidden" id="prodPhotoData" value="">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                            <div class="md:col-span-8">
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">পণ্যের বিবরণ ও স্পেসিফিকেশন *</label>
-                                <textarea id="prodDesc" rows="3" required placeholder="পণ্যটির মান, ব্যবহার এবং বৈশিষ্ট্য লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm"></textarea>
-                            </div>
-                            <div class="md:col-span-4">
-                                <span class="block text-xs font-semibold text-slate-500 mb-1">ছবির প্রিভিউ:</span>
-                                <img id="prodPhotoPreview" src="https://placehold.co/400x250/0f172a/fbbf24?text=Product+Image" alt="Product Preview" class="w-full h-28 object-cover rounded-xl border border-slate-300">
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-3">
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900 text-amber-400 font-bold shadow-md transition-all cursor-pointer">
-                                <i class="fa-solid fa-plus-circle mr-2"></i> <span id="prodSubmitBtnText">পণ্য ওয়েবসাইটে যোগ করুন</span>
-                            </button>
-                            <button type="button" id="cancelProdEditBtn" onclick="resetProductForm()" class="hidden px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm cursor-pointer">
-                                বাতিল করুন
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Existing Products List -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                    <h3 class="text-lg font-extrabold text-slate-900 mb-4">ওয়েবসাইটে প্রদর্শিত পণ্যসমূহ</h3>
-                    <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Rendered dynamically -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 5: SECURITY & BACKUP -->
-            <div id="tab-settings" class="admin-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Change Admin Password -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-                    <h3 class="text-xl font-extrabold text-slate-900 mb-1">অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3>
-                    <p class="text-sm text-slate-500 mb-6">নিরাপত্তার স্বার্থে ডিফল্ট পাসওয়ার্ড (123456) পরিবর্তন করে আপনার গোপন পিন সেট করুন।</p>
-
-                    <form onsubmit="changeAdminPin(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">নতুন পাসওয়ার্ড / PIN *</label>
-                            <input id="newAdminPin" type="password" required minlength="4" placeholder="কমপক্ষে ৪ অক্ষর বা সংখ্যা" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">পুনরায় নতুন পাসওয়ার্ড দিন *</label>
-                            <input id="confirmAdminPin" type="password" required minlength="4" placeholder="পুনরায় পিন লিখুন" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-900 outline-none text-sm">
-                        </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900 text-amber-400 font-bold shadow-md transition-all cursor-pointer">
-                            <i class="fa-solid fa-key mr-2"></i> পাসওয়ার্ড আপডেট করুন
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Data Backup & Reset -->
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-1">তথ্য ব্যাকআপ ও রিসেট</h3>
-                        <p class="text-sm text-slate-500 mb-6">আপনার ওয়েবসাইটের সমস্ত তথ্য ফাইল আকারে সংরক্ষণ করুন অথবা ডিফল্ট তথ্যে ফিরে যান।</p>
-                        <div class="space-y-3">
-                            <button onclick="exportSiteData()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center space-x-2 cursor-pointer">
-                                <i class="fa-solid fa-download"></i>
-                                <span>সম্পূর্ণ তথ্যের ব্যাকআপ ডাউনলোড করুন (JSON)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="pt-6 mt-6 border-t border-slate-200">
-                        <p class="text-xs text-slate-500 mb-2">সতর্কতা: নিচের বাটনে চাপ দিলে সকল পরিবর্তন মুছে প্রাথমিক ডেমো তথ্যে ফিরে যাবে।</p>
-                        <button onclick="resetToDefaultData()" class="py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs cursor-pointer">
-                            <i class="fa-solid fa-rotate-left mr-1"></i> প্রাথমিক ডেমো তথ্যে রিসেট করুন
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <section id="page-about" class="page">
+      <div class="card">
+        <h2 id="lblAbout" style="margin-top:0;">কোম্পানি সম্পর্কে</h2>
+        <p id="aboutText"></p>
+        <div class="quote">
+          <strong id="lblChairmanMsg">চেয়ারম্যানের বাণী</strong>
+          <p id="chairmanMessage" style="margin:8px 0 0;"></p>
         </div>
-    </div>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card"><strong id="lblChair">চেয়ারম্যান</strong><div id="chairmanName" style="margin-top:6px;"></div></div>
+          <div class="card"><strong id="lblMD">ম্যানেজিং ডিরেক্টর</strong><div id="mdName" style="margin-top:6px;"></div></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <section id="page-directors" class="page">
+      <h2 id="lblDirectorsTitle" style="margin-top:0;">পরিচালনা পর্ষদ / ডিরেক্টরস</h2>
+      <div id="directorsList" class="grid-2"></div>
+    </section>
 
-        // Default Initial Corporate Data for ELTRON PRIVATE Ltd.
-        const DEFAULT_DATA = {
-            adminPin: "123456",
-            general: {
-                companyName: "ELTRON PRIVATE Ltd.",
-                companySub: "এলট্রন প্রাইভেট লিমিটেড",
-                regBadge: "RJSC নিবন্ধিত প্রাইভেট লিমিটেড কোম্পানি • বাংলাদেশ",
-                coreSectors: "Electronics, Machinery & Supply",
-                heroTagline: "আধুনিক প্রযুক্তি, ইলেকট্রিক্যাল ও ইন্ডাস্ট্রিয়াল সলিউশনে বিশ্বস্ত অংশীদার",
-                heroSubtitle: "এলট্রন প্রাইভেট লিমিটেড বাংলাদেশের শিল্প, বাণিজ্য ও কর্পোরেট খাতে মানসম্মত ইলেকট্রনিক্স, বৈদ্যুতিক সরঞ্জাম, ইন্ডাস্ট্রিয়াল মেশিনারি যন্ত্রাংশ সরবরাহ এবং আধুনিক ব্যবসায়িক সমাধান প্রদানে প্রতিশ্রুতিবদ্ধ।",
-                aboutHeading: "বাংলাদেশের শিল্প ও বাণিজ্যিক অগ্রযাত্রায় এলট্রন প্রাইভেট লিমিটেড",
-                aboutBody: "এলট্রন প্রাইভেট লিমিটেড (ELTRON PRIVATE Ltd.) একটি সুসংগঠিত ও আইনগতভাবে নিবন্ধিত প্রাইভেট লিমিটেড কোম্পানি। আধুনিক প্রযুক্তিনির্ভর পণ্য, মানসম্মত ইলেকট্রনিক্স ও বৈদ্যুতিক সরঞ্জাম, ইন্ডাস্ট্রিয়াল মেশিনারি যন্ত্রাংশ আমদানি ও সরবরাহ এবং কর্পোরেট সলিউশন প্রদানের লক্ষ্যে কোম্পানিটি প্রতিষ্ঠিত হয়েছে।\n\nআমাদের পরিচালনা পর্ষদ এবং দক্ষ ব্যবস্থাপনা টিম প্রতিটি শেয়ারহোল্ডার, ব্যবসায়ী অংশীদার এবং গ্রাহকের জন্য সর্বোচ্চ স্বচ্ছতা, গুণগত মান এবং দীর্ঘমেয়াদী মুনাফা নিশ্চিত করতে কাজ করে যাচ্ছে।",
-                address: "আগ্রাবাদ বাণিজ্যিক এলাকা, চট্টগ্রাম, বাংলাদেশ",
-                phone: "+880 1800-000000",
-                email: "info@eltronprivateltd.com"
-            },
-            plans: {
-                mission: "সাশ্রয়ী মূল্যে সর্বোচ্চ মানসম্পন্ন ইলেকট্রনিক্স, বৈদ্যুতিক সরঞ্জাম ও ইন্ডাস্ট্রিয়াল মেশিনারি যন্ত্রাংশ সরবরাহের মাধ্যমে দেশের শিল্প ও বাণিজ্যিক প্রতিষ্ঠানের উৎপাদনশীলতা বৃদ্ধি করা এবং গ্রাহক ও শেয়ারহোল্ডারদের আস্থা অর্জন করা।",
-                vision: "বাংলাদেশের অন্যতম শীর্ষস্থানীয়, নির্ভরযোগ্য এবং উদ্ভাবনী কর্পোরেট ও ইন্ডাস্ট্রিয়াল সাপ্লাই প্রতিষ্ঠানে পরিণত হওয়া—যা জাতীয় অর্থনীতিতে ইতিবাচক অবদান রাখবে এবং শেয়ারহোল্ডারদের জন্য টেকসই সমৃদ্ধি বয়ে আনবে।",
-                currentPlans: "• দেশের প্রধান শিল্পাঞ্চল ও কর্পোরেট প্রতিষ্ঠানে মানসম্মত ইলেকট্রনিক্স ও ইন্ডাস্ট্রিয়াল ইলেকট্রিক্যাল সরঞ্জাম সরবরাহ নেটওয়ার্ক শক্তিশালী করা।\n• আন্তর্জাতিক মানসম্পন্ন মেশিনারি স্পেয়ার পার্টস সরাসরি আমদানি ও নিরবচ্ছিন্ন স্টক নিশ্চিত করা।\n• কর্পোরেট গ্রাহকদের জন্য দ্রুত ডেলিভারি এবং নির্ভরযোগ্য বিক্রয়োত্তর কারিগরি সেবা চালু রাখা।",
-                futurePlans: "• নিজস্ব ব্র্যান্ডের অধীনে ইলেকট্রিক্যাল ও ইন্ডাস্ট্রিয়াল অটোমেশন পণ্যের অ্যাসেম্বলি প্ল্যান্ট স্থাপন।\n• সারা বাংলাদেশের প্রতিটি বিভাগীয় শহরে আঞ্চলিক ডিস্ট্রিবিউশন সেন্টার ও শোরুম সম্প্রসারণ।\n• নবায়নযোগ্য জ্বালানি (Solar & Smart Power Solutions) খাতে বৃহৎ পরিসরে বিনিয়োগ ও প্রকল্প বাস্তবায়ন।"
-            },
-            directors: [
-                {
-                    id: "dir-1",
-                    name: "চেয়ারম্যান মহোদয়ের নাম",
-                    role: "চেয়ারম্যান (Chairman)",
-                    bio: "কোম্পানির নীতিনির্ধারণ, কর্পোরেট সুশাসন নিশ্চিতকরণ এবং কৌশলগত ব্যবসায়িক সম্প্রসারণে দিকনির্দেশনা প্রদান করছেন।",
-                    photo: ""
-                },
-                {
-                    id: "dir-2",
-                    name: "ম্যানেজিং ডিরেক্টরের নাম",
-                    role: "ম্যানেজিং ডিরেক্টর (Managing Director)",
-                    bio: "কোম্পানির দৈনন্দিন কার্যক্রম পরিচালনা, সরবরাহ চেইন ব্যবস্থাপনা এবং ব্যবসায়িক লক্ষ্যমাত্রা বাস্তবায়নে নেতৃত্ব দিচ্ছেন।",
-                    photo: ""
-                },
-                {
-                    id: "dir-3",
-                    name: "ডিরেক্টর মহোদয়ের নাম",
-                    role: "ডিরেক্টর (Director, Finance & Admin)",
-                    bio: "আর্থিক পরিকল্পনা, বিনিয়োগ ব্যবস্থাপনা, প্রশাসনিক তদারকি এবং শেয়ারহোল্ডার সমন্বয় কার্যক্রমে গুরুত্বপূর্ণ ভূমিকা রাখছেন।",
-                    photo: ""
-                }
-            ],
-            products: [
-                {
-                    id: "prod-1",
-                    name: "ইন্ডাস্ট্রিয়াল সুইচগিয়ার ও সার্কিট ব্রেকার",
-                    category: "ইলেকট্রিক্যাল",
-                    description: "কলকারখানা ও বাণিজ্যিক ভবনের নিরাপদ বিদ্যুৎ সঞ্চালনের জন্য আন্তর্জাতিক মানসম্পন্ন সার্কিট ব্রেকার, সুইচগিয়ার ও কন্ট্রোল প্যানেল।",
-                    photo: "https://placehold.co/600x400/0f172a/fbbf24?text=Industrial+Electrical"
-                },
-                {
-                    id: "prod-2",
-                    name: "ইন্ডাস্ট্রিয়াল মোটর ও মেশিনারি স্পেয়ার পার্টস",
-                    category: "মেশিনারি",
-                    description: "উৎপাদনমুখী শিল্প প্রতিষ্ঠানের জন্য হেভি-ডিউটি ইলেকট্রিক মোটর, পাম্প, বিয়ারিং এবং প্রিসিশন মেকানিক্যাল যন্ত্রাংশ।",
-                    photo: "https://placehold.co/600x400/1e3a8a/ffffff?text=Industrial+Machinery"
-                },
-                {
-                    id: "prod-3",
-                    name: "স্মার্ট অটোমেশন ও পাওয়ার সলিউশন",
-                    category: "ইলেকট্রনিক্স",
-                    description: "আধুনিক অফিস ও শিল্প কারখানার জন্য ইনভার্টার, ইন্ডাস্ট্রিয়াল ইউপিএস (UPS), সেন্সর এবং এনার্জি সেভিং এলইডি সিস্টেম।",
-                    photo: "https://placehold.co/600x400/1e293b/fbbf24?text=Electronics+%26+Automation"
-                }
-            ]
-        };
+    <section id="page-plans" class="page">
+      <div class="grid-2">
+        <div class="card"><h3 id="lblMission">মিশন</h3><p id="missionText"></p></div>
+        <div class="card"><h3 id="lblVision">ভিশন</h3><p id="visionText"></p></div>
+        <div class="card"><h3 id="lblCurrentPlan">বর্তমান পরিকল্পনা</h3><p id="currentPlanText"></p></div>
+        <div class="card"><h3 id="lblFuturePlan">ভবিষ্যৎ পরিকল্পনা</h3><p id="futurePlanText"></p></div>
+      </div>
+    </section>
 
-        let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        let db = null;
-        let siteDocRef = null;
-        let isCloudConnected = false;
-        let currentLang = 'bn';
-        let activeProductCategory = 'ALL';
+    <section id="page-products" class="page">
+      <h2 id="lblProductsTitle" style="margin-top:0;">পণ্য ও কার্যক্রম</h2>
+      <div id="productsList" class="grid-2"></div>
+    </section>
+  </main>
 
-        // Initialize Firebase Persistence (Public shared site content)
-        async function initCloudStorage() {
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'eltron-corporate-site';
-                    const app = initializeApp(firebaseConfig);
-                    const auth = getAuth(app);
-                    db = getFirestore(app);
+  <footer><span id="footerText">ELTRON PRIVATE Ltd.</span></footer>
 
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-                    // Strict Rule 1 Path: /artifacts/{appId}/public/data/site_config/main
-                    siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main');
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7AgLGTZaNA6Jkwy-QGgn2F-8PZyp2Jhg",
+      authDomain: "eltron-private-limited.firebaseapp.com",
+      databaseURL: "https://eltron-private-limited-default-rtdb.firebaseio.com",
+      projectId: "eltron-private-limited",
+      storageBucket: "eltron-private-limited.firebasestorage.app",
+      messagingSenderId: "735265366196",
+      appId: "1:735265366196:web:baf0b17402ca5a5ae537e1",
+      measurementId: "G-ZXGJLNKW1J"
+    };
 
-                    // Check if initial document exists; if not, seed DEFAULT_DATA
-                    const snap = await getDoc(siteDocRef);
-                    if (!snap.exists()) {
-                        await setDoc(siteDocRef, siteData);
-                    } else {
-                        siteData = { ...DEFAULT_DATA, ...snap.data() };
-                    }
+    let lang = "bn";
+    let siteData = {
+      logo: "",
+      companyName_bn: "ELTRON PRIVATE Ltd.",
+      companyName_en: "ELTRON PRIVATE Ltd.",
+      companyTag_bn: "কর্পোরেট পোর্টাল",
+      companyTag_en: "Corporate Portal",
+      heroDesc_bn: "কোম্পানির তথ্য অ্যাডমিন প্যানেল থেকে আপডেট করা হবে।",
+      heroDesc_en: "Company details will be synced from the admin panel.",
+      footerText_bn: "ELTRON PRIVATE Ltd.",
+      footerText_en: "ELTRON PRIVATE Ltd.",
+      about_bn: "", about_en: "",
+      chairmanName_bn: "", chairmanName_en: "",
+      chairmanMsg_bn: "", chairmanMsg_en: "",
+      mdName_bn: "", mdName_en: "",
+      mission_bn: "", mission_en: "",
+      vision_bn: "", vision_en: "",
+      currentPlan_bn: "", currentPlan_en: "",
+      futurePlan_bn: "", futurePlan_en: "",
+      directors: [], products: []
+    };
 
-                    isCloudConnected = true;
-                    updateSyncIndicator(true);
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
+      document.getElementById("page-" + pageId)?.classList.add("active");
+    }
 
-                    // Real-time listener so changes in Admin Panel appear live everywhere
-                    onSnapshot(siteDocRef, (docSnap) => {
-                        if (docSnap.exists()) {
-                            siteData = { ...DEFAULT_DATA, ...docSnap.data() };
-                            renderPublicWebsite();
-                            populateAdminForms();
-                        }
-                    }, (err) => {
-                        console.warn("Realtime sync notice:", err);
-                    });
-                } else {
-                    updateSyncIndicator(false);
-                }
-            } catch (error) {
-                console.warn("Running in standalone mode:", error);
-                updateSyncIndicator(false);
-            }
-            renderPublicWebsite();
-            populateAdminForms();
-        }
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
 
-        function updateSyncIndicator(connected) {
-            const dot = document.getElementById('syncStatusDot');
-            const txt = document.getElementById('syncStatusText');
-            if (connected) {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-400 inline-block";
-                txt.textContent = "ক্লাউড সিঙ্ক সক্রিয় (সবার জন্য লাইভ)";
-            } else {
-                dot.className = "w-2 h-2 rounded-full bg-amber-400 inline-block";
-                txt.textContent = "ইন-মেমোরি প্রিভিউ মোড";
-            }
-        }
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "bn" ? "en" : "bn";
+      document.documentElement.lang = lang;
+      document.getElementById("langToggle").textContent = lang === "bn" ? "English" : "বাংলা";
+      render();
+    });
 
-        async function persistSiteData(successMsg = "সফলভাবে সংরক্ষণ করা হয়েছে!") {
-            renderPublicWebsite();
-            populateAdminForms();
-            if (isCloudConnected && siteDocRef) {
-                try {
-                    await setDoc(siteDocRef, siteData);
-                    showToast(successMsg);
-                } catch (e) {
-                    console.error("Save error:", e);
-                    showToast("সংরক্ষণ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।", true);
-                }
-            } else {
-                showToast(successMsg);
-            }
-        }
+    function render() {
+      const t = (k) => siteData[`${k}_${lang}`] || siteData[`${k}_bn`] || siteData[`${k}_en`] || "";
+      const activeLogo = (siteData.logo || "").trim() || "assets/logo.png";
+      document.getElementById("headerLogo").src = activeLogo;
+      document.getElementById("heroLogo").src = activeLogo;
 
-        // ==================== RENDER PUBLIC WEBSITE ====================
-        function renderPublicWebsite() {
-            const g = siteData.general;
-            const p = siteData.plans;
+      document.querySelectorAll(".nav-btn").forEach(b => b.textContent = b.dataset[lang]);
+      document.getElementById("companyName").textContent = t("companyName");
+      document.getElementById("heroTitle").textContent = t("companyName");
+      document.getElementById("companyTag").textContent = t("companyTag");
+      document.getElementById("heroDesc").textContent = t("heroDesc");
+      document.getElementById("footerText").textContent = t("footerText");
+      document.getElementById("aboutText").textContent = t("about");
+      document.getElementById("chairmanMessage").textContent = t("chairmanMsg");
+      document.getElementById("chairmanName").textContent = t("chairmanName");
+      document.getElementById("mdName").textContent = t("mdName");
+      document.getElementById("missionText").textContent = t("mission");
+      document.getElementById("visionText").textContent = t("vision");
+      document.getElementById("currentPlanText").textContent = t("currentPlan");
+      document.getElementById("futurePlanText").textContent = t("futurePlan");
 
-            // Header & Hero
-            document.getElementById('navCompanyName').textContent = g.companyName;
-            document.getElementById('navCompanySub').textContent = g.companySub;
-            document.getElementById('heroRegBadge').textContent = g.regBadge;
-            document.getElementById('heroCompanyTitle').textContent = g.companyName;
-            document.getElementById('heroTagline').textContent = g.heroTagline;
-            document.getElementById('heroSubtitle').textContent = g.heroSubtitle;
+      document.getElementById("lblDashDirs").textContent = lang === "bn" ? "ডিরেক্টর সংখ্যা" : "Directors";
+      document.getElementById("lblDashProds").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
+      document.getElementById("lblDashStatus").textContent = lang === "bn" ? "অবস্থা" : "Status";
+      document.getElementById("lblAbout").textContent = lang === "bn" ? "কোম্পানি সম্পর্কে" : "About Company";
+      document.getElementById("lblChairmanMsg").textContent = lang === "bn" ? "চেয়ারম্যানের বাণী" : "Chairman's Message";
+      document.getElementById("lblChair").textContent = lang === "bn" ? "চেয়ারম্যান" : "Chairman";
+      document.getElementById("lblMD").textContent = lang === "bn" ? "ম্যানেজিং ডিরেক্টর" : "Managing Director";
+      document.getElementById("lblDirectorsTitle").textContent = lang === "bn" ? "পরিচালনা পর্ষদ / ডিরেক্টরস" : "Board of Directors";
+      document.getElementById("lblMission").textContent = lang === "bn" ? "মিশন" : "Mission";
+      document.getElementById("lblVision").textContent = lang === "bn" ? "ভিশন" : "Vision";
+      document.getElementById("lblCurrentPlan").textContent = lang === "bn" ? "বর্তমান পরিকল্পনা" : "Current Plans";
+      document.getElementById("lblFuturePlan").textContent = lang === "bn" ? "ভবিষ্যৎ পরিকল্পনা" : "Future Plans";
+      document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
 
-            // About
-            document.getElementById('aboutCardCompany').textContent = g.companyName;
-            document.getElementById('aboutRegNumber').textContent = g.regBadge;
-            document.getElementById('aboutCoreSectors').textContent = g.coreSectors;
-            document.getElementById('aboutHeading').textContent = g.aboutHeading;
-            document.getElementById('aboutBodyText').textContent = g.aboutBody;
+      const dirs = Array.isArray(siteData.directors) ? siteData.directors : Object.values(siteData.directors || {});
+      const prods = Array.isArray(siteData.products) ? siteData.products : Object.values(siteData.products || {});
+      document.getElementById("statDirs").textContent = dirs.length;
+      document.getElementById("statProds").textContent = prods.length;
 
-            // Mission, Vision & Plans
-            document.getElementById('missionText').textContent = p.mission;
-            document.getElementById('visionText').textContent = p.vision;
-            document.getElementById('currentPlansText').textContent = p.currentPlans;
-            document.getElementById('futurePlansText').textContent = p.futurePlans;
+      const dirBox = document.getElementById("directorsList");
+      dirBox.innerHTML = dirs.length ? dirs.map(d => `
+        <div class="card">
+          ${d.photo ? `<img class="person-img" src="${d.photo}" alt="${d.name || ""}">` : ""}
+          <h3 style="margin:0 0 4px;">${d.name || ""}</h3>
+          <div class="muted">${d.role || ""}</div>
+        </div>
+      `).join("") : `<div class="empty">${lang === "bn" ? "বর্তমানে কোনো ডিরেক্টরের তথ্য যুক্ত করা হয়নি।" : "No directors added yet."}</div>`;
 
-            // Contact & Footer
-            document.getElementById('contactAddress').textContent = g.address;
-            document.getElementById('contactPhone').textContent = g.phone;
-            document.getElementById('contactEmail').textContent = g.email;
-            document.getElementById('footerCompanyName').textContent = g.companyName;
-            document.getElementById('footerRegText').textContent = g.regBadge;
-            document.getElementById('copyrightCompany').textContent = g.companyName;
+      const prodBox = document.getElementById("productsList");
+      prodBox.innerHTML = prods.length ? prods.map(p => `
+        <div class="card">
+          ${p.photo ? `<img class="prod-img" src="${p.photo}" alt="${p.name || ""}">` : ""}
+          <h3 style="margin:0 0 6px;">${p.name || ""}</h3>
+          <p class="muted" style="margin:0;">${p.desc || ""}</p>
+        </div>
+      `).join("") : `<div class="empty">${lang === "bn" ? "বর্তমানে কোনো পণ্য বা কার্যক্রমের তথ্য যুক্ত করা হয়নি।" : "No products listed yet."}</div>`;
+    }
 
-            // Render Directors
-            const dirGrid = document.getElementById('publicDirectorsGrid');
-            dirGrid.innerHTML = '';
-            (siteData.directors || []).forEach((dir) => {
-                const avatarHtml = dir.photo
-                    ? `<img src="${dir.photo}" alt="${escapeHtml(dir.name)}" class="w-24 h-24 mx-auto rounded-full object-cover ring-4 ring-amber-400/40 shadow-md mb-5">`
-                    : `<div class="w-24 h-24 mx-auto rounded-full bg-slate-900 text-amber-400 flex items-center justify-center text-3xl font-bold mb-5 ring-4 ring-slate-200"><i class="fa-solid fa-user-tie"></i></div>`;
-
-                dirGrid.innerHTML += `
-                    <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all">
-                        <div class="h-2.5 bg-gradient-to-r from-slate-900 via-blue-900 to-amber-500"></div>
-                        <div class="p-8 text-center">
-                            ${avatarHtml}
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
-                                ${escapeHtml(dir.role)}
-                            </span>
-                            <h3 class="text-xl font-bold text-slate-900">${escapeHtml(dir.name)}</h3>
-                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${escapeHtml(dir.bio)}</p>
-                        </div>
-                    </div>
-                `;
-            });
-
-            // Render Product Filters & Grid
-            const products = siteData.products || [];
-            const categories = ['ALL', ...new Set(products.map(item => item.category).filter(Boolean))];
-            const filterContainer = document.getElementById('publicProductFilters');
-            filterContainer.innerHTML = categories.map(cat => {
-                const isActive = activeProductCategory === cat;
-                const label = cat === 'ALL' ? (currentLang === 'bn' ? 'সকল পণ্য' : 'All Products') : cat;
-                return `<button onclick="window.setProductCategory('${escapeHtml(cat)}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${isActive ? 'bg-amber-500 text-slate-950 shadow-md' : 'bg-white/10 hover:bg-white/20 text-slate-200'}">${escapeHtml(label)}</button>`;
-            }).join('');
-
-            const prodGrid = document.getElementById('publicProductsGrid');
-            const filteredProducts = activeProductCategory === 'ALL'
-                ? products
-                : products.filter(item => item.category === activeProductCategory);
-
-            prodGrid.innerHTML = filteredProducts.map(prod => {
-                const imgSrc = prod.photo || 'https://placehold.co/600x400/0f172a/fbbf24?text=ELTRON+Product';
-                return `
-                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl overflow-hidden hover:border-amber-400/60 transition-all flex flex-col">
-                        <div class="relative h-52 bg-slate-950 overflow-hidden">
-                            <img src="${imgSrc}" alt="${escapeHtml(prod.name)}" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=ELTRON'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 text-amber-400 text-xs font-bold border border-amber-400/30">
-                                ${escapeHtml(prod.category)}
-                            </span>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col justify-between">
-                            <div>
-                                <h3 class="text-xl font-bold text-white mb-2">${escapeHtml(prod.name)}</h3>
-                                <p class="text-slate-300 text-sm leading-relaxed">${escapeHtml(prod.description)}</p>
-                            </div>
-                            <div class="pt-5 mt-5 border-t border-slate-700/80 flex justify-between items-center">
-                                <span class="text-xs text-slate-400">ELTRON Certified</span>
-                                <a href="#contact" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
-                                    <span>কোটেশন চান</span>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ==================== POPULATE ADMIN PANEL ====================
-        function populateAdminForms() {
-            const g = siteData.general;
-            const p = siteData.plans;
-
-            document.getElementById('inpCompanyName').value = g.companyName || '';
-            document.getElementById('inpCompanySub').value = g.companySub || '';
-            document.getElementById('inpRegBadge').value = g.regBadge || '';
-            document.getElementById('inpCoreSectors').value = g.coreSectors || '';
-            document.getElementById('inpHeroTagline').value = g.heroTagline || '';
-            document.getElementById('inpHeroSubtitle').value = g.heroSubtitle || '';
-            document.getElementById('inpAboutHeading').value = g.aboutHeading || '';
-            document.getElementById('inpAboutBody').value = g.aboutBody || '';
-            document.getElementById('inpAddress').value = g.address || '';
-            document.getElementById('inpPhone').value = g.phone || '';
-            document.getElementById('inpEmail').value = g.email || '';
-
-            document.getElementById('inpMission').value = p.mission || '';
-            document.getElementById('inpVision').value = p.vision || '';
-            document.getElementById('inpCurrentPlans').value = p.currentPlans || '';
-            document.getElementById('inpFuturePlans').value = p.futurePlans || '';
-
-            // Render Admin Directors List
-            const adminDirList = document.getElementById('adminDirectorsList');
-            adminDirList.innerHTML = (siteData.directors || []).map(dir => `
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-4">
-                    <div class="flex items-center space-x-3">
-                        <img src="${dir.photo || 'https://placehold.co/80x80/0f172a/fbbf24?text=Dir'}" class="w-14 h-14 rounded-full object-cover border border-slate-300 shrink-0">
-                        <div>
-                            <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(dir.name)}</h4>
-                            <span class="text-xs font-semibold text-amber-700">${escapeHtml(dir.role)}</span>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(dir.bio)}</p>
-                    <div class="flex gap-2 pt-2 border-t border-slate-200">
-                        <button onclick="window.editDirector('${dir.id}')" class="flex-1 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold cursor-pointer">
-                            <i class="fa-solid fa-pen mr-1"></i> এডিট
-                        </button>
-                        <button onclick="window.deleteDirector('${dir.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            // Render Admin Products List
-            const adminProdList = document.getElementById('adminProductsList');
-            adminProdList.innerHTML = (siteData.products || []).map(prod => `
-                <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <img src="${prod.photo || 'https://placehold.co/400x250/0f172a/fbbf24?text=Product'}" class="w-full h-36 object-cover">
-                        <div class="p-4">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">${escapeHtml(prod.category)}</span>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1.5">${escapeHtml(prod.name)}</h4>
-                            <p class="text-xs text-slate-600 mt-1 line-clamp-2">${escapeHtml(prod.description)}</p>
-                        </div>
-                    </div>
-                    <div class="p-3 bg-white border-t border-slate-200 flex gap-2">
-                        <button onclick="window.editProduct('${prod.id}')" class="flex-1 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold cursor-pointer">
-                            <i class="fa-solid fa-pen mr-1"></i> এডিট করুন
-                        </button>
-                        <button onclick="window.deleteProduct('${prod.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==================== WINDOW EXPOSED HANDLERS ====================
-        window.setProductCategory = (cat) => {
-            activeProductCategory = cat;
-            renderPublicWebsite();
-        };
-
-        window.saveGeneralSettings = async (e) => {
-            e.preventDefault();
-            siteData.general = {
-                companyName: document.getElementById('inpCompanyName').value.trim(),
-                companySub: document.getElementById('inpCompanySub').value.trim(),
-                regBadge: document.getElementById('inpRegBadge').value.trim(),
-                coreSectors: document.getElementById('inpCoreSectors').value.trim(),
-                heroTagline: document.getElementById('inpHeroTagline').value.trim(),
-                heroSubtitle: document.getElementById('inpHeroSubtitle').value.trim(),
-                aboutHeading: document.getElementById('inpAboutHeading').value.trim(),
-                aboutBody: document.getElementById('inpAboutBody').value.trim(),
-                address: document.getElementById('inpAddress').value.trim(),
-                phone: document.getElementById('inpPhone').value.trim(),
-                email: document.getElementById('inpEmail').value.trim(),
-            };
-            await persistSiteData("কোম্পানির সাধারণ তথ্য আপডেট করা হয়েছে!");
-        };
-
-        window.savePlansSettings = async (e) => {
-            e.preventDefault();
-            siteData.plans = {
-                mission: document.getElementById('inpMission').value.trim(),
-                vision: document.getElementById('inpVision').value.trim(),
-                currentPlans: document.getElementById('inpCurrentPlans').value.trim(),
-                futurePlans: document.getElementById('inpFuturePlans').value.trim(),
-            };
-            await persistSiteData("মিশন, ভিশন ও পরিকল্পনা সংরক্ষণ করা হয়েছে!");
-        };
-
-        // Image Compression Helper (Ensures fast upload & Firestore document size compliance)
-        window.handleImageUpload = (event, previewId, hiddenInputId) => {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 650;
-                    const scale = Math.min(1, MAX_WIDTH / img.width);
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
-                    document.getElementById(previewId).src = compressedBase64;
-                    document.getElementById(hiddenInputId).value = compressedBase64;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        };
-
-        // Director CRUD
-        window.saveDirector = async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('editDirectorId').value;
-            const dirObj = {
-                id: id || 'dir-' + Date.now(),
-                name: document.getElementById('dirName').value.trim(),
-                role: document.getElementById('dirRole').value.trim(),
-                bio: document.getElementById('dirBio').value.trim(),
-                photo: document.getElementById('dirPhotoData').value
-            };
-
-            if (id) {
-                const idx = siteData.directors.findIndex(d => d.id === id);
-                if (idx > -1) siteData.directors[idx] = dirObj;
-            } else {
-                siteData.directors.push(dirObj);
-            }
-            window.resetDirectorForm();
-            await persistSiteData("পরিচালনা পর্ষদের তথ্য সংরক্ষণ করা হয়েছে!");
-        };
-
-        window.editDirector = (id) => {
-            const dir = siteData.directors.find(d => d.id === id);
-            if (!dir) return;
-            document.getElementById('editDirectorId').value = dir.id;
-            document.getElementById('dirName').value = dir.name;
-            document.getElementById('dirRole').value = dir.role;
-            document.getElementById('dirBio').value = dir.bio;
-            document.getElementById('dirPhotoData').value = dir.photo || '';
-            document.getElementById('dirPhotoPreview').src = dir.photo || 'https://placehold.co/100x100/0f172a/fbbf24?text=Photo';
-            document.getElementById('directorFormTitle').textContent = "ডিরেক্টরের তথ্য সম্পাদনা করুন";
-            document.getElementById('dirSubmitBtnText').textContent = "পরিবর্তন সেভ করুন";
-            document.getElementById('cancelDirEditBtn').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        window.deleteDirector = async (id) => {
-            siteData.directors = siteData.directors.filter(d => d.id !== id);
-            await persistSiteData("সদস্যকে তালিকা থেকে সরানো হয়েছে।");
-        };
-
-        window.clearDirectorPhoto = () => {
-            document.getElementById('dirPhotoData').value = '';
-            document.getElementById('dirPhotoFile').value = '';
-            document.getElementById('dirPhotoPreview').src = 'https://placehold.co/100x100/0f172a/fbbf24?text=Photo';
-        };
-
-        window.resetDirectorForm = () => {
-            document.getElementById('editDirectorId').value = '';
-            document.getElementById('dirName').value = '';
-            document.getElementById('dirRole').value = '';
-            document.getElementById('dirBio').value = '';
-            window.clearDirectorPhoto();
-            document.getElementById('directorFormTitle').textContent = "নতুন চেয়ারম্যান / ডিরেক্টর যোগ করুন";
-            document.getElementById('dirSubmitBtnText').textContent = "পরিচালনা পর্ষদে যুক্ত করুন";
-            document.getElementById('cancelDirEditBtn').classList.add('hidden');
-        };
-
-        // Product CRUD
-        window.saveProduct = async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('editProductId').value;
-            const prodObj = {
-                id: id || 'prod-' + Date.now(),
-                name: document.getElementById('prodName').value.trim(),
-                category: document.getElementById('prodCategory').value.trim(),
-                description: document.getElementById('prodDesc').value.trim(),
-                photo: document.getElementById('prodPhotoData').value || 'https://placehold.co/600x400/0f172a/fbbf24?text=ELTRON+Product'
-            };
-
-            if (id) {
-                const idx = siteData.products.findIndex(p => p.id === id);
-                if (idx > -1) siteData.products[idx] = prodObj;
-            } else {
-                siteData.products.push(prodObj);
-            }
-            window.resetProductForm();
-            await persistSiteData("পণ্য ও ছবি সফলভাবে সংরক্ষণ করা হয়েছে!");
-        };
-
-        window.editProduct = (id) => {
-            const prod = siteData.products.find(p => p.id === id);
-            if (!prod) return;
-            document.getElementById('editProductId').value = prod.id;
-            document.getElementById('prodName').value = prod.name;
-            document.getElementById('prodCategory').value = prod.category;
-            document.getElementById('prodDesc').value = prod.description;
-            document.getElementById('prodPhotoData').value = prod.photo || '';
-            document.getElementById('prodPhotoPreview').src = prod.photo || 'https://placehold.co/400x250/0f172a/fbbf24?text=Product+Image';
-            document.getElementById('productFormTitle').textContent = "পণ্যের তথ্য ও ছবি পরিবর্তন করুন";
-            document.getElementById('prodSubmitBtnText').textContent = "পণ্য আপডেট করুন";
-            document.getElementById('cancelProdEditBtn').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        window.deleteProduct = async (id) => {
-            siteData.products = siteData.products.filter(p => p.id !== id);
-            await persistSiteData("পণ্যটি মুছে ফেলা হয়েছে।");
-        };
-
-        window.resetProductForm = () => {
-            document.getElementById('editProductId').value = '';
-            document.getElementById('prodName').value = '';
-            document.getElementById('prodCategory').value = '';
-            document.getElementById('prodDesc').value = '';
-            document.getElementById('prodPhotoData').value = '';
-            document.getElementById('prodPhotoFile').value = '';
-            document.getElementById('prodPhotoPreview').src = 'https://placehold.co/400x250/0f172a/fbbf24?text=Product+Image';
-            document.getElementById('productFormTitle').textContent = "নতুন পণ্য ও ছবি যুক্ত করুন";
-            document.getElementById('prodSubmitBtnText').textContent = "পণ্য ওয়েবসাইটে যোগ করুন";
-            document.getElementById('cancelProdEditBtn').classList.add('hidden');
-        };
-
-        // Security & Backup
-        window.changeAdminPin = async (e) => {
-            e.preventDefault();
-            const p1 = document.getElementById('newAdminPin').value.trim();
-            const p2 = document.getElementById('confirmAdminPin').value.trim();
-            if (p1 !== p2) {
-                showToast("দুটি পাসওয়ার্ড এক হয়নি! আবার চেষ্টা করুন।", true);
-                return;
-            }
-            siteData.adminPin = p1;
-            document.getElementById('newAdminPin').value = '';
-            document.getElementById('confirmAdminPin').value = '';
-            await persistSiteData("অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!");
-        };
-
-        window.exportSiteData = () => {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(siteData, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", "eltron_website_backup.json");
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
-            showToast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে!");
-        };
-
-        window.resetToDefaultData = async () => {
-            const currentPin = siteData.adminPin;
-            siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-            siteData.adminPin = currentPin;
-            await persistSiteData("প্রাথমিক ডেমো তথ্যে রিসেট করা হয়েছে!");
-        };
-
-        // Admin Auth UI Flow
-        window.handleAdminLogin = (e) => {
-            e.preventDefault();
-            const enteredPin = document.getElementById('adminPinInput').value.trim();
-            if (enteredPin === siteData.adminPin) {
-                document.getElementById('loginErrorMsg').classList.add('hidden');
-                document.getElementById('adminPinInput').value = '';
-                document.getElementById('adminLoginModal').classList.add('hidden');
-                document.getElementById('publicWebsiteView').classList.add('hidden');
-                document.getElementById('adminDashboardView').classList.remove('hidden');
-                populateAdminForms();
-                window.scrollTo(0, 0);
-            } else {
-                document.getElementById('loginErrorMsg').classList.remove('hidden');
-            }
-        };
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        // Start App
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-        initCloudStorage();
-    </script>
-
-    <!-- Non-module UI Utility Scripts -->
-    <script>
-        function openAdminModal() {
-            document.getElementById('adminLoginModal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminLoginModal').classList.add('hidden');
-            document.getElementById('loginErrorMsg').classList.add('hidden');
-        }
-
-        function exitAdminPanel() {
-            document.getElementById('adminDashboardView').classList.add('hidden');
-            document.getElementById('publicWebsiteView').classList.remove('hidden');
-            window.scrollTo(0, 0);
-        }
-
-        function logoutAdmin() {
-            exitAdminPanel();
-            showToast("অ্যাডমিন প্যানেল থেকে লগআউট সম্পন্ন হয়েছে।");
-        }
-
-        function switchAdminTab(tabName) {
-            document.querySelectorAll('.admin-tab-panel').forEach(panel => panel.classList.add('hidden'));
-            document.getElementById('tab-' + tabName).classList.remove('hidden');
-
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                if (btn.getAttribute('data-tab') === tabName) {
-                    btn.classList.remove('bg-white', 'text-slate-700');
-                    btn.classList.add('bg-slate-900', 'text-amber-400');
-                } else {
-                    btn.classList.add('bg-white', 'text-slate-700');
-                    btn.classList.remove('bg-slate-900', 'text-amber-400');
-                }
-            });
-        }
-
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
-        }
-
-        let uiLang = 'bn';
-        function toggleLanguage() {
-            uiLang = uiLang === 'bn' ? 'en' : 'bn';
-            document.getElementById('langSwitchText').textContent = uiLang === 'bn' ? 'English' : 'বাংলা';
-            document.querySelectorAll('.ui-label').forEach(el => {
-                const txt = el.getAttribute('data-' + uiLang);
-                if (txt) el.textContent = txt;
-            });
-        }
-
-        function handlePublicInquiry(e) {
-            e.preventDefault();
-            e.target.reset();
-            showToast("ধন্যবাদ! আপনার বার্তাটি এলট্রন প্রাইভেট লিমিটেডে পাঠানো হয়েছে।");
-        }
-
-        function showToast(message, isError = false) {
-            const toast = document.getElementById('toastNotification');
-            const msgEl = document.getElementById('toastMessage');
-            const iconEl = document.getElementById('toastIcon');
-
-            msgEl.textContent = message;
-            iconEl.className = isError
-                ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg'
-                : 'fa-solid fa-circle-check text-amber-400 text-lg';
-
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 4000);
-        }
-    </script>
+    render();
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    onValue(ref(db, "eltron_website"), (snap) => {
+      if (snap.exists()) { siteData = { ...siteData, ...snap.val() }; render(); }
+    });
+  </script>
 </body>
 </html>
