@@ -8,12 +8,12 @@
     :root { --bg:#0b1220; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f8fafc; color:var(--text); min-height:100vh; }
-    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; opacity:.14; pointer-events:none; }
+    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; opacity:.18; pointer-events:none; }
     header { position:sticky; top:0; z-index:20; background:var(--bg); color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
     .nav-wrap { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:12px; }
     .brand img { height:40px; width:auto; background:#fff; padding:4px 8px; border-radius:8px; object-fit:contain; }
-    .brand-title { font-weight:700; font-size:15px; line-height:1.2; }
+    .brand-title { font-weight:700; font-size:15px; line-height:1.2; color:#fff; }
     .brand-sub { color:#cbd5e1; font-size:12px; line-height:1.3; display:block; margin-top:2px; }
     nav { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
     .nav-btn { background:transparent; color:#e2e8f0; border:1px solid transparent; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
@@ -23,19 +23,21 @@
     .page { display:none; }
     .page.active { display:block; }
 
-    .hero { position:relative; overflow:hidden; background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,41,59,.88)); color:#fff; padding:28px 24px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; min-height:260px; background-size:cover; background-position:center; }
-    .hero.has-wall::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(11,18,32,.78),rgba(15,23,42,.68)); z-index:0; }
+    /* Hero - Always high contrast over wallpaper */
+    .hero { position:relative; overflow:hidden; background-color:#0f172a; background-image:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:28px 24px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; min-height:250px; background-size:cover; background-position:center; box-shadow:0 12px 30px rgba(15,23,42,.18); }
+    .hero.has-wall::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(11,18,32,.88),rgba(15,23,42,.82)); z-index:0; }
     .hero > * { position:relative; z-index:1; }
     .hero img { max-height:96px; background:#fff; padding:10px 14px; border-radius:12px; object-fit:contain; }
     .hero > div { width:100%; min-width:0; }
-    #heroTitle { margin:0 0 8px; font-size:clamp(16px, 4.4vw, 34px); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #heroTitle { margin:0 0 8px; font-size:clamp(16px, 4.4vw, 34px); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#ffffff; }
+    #heroDesc { margin:0 0 6px; color:#f1f5f9; max-width:720px; line-height:1.55; }
+    #heroDetail { margin:0; color:#e2e8f0; max-width:760px; font-size:14px; line-height:1.6; }
 
-    .dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:20px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:20px; }
     .muted { color:var(--muted); }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-    .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:#fff; }
-    footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:#fff; }
+    .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:rgba(255,255,255,.96); }
+    footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:rgba(255,255,255,.96); }
 
     /* Showcase / Cycle */
     .showcase-wrap { margin-top:28px; }
@@ -44,13 +46,13 @@
     .cycle-flow.circle-mode { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
     .cycle-flow.circle-mode .flow-node { width:190px; border-radius:999px; text-align:center; padding:18px 14px; }
     .cycle-flow.vertical-mode { grid-template-columns:1fr; }
-    .flow-node { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; cursor:pointer; }
+    .flow-node { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:12px; padding:14px; cursor:pointer; }
     .flow-node:hover { border-color:var(--accent); }
     .flow-badge { display:inline-block; background:#0f172a; color:#fff; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; margin-bottom:6px; }
 
     .cycle-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
     .cycle-cards.vertical-mode { grid-template-columns:1fr; }
-    .cycle-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; }
+    .cycle-card { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; }
     .media-box { position:relative; background:#0f172a; height:220px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
     .media-box img { width:100%; height:100%; object-fit:contain; background:#f1f5f9; }
     .cycle-body { padding:16px; display:flex; flex-direction:column; gap:8px; }
@@ -58,7 +60,7 @@
     .meta-lbl { font-weight:700; font-size:12px; color:var(--accent); display:block; margin-bottom:2px; }
 
     /* Directors + Side-by-side Message */
-    .leader-row { display:grid; grid-template-columns:1fr; gap:16px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .leader-row { display:grid; grid-template-columns:1fr; gap:16px; background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:18px; }
     @media (min-width: 780px) { .leader-row.has-msg { grid-template-columns:1fr 1.15fr; align-items:start; } }
     .leader-photo { width:100%; max-height:260px; object-fit:contain; background:#f1f5f9; border-radius:10px; margin-bottom:10px; }
     .msg-box { background:#fffbeb; border-left:4px solid var(--accent); border-radius:10px; padding:14px 16px; }
@@ -108,15 +110,9 @@
         <img id="heroLogo" src="assets/logo.png" alt="ELTRON Logo" />
         <div>
           <h1 id="heroTitle">ELTRON PRIVATE Ltd.</h1>
-          <p id="heroDesc" style="margin:0 0 6px;color:#e2e8f0;max-width:720px;"></p>
-          <p id="heroDetail" style="margin:0;color:#cbd5e1;max-width:760px;font-size:14px;"></p>
+          <p id="heroDesc"></p>
+          <p id="heroDetail"></p>
         </div>
-      </div>
-
-      <div class="dash-grid">
-        <div class="card"><div class="muted" id="lblDashDirs">ডিরেক্টর সংখ্যা</div><h2 id="statDirs" style="margin:6px 0 0;">0</h2></div>
-        <div class="card"><div class="muted" id="lblDashProds">পণ্য ও কার্যক্রম</div><h2 id="statProds" style="margin:6px 0 0;">0</h2></div>
-        <div class="card"><div class="muted" id="lblDashStatus">অবস্থা</div><h2 id="statStatus" style="margin:6px 0 0;">Live</h2></div>
       </div>
 
       <div id="cycleShowcase" class="showcase-wrap" style="display:none;">
@@ -317,11 +313,11 @@
       const heroBox = document.getElementById("heroBox");
       if (wall) {
         bgEl.style.backgroundImage = `url("${wall}")`;
-        heroBox.style.backgroundImage = `url("${wall}")`;
+        heroBox.style.backgroundImage = `linear-gradient(135deg,rgba(11,18,32,.88),rgba(15,23,42,.82)), url("${wall}")`;
         heroBox.classList.add("has-wall");
       } else {
         bgEl.style.backgroundImage = "none";
-        heroBox.style.backgroundImage = "none";
+        heroBox.style.backgroundImage = "linear-gradient(135deg,#0f172a,#1e293b)";
         heroBox.classList.remove("has-wall");
       }
 
@@ -358,13 +354,9 @@
       document.getElementById("currentPlanText").textContent = t("currentPlan");
       document.getElementById("futurePlanText").textContent = t("futurePlan");
 
-      document.getElementById("lblDashDirs").textContent = lang === "bn" ? "ডিরেক্টর সংখ্যা" : "Directors";
-      document.getElementById("lblDashProds").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
-      document.getElementById("lblDashStatus").textContent = lang === "bn" ? "অবস্থা" : "Status";
       document.getElementById("lblDirectorsTitle").textContent = lang === "bn" ? "পরিচালনা পর্ষদ / ডিরেক্টরস" : "Board of Directors";
       document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
 
-      // Cycle & Combined
       const meta = siteData.homeCycleMeta || {};
       const layout = meta.layout || "grid";
       const cycleItems = toArr(siteData.cycleItems)
@@ -426,9 +418,7 @@
         showcase.style.display = "none";
       }
 
-      // Directors + Dynamic Role & Side-by-side Message
       const dirs = toArr(siteData.directors).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
-      document.getElementById("statDirs").textContent = dirs.length;
       const dirBox = document.getElementById("directorsList");
       dirBox.innerHTML = dirs.length ? dirs.map((d, idx) => {
         const msg = pick(d, "message");
@@ -456,9 +446,7 @@
       }));
       dirBox.querySelectorAll("[data-didx]").forEach(el => el.addEventListener("click", () => openModal(dirModal, Number(el.dataset.didx))));
 
-      // Products (supports both p.name/p.desc and p.name_bn/p.name_en)
       const prods = toArr(siteData.products).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
-      document.getElementById("statProds").textContent = prods.length;
       const prodBox = document.getElementById("productsList");
       prodBox.innerHTML = prods.length ? prods.map((p, idx) => `
         <div class="card" data-pidx="${idx}" style="cursor:pointer;">
