@@ -21,10 +21,13 @@
     main { max-width:1100px; margin:24px auto; padding:0 16px 48px; }
     .page { display:none; }
     .page.active { display:block; }
+
+    /* Hero - Unchanged layout & single-line title */
     .hero { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:24px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
     .hero img { max-height:96px; background:#fff; padding:10px 14px; border-radius:12px; }
     .hero > div { width:100%; min-width:0; }
     #heroTitle { margin:0 0 8px; font-size:clamp(16px, 4.4vw, 34px); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
     .dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:20px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
     .muted { color:var(--muted); }
@@ -33,6 +36,43 @@
     .person-img, .prod-img { width:100%; height:190px; object-fit:cover; border-radius:10px; background:#e2e8f0; margin-bottom:12px; }
     .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:#fff; }
     footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:#fff; }
+
+    /* Cycle & Showcase Section */
+    .showcase-wrap { margin-top:28px; }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .section-head h2 { margin:0; font-size:20px; }
+    .cycle-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-bottom:20px; }
+    .flow-node { background:linear-gradient(180deg,#ffffff,#f8fafc); border:1px solid var(--border); border-radius:12px; padding:14px; position:relative; cursor:pointer; transition:transform .15s, border-color .15s; }
+    .flow-node:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .flow-badge { display:inline-flex; align-items:center; gap:6px; background:#0f172a; color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+    .flow-pin { background:var(--accent); color:#fff; font-size:11px; padding:2px 7px; border-radius:999px; margin-left:6px; }
+    .cycle-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+    .cycle-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:box-shadow .15s, transform .15s; }
+    .cycle-card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,23,42,.08); border-color:#cbd5e1; }
+    .cycle-thumb-wrap { position:relative; background:#e2e8f0; height:180px; overflow:hidden; }
+    .cycle-thumb { width:100%; height:100%; object-fit:cover; display:block; }
+    .cycle-step-tag { position:absolute; top:10px; left:10px; background:rgba(15,23,42,.88); color:#fff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+    .cycle-zoom-hint { position:absolute; bottom:10px; right:10px; background:rgba(255,255,255,.92); color:#0f172a; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; }
+    .cycle-body { padding:16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .cycle-meta-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; }
+    .cycle-meta-label { font-weight:700; color:#0f172a; display:block; font-size:12px; margin-bottom:2px; }
+
+    /* Lightbox / Detail Modal */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(2,6,23,.82); z-index:100; display:none; align-items:center; justify-content:center; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-box { background:#fff; color:var(--text); width:100%; max-width:920px; max-height:92vh; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 24px 48px rgba(0,0,0,.35); }
+    .modal-top { padding:12px 16px; background:#0f172a; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .modal-controls { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .m-btn { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.22); padding:6px 10px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+    .m-btn:hover { background:rgba(255,255,255,.24); }
+    .m-btn.close { background:#dc2626; border-color:#dc2626; }
+    .modal-content { overflow-y:auto; padding:18px; display:grid; grid-template-columns:1fr; gap:18px; }
+    @media (min-width: 760px) { .modal-content.has-photo { grid-template-columns:1.15fr 1fr; } }
+    .zoom-stage { background:#0f172a; border-radius:12px; overflow:auto; max-height:420px; display:flex; align-items:center; justify-content:center; padding:12px; }
+    .zoom-stage img { max-width:100%; max-height:390px; border-radius:8px; transition:transform .18s ease; transform-origin:center center; }
+    .detail-block { margin-bottom:12px; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid var(--border); }
+    .detail-block h4 { margin:0 0 4px; font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:.3px; }
+    .detail-block p { margin:0; font-size:14px; line-height:1.55; }
   </style>
 </head>
 <body>
@@ -65,10 +105,28 @@
           <p id="heroDesc" style="margin:0;color:#e2e8f0;max-width:640px;"></p>
         </div>
       </div>
+
       <div class="dash-grid">
         <div class="card"><div class="muted" id="lblDashDirs">ডিরেক্টর সংখ্যা</div><h2 id="statDirs" style="margin:6px 0 0;">0</h2></div>
         <div class="card"><div class="muted" id="lblDashProds">পণ্য ও কার্যক্রম</div><h2 id="statProds" style="margin:6px 0 0;">0</h2></div>
-        <div class="card"><div class="muted" id="lblDashStatus">স্ট্যাটাস</div><h2 id="statStatus" style="margin:6px 0 0;">Live</h2></div>
+        <div class="card"><div class="muted" id="lblDashStatus">অবস্থা</div><h2 id="statStatus" style="margin:6px 0 0;">Live</h2></div>
+      </div>
+
+      <!-- Cycle Flow + Individual Interactive Cards -->
+      <div id="cycleShowcase" class="showcase-wrap" style="display:none;">
+        <div class="section-head">
+          <div>
+            <h2 id="cycleSectionTitle">কার্যক্রম ও প্রবৃদ্ধি চক্র</h2>
+            <div class="muted" id="cycleSectionSub" style="font-size:14px;margin-top:4px;"></div>
+          </div>
+          <div class="muted" id="cycleHint" style="font-size:12px;">বড় করে দেখতে যেকোনো কার্ডে ক্লিক করুন</div>
+        </div>
+
+        <!-- Step-by-step Cycle Overview -->
+        <div id="cycleFlowBar" class="cycle-flow"></div>
+
+        <!-- Detailed Individual Cards -->
+        <div id="cycleCardsGrid" class="cycle-cards"></div>
       </div>
     </section>
 
@@ -105,6 +163,315 @@
       <h2 id="lblProductsTitle" style="margin-top:0;">পণ্য ও কার্যক্রম</h2>
       <div id="productsList" class="grid-2"></div>
     </section>
+  </main>
+
+  <footer><span id="footerText">ELTRON PRIVATE Ltd.</span></footer>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modalTitle">বিবরণ</strong>
+        <div class="modal-controls">
+          <button class="m-btn" id="btnPrev">← পূর্ববর্তী</button>
+          <button class="m-btn" id="btnNext">পরবর্তী →</button>
+          <button class="m-btn" id="btnZoomOut">Zoom -</button>
+          <button class="m-btn" id="btnZoomReset">100%</button>
+          <button class="m-btn" id="btnZoomIn">Zoom +</button>
+          <button class="m-btn close" id="btnCloseModal">✕</button>
+        </div>
+      </div>
+      <div id="modalContent" class="modal-content">
+        <div id="modalPhotoWrap" class="zoom-stage">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div>
+          <div id="modalPurposeBox" class="detail-block">
+            <h4 id="lblModalPurpose">কেন করছি (উদ্দেশ্য)</h4>
+            <p id="modalPurpose"></p>
+          </div>
+          <div id="modalBenefitsBox" class="detail-block">
+            <h4 id="lblModalBenefits">সুবিধা</h4>
+            <p id="modalBenefits"></p>
+          </div>
+          <div id="modalDescBox" class="detail-block">
+            <h4 id="lblModalDesc">বিস্তারিত বিবরণ</h4>
+            <p id="modalDesc"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7AgLGTZaNA6Jkwy-QGgn2F-8PZyp2Jhg",
+      authDomain: "eltron-private-limited.firebaseapp.com",
+      databaseURL: "https://eltron-private-limited-default-rtdb.firebaseio.com",
+      projectId: "eltron-private-limited",
+      storageBucket: "eltron-private-limited.firebasestorage.app",
+      messagingSenderId: "735265366196",
+      appId: "1:735265366196:web:baf0b17402ca5a5ae537e1",
+      measurementId: "G-ZXGJLNKW1J"
+    };
+
+    let lang = "bn";
+    let activeModalIndex = -1;
+    let zoomLevel = 1;
+    let visibleCycleItems = [];
+
+    let siteData = {
+      logo: "",
+      companyName_bn: "ELTRON PRIVATE Ltd.",
+      companyName_en: "ELTRON PRIVATE Ltd.",
+      companyTag_bn: "কর্পোরেট পোর্টাল",
+      companyTag_en: "Corporate Portal",
+      heroDesc_bn: "কোম্পানির তথ্য অ্যাডমিন প্যানেল থেকে আপডেট করা হবে।",
+      heroDesc_en: "Company details will be synced from the admin panel.",
+      footerText_bn: "ELTRON PRIVATE Ltd.",
+      footerText_en: "ELTRON PRIVATE Ltd.",
+      about_bn: "", about_en: "",
+      chairmanName_bn: "", chairmanName_en: "",
+      chairmanMsg_bn: "", chairmanMsg_en: "",
+      mdName_bn: "", mdName_en: "",
+      mission_bn: "", mission_en: "",
+      vision_bn: "", vision_en: "",
+      currentPlan_bn: "", currentPlan_en: "",
+      futurePlan_bn: "", futurePlan_en: "",
+      homeCycleMeta: {
+        title_bn: "কার্যক্রম ও প্রবৃদ্ধি চক্র",
+        title_en: "Operations & Growth Cycle",
+        subtitle_bn: "ধাপভিত্তিক কার্যপ্রণালী ও প্রতিটি অংশের বিস্তারিত বিবরণ",
+        subtitle_en: "Step-by-step workflow and detailed breakdown of each pillar"
+      },
+      cycleItems: [],
+      directors: [],
+      products: []
+    };
+
+    const pick = (obj, base) => (obj && (obj[`${base}_${lang}`] || obj[`${base}_bn`] || obj[`${base}_en`])) || "";
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
+      document.getElementById("page-" + pageId)?.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "bn" ? "en" : "bn";
+      document.documentElement.lang = lang;
+      document.getElementById("langToggle").textContent = lang === "bn" ? "English" : "বাংলা";
+      render();
+      if (activeModalIndex >= 0) openModal(activeModalIndex);
+    });
+
+    function openModal(idx) {
+      if (!visibleCycleItems.length) return;
+      activeModalIndex = (idx + visibleCycleItems.length) % visibleCycleItems.length;
+      const item = visibleCycleItems[activeModalIndex];
+      zoomLevel = 1;
+
+      const stepPrefix = item.step ? `${lang === "bn" ? "ধাপ" : "Step"} ${item.step}: ` : "";
+      document.getElementById("modalTitle").textContent = stepPrefix + pick(item, "title");
+
+      const photoWrap = document.getElementById("modalPhotoWrap");
+      const contentBox = document.getElementById("modalContent");
+      const imgEl = document.getElementById("modalImg");
+      if (item.photo) {
+        imgEl.src = item.photo;
+        imgEl.style.transform = "scale(1)";
+        photoWrap.style.display = "flex";
+        contentBox.classList.add("has-photo");
+      } else {
+        photoWrap.style.display = "none";
+        contentBox.classList.remove("has-photo");
+      }
+
+      const purpose = pick(item, "purpose");
+      const benefits = pick(item, "benefits");
+      const desc = pick(item, "desc");
+
+      document.getElementById("lblModalPurpose").textContent = lang === "bn" ? "কেন করছি (উদ্দেশ্য)" : "Purpose / Why We Do This";
+      document.getElementById("lblModalBenefits").textContent = lang === "bn" ? "মূল সুবিধা" : "Key Benefits";
+      document.getElementById("lblModalDesc").textContent = lang === "bn" ? "বিস্তারিত বিবরণ" : "Detailed Overview";
+
+      document.getElementById("modalPurpose").textContent = purpose;
+      document.getElementById("modalPurposeBox").style.display = purpose ? "block" : "none";
+
+      document.getElementById("modalBenefits").textContent = benefits;
+      document.getElementById("modalBenefitsBox").style.display = benefits ? "block" : "none";
+
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalDescBox").style.display = desc ? "block" : "none";
+
+      document.getElementById("btnPrev").textContent = lang === "bn" ? "← পূর্ববর্তী" : "← Prev";
+      document.getElementById("btnNext").textContent = lang === "bn" ? "পরবর্তী →" : "Next →";
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeModal() {
+      activeModalIndex = -1;
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    function applyZoom(delta) {
+      zoomLevel = Math.min(2.6, Math.max(0.6, +(zoomLevel + delta).toFixed(2)));
+      document.getElementById("modalImg").style.transform = `scale(${zoomLevel})`;
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => openModal(activeModalIndex - 1));
+    document.getElementById("btnNext").addEventListener("click", () => openModal(activeModalIndex + 1));
+    document.getElementById("btnZoomIn").addEventListener("click", () => applyZoom(0.25));
+    document.getElementById("btnZoomOut").addEventListener("click", () => applyZoom(-0.25));
+    document.getElementById("btnZoomReset").addEventListener("click", () => { zoomLevel = 1; applyZoom(0); });
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (activeModalIndex < 0) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowRight") openModal(activeModalIndex + 1);
+      if (e.key === "ArrowLeft") openModal(activeModalIndex - 1);
+    });
+
+    function render() {
+      const t = (k) => siteData[`${k}_${lang}`] || siteData[`${k}_bn`] || siteData[`${k}_en`] || "";
+      const activeLogo = (siteData.logo || "").trim() || "assets/logo.png";
+      document.getElementById("headerLogo").src = activeLogo;
+      document.getElementById("heroLogo").src = activeLogo;
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.textContent = b.dataset[lang]);
+      document.getElementById("companyName").textContent = t("companyName");
+      document.getElementById("heroTitle").textContent = t("companyName");
+      document.getElementById("companyTag").textContent = t("companyTag");
+      document.getElementById("heroDesc").textContent = t("heroDesc");
+      document.getElementById("footerText").textContent = t("footerText");
+      document.getElementById("aboutText").textContent = t("about");
+      document.getElementById("chairmanMessage").textContent = t("chairmanMsg");
+      document.getElementById("chairmanName").textContent = t("chairmanName");
+      document.getElementById("mdName").textContent = t("mdName");
+      document.getElementById("missionText").textContent = t("mission");
+      document.getElementById("visionText").textContent = t("vision");
+      document.getElementById("currentPlanText").textContent = t("currentPlan");
+      document.getElementById("futurePlanText").textContent = t("futurePlan");
+
+      document.getElementById("lblDashDirs").textContent = lang === "bn" ? "ডিরেক্টর সংখ্যা" : "Directors";
+      document.getElementById("lblDashProds").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
+      document.getElementById("lblDashStatus").textContent = lang === "bn" ? "অবস্থা" : "Status";
+      document.getElementById("lblAbout").textContent = lang === "bn" ? "কোম্পানি সম্পর্কে" : "About Company";
+      document.getElementById("lblChairmanMsg").textContent = lang === "bn" ? "চেয়ারম্যানের বাণী" : "Chairman's Message";
+      document.getElementById("lblChair").textContent = lang === "bn" ? "চেয়ারম্যান" : "Chairman";
+      document.getElementById("lblMD").textContent = lang === "bn" ? "ম্যানেজিং ডিরেক্টর" : "Managing Director";
+      document.getElementById("lblDirectorsTitle").textContent = lang === "bn" ? "পরিচালনা পর্ষদ / ডিরেক্টরস" : "Board of Directors";
+      document.getElementById("lblMission").textContent = lang === "bn" ? "মিশন" : "Mission";
+      document.getElementById("lblVision").textContent = lang === "bn" ? "ভিশন" : "Vision";
+      document.getElementById("lblCurrentPlan").textContent = lang === "bn" ? "বর্তমান পরিকল্পনা" : "Current Plans";
+      document.getElementById("lblFuturePlan").textContent = lang === "bn" ? "ভবিষ্যৎ পরিকল্পনা" : "Future Plans";
+      document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
+
+      // Cycle & Interactive Cards
+      const rawCycle = Array.isArray(siteData.cycleItems) ? siteData.cycleItems : Object.values(siteData.cycleItems || {});
+      visibleCycleItems = rawCycle
+        .filter(item => item && item.visible !== false)
+        .sort((a, b) => {
+          if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+          return (Number(a.order) || 999) - (Number(b.order) || 999);
+        });
+
+      const showcase = document.getElementById("cycleShowcase");
+      if (visibleCycleItems.length) {
+        showcase.style.display = "block";
+        const meta = siteData.homeCycleMeta || {};
+        document.getElementById("cycleSectionTitle").textContent = pick(meta, "title") || (lang === "bn" ? "কার্যক্রম ও প্রবৃদ্ধি চক্র" : "Operations & Growth Cycle");
+        document.getElementById("cycleSectionSub").textContent = pick(meta, "subtitle");
+        document.getElementById("cycleHint").textContent = lang === "bn" ? "বড় করে ও জুম করে দেখতে যেকোনো কার্ডে ক্লিক করুন" : "Click any card to expand & zoom";
+
+        const flowBar = document.getElementById("cycleFlowBar");
+        flowBar.innerHTML = visibleCycleItems.map((item, idx) => {
+          const arrow = idx < visibleCycleItems.length - 1 ? " →" : " ↻";
+          const pinBadge = item.pinned ? `<span class="flow-pin">${lang === "bn" ? "হাইলাইট" : "Featured"}</span>` : "";
+          return `
+            <div class="flow-node" data-idx="${idx}">
+              <div class="flow-badge">${lang === "bn" ? "ধাপ" : "Step"} ${item.step || idx + 1}${arrow}</div>${pinBadge}
+              <div style="font-weight:700;font-size:15px;">${pick(item, "title")}</div>
+              <div class="muted" style="font-size:12px;margin-top:4px;">${pick(item, "purpose") || pick(item, "desc")}</div>
+            </div>
+          `;
+        }).join("");
+
+        const cardsGrid = document.getElementById("cycleCardsGrid");
+        cardsGrid.innerHTML = visibleCycleItems.map((item, idx) => {
+          const title = pick(item, "title");
+          const purpose = pick(item, "purpose");
+          const benefits = pick(item, "benefits");
+          const desc = pick(item, "desc");
+          return `
+            <article class="cycle-card" data-idx="${idx}">
+              ${item.photo ? `
+                <div class="cycle-thumb-wrap">
+                  <img class="cycle-thumb" src="${item.photo}" alt="${title}" />
+                  <span class="cycle-step-tag">${lang === "bn" ? "ধাপ" : "Step"} ${item.step || idx + 1}</span>
+                  <span class="cycle-zoom-hint">${lang === "bn" ? "🔍 বড় করে দেখুন" : "🔍 Expand"}</span>
+                </div>
+              ` : ""}
+              <div class="cycle-body">
+                <h3 style="margin:0;font-size:17px;">${title}</h3>
+                ${purpose ? `<div class="cycle-meta-box"><span class="cycle-meta-label">${lang === "bn" ? "কেন করছি:" : "Why:"}</span>${purpose}</div>` : ""}
+                ${benefits ? `<div class="cycle-meta-box"><span class="cycle-meta-label">${lang === "bn" ? "সুবিধা:" : "Benefits:"}</span>${benefits}</div>` : ""}
+                ${desc ? `<p class="muted" style="margin:4px 0 0;font-size:14px;line-height:1.5;">${desc}</p>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        showcase.querySelectorAll("[data-idx]").forEach(el => {
+          el.addEventListener("click", () => openModal(Number(el.dataset.idx)));
+        });
+      } else {
+        showcase.style.display = "none";
+      }
+
+      const dirs = Array.isArray(siteData.directors) ? siteData.directors : Object.values(siteData.directors || {});
+      const prods = Array.isArray(siteData.products) ? siteData.products : Object.values(siteData.products || {});
+      document.getElementById("statDirs").textContent = dirs.length;
+      document.getElementById("statProds").textContent = prods.length;
+
+      const dirBox = document.getElementById("directorsList");
+      dirBox.innerHTML = dirs.length ? dirs.map(d => `
+        <div class="card">
+          ${d.photo ? `<img class="person-img" src="${d.photo}" alt="${d.name || ""}">` : ""}
+          <h3 style="margin:0 0 4px;">${d.name || ""}</h3>
+          <div class="muted">${d.role || ""}</div>
+        </div>
+      `).join("") : `<div class="empty">${lang === "bn" ? "বর্তমানে কোনো ডিরেক্টরের তথ্য যুক্ত করা হয়নি।" : "No directors added yet."}</div>`;
+
+      const prodBox = document.getElementById("productsList");
+      prodBox.innerHTML = prods.length ? prods.map(p => `
+        <div class="card">
+          ${p.photo ? `<img class="prod-img" src="${p.photo}" alt="${p.name || ""}">` : ""}
+          <h3 style="margin:0 0 6px;">${p.name || ""}</h3>
+          <p class="muted" style="margin:0;">${p.desc || ""}</p>
+        </div>
+      `).join("") : `<div class="empty">${lang === "bn" ? "বর্তমানে কোনো পণ্য বা কার্যক্রমের তথ্য যুক্ত করা হয়নি।" : "No products listed yet."}</div>`;
+    }
+
+    render();
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    onValue(ref(db, "eltron_website"), (snap) => {
+      if (snap.exists()) { siteData = { ...siteData, ...snap.val() }; render(); }
+    });
+  </script>
+</body>
+</html>
+
   </main>
 
   <footer><span id="footerText">ELTRON PRIVATE Ltd.</span></footer>
