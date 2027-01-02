@@ -5,40 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELTRON PRIVATE Ltd.</title>
   <style>
-    :root { --bg:#0b1220; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; }
+    :root { --bg:#0b1220; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; --base-font:15px; --font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif; --img-filter:none; --dir-aspect:4 / 5; --dir-fit:cover; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f8fafc; color:var(--text); min-height:100vh; }
-    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; opacity:.18; pointer-events:none; }
+    body { margin:0; font-family:var(--font-family); font-size:var(--base-font); background:var(--bg-page, #f8fafc); color:var(--text); min-height:100vh; }
+    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; opacity:.18; pointer-events:none; filter:var(--img-filter); }
     header { position:sticky; top:0; z-index:20; background:var(--bg); color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
-    .nav-wrap { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .nav-wrap { max-width:1160px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:12px; }
-    .brand img { height:40px; width:auto; background:#fff; padding:4px 8px; border-radius:8px; object-fit:contain; }
+    .brand img { height:40px; width:auto; background:#fff; padding:4px 8px; border-radius:8px; object-fit:contain; filter:var(--img-filter); }
     .brand-title { font-weight:700; font-size:15px; line-height:1.2; color:#fff; }
     .brand-sub { color:#cbd5e1; font-size:12px; line-height:1.3; display:block; margin-top:2px; }
     nav { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-    .nav-btn { background:transparent; color:#e2e8f0; border:1px solid transparent; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
+    .nav-btn { background:transparent; color:#e2e8f0; border:1px solid transparent; padding:8px 11px; border-radius:8px; cursor:pointer; font-size:13px; white-space:nowrap; }
     .nav-btn.active, .nav-btn:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); color:#fff; }
+    .nav-portal { background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,.22); padding:8px 11px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; white-space:nowrap; }
+    .nav-portal:hover { border-color:var(--accent); }
     .lang-btn { background:var(--accent); color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600; }
-    main { max-width:1120px; margin:24px auto; padding:0 16px 48px; }
+    main { max-width:1160px; margin:24px auto; padding:0 16px 48px; }
     .page { display:none; }
     .page.active { display:block; }
 
-    .hero { position:relative; overflow:hidden; background-color:#0f172a; background-image:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:28px 24px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; min-height:250px; background-size:cover; background-position:center; box-shadow:0 12px 30px rgba(15,23,42,.18); }
+    .hero-top { display:grid; grid-template-columns:1fr; gap:14px; align-items:stretch; }
+    @media (min-width:860px) { .hero-top { grid-template-columns:1fr 230px; } }
+    .hero { position:relative; overflow:hidden; background-color:#0f172a; background-image:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:28px 24px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; min-height:250px; background-size:cover; background-position:center; box-shadow:0 12px 30px rgba(15,23,42,.18); cursor:pointer; }
     .hero.has-wall::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(11,18,32,.88),rgba(15,23,42,.82)); z-index:0; }
     .hero > * { position:relative; z-index:1; }
-    .hero img { max-height:96px; background:#fff; padding:10px 14px; border-radius:12px; object-fit:contain; }
+    .hero img { max-height:96px; background:#fff; padding:10px 14px; border-radius:12px; object-fit:contain; filter:var(--img-filter); }
     .hero > div { width:100%; min-width:0; }
     #heroTitle { margin:0 0 8px; font-size:clamp(16px, 4.4vw, 34px); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#ffffff; }
     #heroDesc { margin:0 0 6px; color:#f1f5f9; max-width:720px; line-height:1.55; }
     #heroDetail { margin:0; color:#e2e8f0; max-width:760px; font-size:14px; line-height:1.6; }
 
+    .quick-stack { display:flex; flex-direction:column; gap:12px; justify-content:space-between; }
+    .quick-card { flex:1; background:rgba(255,255,255,.97); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:center; gap:6px; cursor:pointer; text-align:left; }
+    .quick-card:hover { border-color:var(--accent); }
+    .quick-card strong { font-size:14px; color:#0f172a; }
+    .quick-card span { font-size:12px; color:var(--muted); }
+
+    .home-grid { display:grid; grid-template-columns:1fr; gap:20px; margin-top:24px; }
+    @media (min-width:860px) {
+      .home-grid.has-concerns.side-left { grid-template-columns:300px 1fr; align-items:start; }
+      .home-grid.has-concerns.side-right { grid-template-columns:1fr 300px; align-items:start; }
+      .home-grid.has-concerns.side-right .concern-panel { order:2; }
+    }
+    .concern-panel { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .concern-heading { margin:0 0 10px; font-size:14px; font-weight:600; }
+    .concern-list { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:10px; }
+    .concern-item { line-height:1.45; }
+    .concern-media { margin-top:6px; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#f8fafc; cursor:pointer; }
+    .concern-media img { width:100%; height:130px; object-fit:cover; display:block; filter:var(--img-filter); }
+    .concern-cap { padding:6px 8px; font-size:10px; color:#334155; background:#fff; }
+    .concern-media.pos-top-right .concern-cap, .concern-media.pos-bottom-right .concern-cap { text-align:right; }
+    .concern-media.pos-center .concern-cap { text-align:center; }
+
     .card { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:20px; }
     .muted { color:var(--muted); }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:10px; }
+    .gallery-tile { background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; cursor:pointer; }
+    .gallery-tile img { width:100%; height:120px; object-fit:cover; display:block; filter:var(--img-filter); }
+    .gallery-cap { padding:6px 8px; font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .stack-col { display:flex; flex-direction:column; gap:16px; }
     .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:rgba(255,255,255,.96); }
-    footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:rgba(255,255,255,.96); }
 
-    .showcase-wrap { margin-top:28px; }
+    footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:rgba(255,255,255,.96); }
+    .footer-meta { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:8px; font-size:12px; }
+    .footer-meta.static-only { pointer-events:none; user-select:text; }
+
+    .showcase-wrap { margin-top:0; }
     .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
     .cycle-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:18px; }
     .cycle-flow.circle-mode { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
@@ -52,14 +86,17 @@
     .cycle-cards.vertical-mode { grid-template-columns:1fr; }
     .cycle-card { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; }
     .media-box { position:relative; background:#0f172a; height:220px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .media-box img { width:100%; height:100%; object-fit:contain; background:#f1f5f9; }
+    .media-box img { width:100%; height:100%; object-fit:contain; background:#f1f5f9; filter:var(--img-filter); }
     .cycle-body { padding:16px; display:flex; flex-direction:column; gap:8px; }
     .meta-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; }
     .meta-lbl { font-weight:700; font-size:12px; color:var(--accent); display:block; margin-bottom:2px; }
 
+    .about-hero-img { width:100%; max-height:360px; object-fit:cover; border-radius:12px; margin:12px 0 16px; display:block; cursor:pointer; filter:var(--img-filter); }
+
     .leader-row { display:grid; grid-template-columns:1fr; gap:16px; background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:18px; }
-    @media (min-width: 780px) { .leader-row.has-msg { grid-template-columns:1fr 1.15fr; align-items:start; } }
-    .leader-photo { width:100%; max-height:260px; object-fit:contain; background:#f1f5f9; border-radius:10px; margin-bottom:10px; }
+    @media (min-width: 780px) { .leader-row.has-msg { grid-template-columns:300px 1fr; align-items:start; } }
+    .leader-photo-frame { width:100%; aspect-ratio:var(--dir-aspect); overflow:hidden; border-radius:10px; background:#f1f5f9; margin-bottom:10px; }
+    .leader-photo { width:100%; height:100%; object-fit:var(--dir-fit); display:block; filter:var(--img-filter); }
     .msg-box { background:#fffbeb; border-left:4px solid var(--accent); border-radius:10px; padding:14px 16px; }
 
     .chip-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
@@ -74,7 +111,9 @@
     .modal-content { overflow-y:auto; padding:18px; display:grid; grid-template-columns:1fr; gap:18px; }
     @media (min-width:760px) { .modal-content.has-photo { grid-template-columns:1.15fr 1fr; } }
     .zoom-stage { background:#0f172a; border-radius:12px; overflow:auto; max-height:430px; display:flex; align-items:center; justify-content:center; padding:12px; }
-    .zoom-stage img { max-width:100%; max-height:400px; object-fit:contain; transition:transform .18s ease; }
+    .zoom-stage img { max-width:100%; max-height:400px; object-fit:contain; transition:transform .18s ease; filter:var(--img-filter); }
+    .gate-box { max-width:440px; width:100%; background:#fff; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; }
+    .gate-box input { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
   </style>
 </head>
 <body>
@@ -93,7 +132,9 @@
         <button class="nav-btn" data-page="about" data-bn="এবাউট" data-en="About">এবাউট</button>
         <button class="nav-btn" data-page="directors" data-bn="ডিরেক্টরস" data-en="Directors">ডিরেক্টরস</button>
         <button class="nav-btn" data-page="plans" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">মিশন ও ভিশন</button>
-        <button class="nav-btn" data-page="products" data-bn="পণ্য ও কার্যক্রম" data-en="Products">পণ্য ও কার্যক্রম</button>
+        <button class="nav-btn" data-page="products" data-bn="পণ্য ও গ্যালারি" data-en="Products">পণ্য ও গ্যালারি</button>
+        <button class="nav-portal" id="navShareholderLogin">শেয়ারহোল্ডার লগইন</button>
+        <button class="nav-portal" id="navShareApply">শেয়ার আবেদন ফরম</button>
         <button class="lang-btn" id="langToggle">English</button>
       </nav>
     </div>
@@ -101,37 +142,57 @@
 
   <main>
     <section id="page-home" class="page active">
-      <div id="heroBox" class="hero">
-        <img id="heroLogo" src="assets/logo.png" alt="ELTRON Logo" />
-        <div>
-          <h1 id="heroTitle">ELTRON PRIVATE Ltd.</h1>
-          <p id="heroDesc"></p>
-          <p id="heroDetail"></p>
+      <div class="hero-top">
+        <div id="heroBox" class="hero">
+          <img id="heroLogo" src="assets/logo.png" alt="ELTRON Logo" />
+          <div>
+            <h1 id="heroTitle">ELTRON PRIVATE Ltd.</h1>
+            <p id="heroDesc"></p>
+            <p id="heroDetail"></p>
+          </div>
+        </div>
+
+        <div class="quick-stack">
+          <button type="button" class="quick-card" id="quickShareholderLogin">
+            <strong id="quickLoginTitle">শেয়ারহোল্ডার লগইন</strong>
+            <span id="quickLoginSub">অ্যাডমিন প্রদত্ত আইডি ও পাসওয়ার্ড</span>
+          </button>
+          <button type="button" class="quick-card" id="quickShareApply">
+            <strong id="quickApplyTitle">শেয়ার আবেদন ফরম</strong>
+            <span id="quickApplySub">অ্যাক্টিভেশন কোড দিয়ে প্রবেশ</span>
+          </button>
         </div>
       </div>
 
-      <div id="cycleShowcase" class="showcase-wrap" style="display:none;">
-        <div class="section-head">
-          <div>
-            <h2 id="cycleTitle" style="margin:0;">কার্যক্রম ও প্রবৃদ্ধি চক্র</h2>
-            <div id="cycleSub" class="muted" style="font-size:14px;margin-top:4px;"></div>
+      <div id="homeGrid" class="home-grid">
+        <aside id="concernPanel" class="concern-panel" style="display:none;">
+          <h3 id="concernHeading" class="concern-heading">সিস্টেম কনসার্ন</h3>
+          <ol id="concernList" class="concern-list"></ol>
+        </aside>
+
+        <div id="cycleShowcase" class="showcase-wrap" style="display:none;">
+          <div class="section-head">
+            <div>
+              <h2 id="cycleTitle" style="margin:0;">কার্যক্রম ও প্রবৃদ্ধি চক্র</h2>
+              <div id="cycleSub" class="muted" style="font-size:14px;margin-top:4px;"></div>
+            </div>
           </div>
-          <div id="cycleHint" class="muted" style="font-size:12px;"></div>
+          <div id="cycleCombinedWrap" class="card" style="display:none;margin-bottom:16px;text-align:center;">
+            <img id="cycleCombinedImg" src="" alt="" style="max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;cursor:pointer;filter:var(--img-filter);" />
+          </div>
+          <div id="cycleFlow" class="cycle-flow"></div>
+          <div id="cycleCards" class="cycle-cards"></div>
         </div>
-        <div id="cycleCombinedWrap" class="card" style="display:none;margin-bottom:16px;text-align:center;">
-          <img id="cycleCombinedImg" src="" alt="" style="max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;cursor:pointer;" />
-        </div>
-        <div id="cycleFlow" class="cycle-flow"></div>
-        <div id="cycleCards" class="cycle-cards"></div>
       </div>
     </section>
 
     <section id="page-about" class="page">
       <div class="card">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
           <img id="aboutLogo" src="assets/logo.png" alt="" style="height:56px;background:#f8fafc;padding:6px 10px;border-radius:10px;object-fit:contain;" />
           <h2 id="aboutCompanyTitle" style="margin:0;"></h2>
         </div>
+        <img id="aboutHeroImg" class="about-hero-img" src="" alt="" style="display:none;" />
         <p id="aboutText" style="line-height:1.65;"></p>
 
         <div style="margin-top:18px;">
@@ -157,7 +218,7 @@
     </section>
 
     <section id="page-plans" class="page">
-      <div class="grid-2">
+      <div id="plansGrid" class="grid-2">
         <div class="card"><h3 id="lblMission">মিশন</h3><p id="missionText"></p></div>
         <div class="card"><h3 id="lblVision">ভিশন</h3><p id="visionText"></p></div>
         <div class="card"><h3 id="lblCurrentPlan">বর্তমান পরিকল্পনা</h3><p id="currentPlanText"></p></div>
@@ -166,12 +227,37 @@
     </section>
 
     <section id="page-products" class="page">
-      <h2 id="lblProductsTitle" style="margin-top:0;">পণ্য ও কার্যক্রম</h2>
-      <div id="productsList" class="grid-2"></div>
+      <h2 id="lblProductsTitle" style="margin-top:0;">পণ্য ও গ্যালারি</h2>
+      <div id="productsList" class="gallery-grid"></div>
     </section>
   </main>
 
-  <footer><span id="footerText">ELTRON PRIVATE Ltd.</span></footer>
+  <footer>
+    <div id="footerText">ELTRON PRIVATE Ltd.</div>
+    <div id="footerMeta" class="footer-meta static-only"></div>
+  </footer>
+
+  <div id="gateModal" class="modal-backdrop">
+    <div class="gate-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="gateTitle">শেয়ারহোল্ডার লগইন</strong>
+        <button class="m-btn close" id="btnCloseGate">✕</button>
+      </div>
+      <div id="gateLoginFields">
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">ইউজার আইডি বা ইমেইল</label>
+        <input id="gateUserId" type="text" placeholder="অ্যাডমিন থেকে দেওয়া আইডি/ইমেইল" />
+        <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;">পাসওয়ার্ড</label>
+        <input id="gatePass" type="password" placeholder="পাসওয়ার্ড" />
+        <button class="lang-btn" id="btnGateLoginGo" style="width:100%;margin-top:12px;">অ্যাপসে প্রবেশ করুন</button>
+      </div>
+      <div id="gateCodeFields" style="display:none;">
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">অ্যাক্টিভেশন / গোপনীয়তা কোড</label>
+        <input id="gateCodeInput" type="text" placeholder="যেমন: ELT-123456" />
+        <button class="lang-btn" id="btnGateCodeGo" style="width:100%;margin-top:12px;">আবেদন ফরম খুলুন</button>
+      </div>
+      <div id="gateMsg" style="color:#dc2626;font-size:13px;min-height:18px;"></div>
+    </div>
+  </div>
 
   <div id="detailModal" class="modal-backdrop">
     <div class="modal-box">
@@ -218,12 +304,26 @@
       companyName_bn: "ELTRON PRIVATE Ltd.", companyName_en: "ELTRON PRIVATE Ltd.",
       companyTag_bn: "", companyTag_en: "",
       heroDesc_bn: "", heroDesc_en: "", heroDetail_bn: "", heroDetail_en: "",
+      hideHeroZoomHint: true,
+      aboutBannerTitle_bn: "", aboutBannerTitle_en: "", aboutBannerColor: "#0f172a", aboutHeroPhoto: "",
       footerText_bn: "© ২০২৭ এলট্রন প্রাইভেট লিমিটেড। সর্বস্বত্ব সংরক্ষিত।",
       footerText_en: "© 2027 Eltron Private Limited. All rights reserved.",
-      about_bn: "", about_en: "", address_bn: "", address_en: "", phone: "",
+      footerStaticOnly: true,
+      missionVisionStack: true,
+      productGalleryMode: "gallery",
+      portalLinks: {
+        loginLabel_bn: "শেয়ারহোল্ডার লগইন", loginLabel_en: "Shareholder Login",
+        appUrl: "https://app.eltronbd.com",
+        applyLabel_bn: "শেয়ার আবেদন ফরম", applyLabel_en: "Share Application Form",
+        applyUrl: "https://apply.eltronbd.com"
+      },
+      activationCodes: [],
+      about_bn: "", about_en: "", address_bn: "", address_en: "", phone: "", email: "", websiteUrl: "",
       businessAreas: [], businessLines: [],
-      mission_bn: "", mission_en: "", vision_bn: "", vision_en: "",
-      currentPlan_bn: "", currentPlan_en: "", futurePlan_bn: "", futurePlan_en: "",
+      concernMeta: { heading_bn: "সিস্টেম কনসার্ন", heading_en: "System Concern", headingColor: "#0f172a", fontSize: 9.5, textColor: "#1e293b", side: "left" },
+      systemConcerns: [],
+      directorMeta: { aspectRatio: "4 / 5", objectFit: "cover" },
+      theme: { bgColor: "#f8fafc", textColor: "#0f172a", accentColor: "#d97706", fontFamily: "system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif", fontSize: 15, imgFilter: "none" },
       homeCycleMeta: { layout: "grid", combinedPhoto: "", title_bn: "", title_en: "", subtitle_bn: "", subtitle_en: "" },
       cycleItems: [], directors: [], products: []
     };
@@ -237,6 +337,49 @@
       document.getElementById("page-" + pageId)?.classList.add("active");
     }
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
+
+    function openGate(mode) {
+      const pl = siteData.portalLinks || {};
+      document.getElementById("gateMsg").textContent = "";
+      if (mode === "login") {
+        document.getElementById("gateTitle").textContent = lang === "bn" ? (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন") : (pl.loginLabel_en || "Shareholder Login");
+        document.getElementById("gateLoginFields").style.display = "block";
+        document.getElementById("gateCodeFields").style.display = "none";
+      } else {
+        document.getElementById("gateTitle").textContent = lang === "bn" ? (pl.applyLabel_bn || "শেয়ার আবেদন ফরম") : (pl.applyLabel_en || "Share Application Form");
+        document.getElementById("gateLoginFields").style.display = "none";
+        document.getElementById("gateCodeFields").style.display = "block";
+      }
+      document.getElementById("gateModal").classList.add("open");
+    }
+    document.getElementById("btnCloseGate").addEventListener("click", () => document.getElementById("gateModal").classList.remove("open"));
+    document.getElementById("gateModal").addEventListener("click", (e) => { if (e.target.id === "gateModal") e.currentTarget.classList.remove("open"); });
+
+    ["navShareholderLogin", "quickShareholderLogin"].forEach(id => document.getElementById(id).addEventListener("click", () => openGate("login")));
+    ["navShareApply", "quickShareApply"].forEach(id => document.getElementById(id).addEventListener("click", () => openGate("apply")));
+
+    document.getElementById("btnGateLoginGo").addEventListener("click", () => {
+      const uid = document.getElementById("gateUserId").value.trim();
+      const pass = document.getElementById("gatePass").value;
+      if (!uid || !pass) {
+        document.getElementById("gateMsg").textContent = lang === "bn" ? "ইউজার আইডি ও পাসওয়ার্ড দিন।" : "Enter User ID and Password.";
+        return;
+      }
+      const target = (siteData.portalLinks?.appUrl || "https://app.eltronbd.com") + "?prefill=" + encodeURIComponent(uid);
+      window.open(target, "_blank", "noopener");
+    });
+
+    document.getElementById("btnGateCodeGo").addEventListener("click", () => {
+      const code = document.getElementById("gateCodeInput").value.trim().toUpperCase();
+      const codes = toArr(siteData.activationCodes);
+      const valid = codes.some(c => String(c.code || "").trim().toUpperCase() === code && (c.status || "active") === "active");
+      if (!valid) {
+        document.getElementById("gateMsg").textContent = lang === "bn" ? "সঠিক বা সক্রিয় অ্যাক্টিভেশন কোড দিন।" : "Invalid or inactive activation code.";
+        return;
+      }
+      const target = (siteData.portalLinks?.applyUrl || "https://apply.eltronbd.com") + "?code=" + encodeURIComponent(code);
+      window.open(target, "_blank", "noopener");
+    });
 
     document.getElementById("langToggle").addEventListener("click", () => {
       lang = lang === "bn" ? "en" : "bn";
@@ -279,7 +422,22 @@
     document.getElementById("btnCloseModal").addEventListener("click", closeModal);
     document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") closeModal(); });
 
+    function applyTheme() {
+      const th = siteData.theme || {};
+      const dm = siteData.directorMeta || {};
+      const root = document.documentElement.style;
+      root.setProperty("--bg-page", th.bgColor || "#f8fafc");
+      root.setProperty("--text", th.textColor || "#0f172a");
+      root.setProperty("--accent", th.accentColor || "#d97706");
+      root.setProperty("--font-family", th.fontFamily || "system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif");
+      root.setProperty("--base-font", `${Number(th.fontSize) || 15}px`);
+      root.setProperty("--img-filter", th.imgFilter || "none");
+      root.setProperty("--dir-aspect", dm.aspectRatio || "4 / 5");
+      root.setProperty("--dir-fit", dm.objectFit || "cover");
+    }
+
     function render() {
+      applyTheme();
       const t = (k) => siteData[`${k}_${lang}`] || siteData[`${k}_bn`] || siteData[`${k}_en`] || "";
       const logo = (siteData.logo || "").trim() || "assets/logo.png";
       const wall = (siteData.wallpaper || "").trim();
@@ -287,6 +445,16 @@
       document.getElementById("headerLogo").src = logo;
       document.getElementById("heroLogo").src = logo;
       document.getElementById("aboutLogo").src = logo;
+
+      const pl = siteData.portalLinks || {};
+      const loginLbl = lang === "bn" ? (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন") : (pl.loginLabel_en || "Shareholder Login");
+      const applyLbl = lang === "bn" ? (pl.applyLabel_bn || "শেয়ার আবেদন ফরম") : (pl.applyLabel_en || "Share Application Form");
+      document.getElementById("navShareholderLogin").textContent = loginLbl;
+      document.getElementById("navShareApply").textContent = applyLbl;
+      document.getElementById("quickLoginTitle").textContent = loginLbl;
+      document.getElementById("quickApplyTitle").textContent = applyLbl;
+      document.getElementById("quickLoginSub").textContent = lang === "bn" ? "অ্যাডমিন প্রদত্ত আইডি ও পাসওয়ার্ড" : "Admin-issued ID & Password";
+      document.getElementById("quickApplySub").textContent = lang === "bn" ? "অ্যাক্টিভেশন কোড দিয়ে প্রবেশ" : "Enter with activation code";
 
       const bgEl = document.getElementById("wallpaperBg");
       const heroBox = document.getElementById("heroBox");
@@ -300,14 +468,40 @@
         heroBox.classList.remove("has-wall");
       }
 
+      heroBox.onclick = () => {
+        if (wall || logo) {
+          openModal([{ title: t("companyName"), photo: wall || logo, fields: [{ lbl: lang === "bn" ? "বিবরণ" : "Overview", val: t("heroDesc") || t("heroDetail") }] }], 0);
+        }
+      };
+
       document.querySelectorAll(".nav-btn").forEach(b => b.textContent = b.dataset[lang]);
       document.getElementById("companyName").textContent = t("companyName");
       document.getElementById("heroTitle").textContent = t("companyName");
-      document.getElementById("aboutCompanyTitle").textContent = t("companyName");
+
+      const aboutTitle = pick(siteData, "aboutBannerTitle") || t("companyName");
+      const aboutTitleEl = document.getElementById("aboutCompanyTitle");
+      aboutTitleEl.textContent = aboutTitle;
+      aboutTitleEl.style.color = siteData.aboutBannerColor || "var(--text)";
+
+      const aboutHeroEl = document.getElementById("aboutHeroImg");
+      if (siteData.aboutHeroPhoto) {
+        aboutHeroEl.src = siteData.aboutHeroPhoto;
+        aboutHeroEl.style.display = "block";
+        aboutHeroEl.onclick = () => openModal([{ title: aboutTitle, photo: siteData.aboutHeroPhoto, fields: [{ lbl: lang === "bn" ? "পরিচিতি" : "About", val: t("about") }] }], 0);
+      } else {
+        aboutHeroEl.style.display = "none";
+      }
+
       document.getElementById("companyTag").textContent = t("companyTag");
       document.getElementById("heroDesc").textContent = t("heroDesc");
       document.getElementById("heroDetail").textContent = t("heroDetail");
       document.getElementById("footerText").textContent = t("footerText");
+
+      const metaParts = [siteData.phone, siteData.email, siteData.websiteUrl].filter(Boolean);
+      const footerMetaEl = document.getElementById("footerMeta");
+      footerMetaEl.classList.toggle("static-only", siteData.footerStaticOnly !== false);
+      footerMetaEl.innerHTML = metaParts.map(x => `<span>${x}</span>`).join("");
+
       document.getElementById("aboutText").textContent = t("about");
       document.getElementById("aboutAddress").textContent = t("address");
       document.getElementById("aboutPhone").textContent = siteData.phone || "";
@@ -325,12 +519,52 @@
         <div class="card"><h4 style="margin:0 0 6px;">${pick(b, "title")}</h4><p class="muted" style="margin:0;">${pick(b, "desc")}</p></div>
       `).join("") || "";
 
+      const plansGrid = document.getElementById("plansGrid");
+      plansGrid.className = siteData.missionVisionStack !== false ? "stack-col" : "grid-2";
       document.getElementById("missionText").textContent = t("mission");
       document.getElementById("visionText").textContent = t("vision");
       document.getElementById("currentPlanText").textContent = t("currentPlan");
       document.getElementById("futurePlanText").textContent = t("futurePlan");
       document.getElementById("lblDirectorsTitle").textContent = lang === "bn" ? "পরিচালনা পর্ষদ / ডিরেক্টরস" : "Board of Directors";
-      document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও কার্যক্রম" : "Products & Operations";
+      document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও গ্যালারি" : "Products & Gallery";
+
+      const cMeta = siteData.concernMeta || {};
+      const concerns = toArr(siteData.systemConcerns).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+      const concernPanel = document.getElementById("concernPanel");
+      const homeGrid = document.getElementById("homeGrid");
+      if (concerns.length) {
+        concernPanel.style.display = "block";
+        homeGrid.className = `home-grid has-concerns side-${cMeta.side === "right" ? "right" : "left"}`;
+        const cHeading = document.getElementById("concernHeading");
+        cHeading.textContent = pick(cMeta, "heading") || (lang === "bn" ? "সিস্টেম কনসার্ন" : "System Concern");
+        cHeading.style.color = cMeta.headingColor || "#0f172a";
+
+        const cSize = Math.min(10, Math.max(8, Number(cMeta.fontSize) || 9.5));
+        const cList = document.getElementById("concernList");
+        cList.innerHTML = concerns.map((sc, idx) => {
+          const pos = sc.position || "bottom-left";
+          const cap = pick(sc, "caption");
+          const txt = pick(sc, "text");
+          const mediaHtml = sc.photo ? `
+            <div class="concern-media pos-${pos}" data-scidx="${idx}">
+              ${pos.startsWith("top-") && cap ? `<div class="concern-cap">${cap}</div>` : ""}
+              <img src="${sc.photo}" alt="${cap || txt || ""}" />
+              ${!pos.startsWith("top-") && cap ? `<div class="concern-cap">${cap}</div>` : ""}
+            </div>
+          ` : "";
+          return `<li class="concern-item" style="font-size:${cSize}px;color:${sc.color || cMeta.textColor || "#1e293b"};">${txt}${mediaHtml}</li>`;
+        }).join("");
+
+        const scModal = concerns.map(sc => ({
+          title: pick(sc, "caption") || pick(sc, "text") || "System Concern",
+          photo: sc.photo || "",
+          fields: [{ lbl: lang === "bn" ? "কনসার্ন" : "Concern", val: pick(sc, "text") }]
+        }));
+        cList.querySelectorAll("[data-scidx]").forEach(el => el.addEventListener("click", () => openModal(scModal, Number(el.dataset.scidx))));
+      } else {
+        concernPanel.style.display = "none";
+        homeGrid.className = "home-grid";
+      }
 
       const meta = siteData.homeCycleMeta || {};
       const layout = meta.layout || "grid";
@@ -351,7 +585,6 @@
         showcase.style.display = "block";
         document.getElementById("cycleTitle").textContent = pick(meta, "title") || (lang === "bn" ? "কার্যক্রম ও প্রবৃদ্ধি চক্র" : "Operations & Growth Cycle");
         document.getElementById("cycleSub").textContent = pick(meta, "subtitle");
-        document.getElementById("cycleHint").textContent = lang === "bn" ? "বড় করে ও জুম করে দেখতে ক্লিক করুন" : "Click any card to zoom";
 
         const flowEl = document.getElementById("cycleFlow");
         flowEl.className = "cycle-flow " + (layout === "circle" ? "circle-mode" : layout === "vertical" ? "vertical-mode" : "");
@@ -398,7 +631,7 @@
         return `
           <div class="leader-row ${msg ? "has-msg" : ""}" data-didx="${idx}" style="cursor:pointer;">
             <div>
-              ${d.photo ? `<img class="leader-photo" src="${d.photo}" alt="${pick(d, "name")}" />` : ""}
+              ${d.photo ? `<div class="leader-photo-frame"><img class="leader-photo" src="${d.photo}" alt="${pick(d, "name")}" /></div>` : ""}
               <h3 style="margin:0 0 4px;">${pick(d, "name")}</h3>
               <div style="font-weight:600;color:var(--accent);">${pick(d, "role")}</div>
               ${pick(d, "profile") ? `<p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.55;">${pick(d, "profile")}</p>` : ""}
@@ -419,9 +652,16 @@
 
       const prods = toArr(siteData.products).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       const prodBox = document.getElementById("productsList");
-      prodBox.innerHTML = prods.length ? prods.map((p, idx) => `
+      const isGallery = (siteData.productGalleryMode || "gallery") === "gallery";
+      prodBox.className = isGallery ? "gallery-grid" : "grid-2";
+      prodBox.innerHTML = prods.length ? prods.map((p, idx) => isGallery ? `
+        <div class="gallery-tile" data-pidx="${idx}">
+          ${p.photo ? `<img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" />` : `<div style="height:120px;background:#f1f5f9;"></div>`}
+          <div class="gallery-cap">${pick(p, "name") || ""}</div>
+        </div>
+      ` : `
         <div class="card" data-pidx="${idx}" style="cursor:pointer;">
-          ${p.photo ? `<div class="media-box" style="margin-bottom:12px;border-radius:10px;"><img src="${p.photo}" alt="${pick(p, "name")}" /></div>` : ""}
+          ${p.photo ? `<div class="media-box" style="margin-bottom:12px;border-radius:10px;"><img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" /></div>` : ""}
           <h3 style="margin:0 0 6px;">${pick(p, "name")}</h3>
           ${pick(p, "category") ? `<div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px;">${pick(p, "category")}</div>` : ""}
           <p class="muted" style="margin:0;line-height:1.55;">${pick(p, "desc")}</p>
@@ -447,4 +687,3 @@
   </script>
 </body>
 </html>
- 
