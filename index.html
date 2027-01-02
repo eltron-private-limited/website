@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELTRON PRIVATE Ltd.</title>
   <style>
-    :root { --bg:#0b1220; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; --base-font:15px; --font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif; --img-filter:none; --dir-aspect:4 / 5; --dir-fit:contain; }
+    :root {
+      --bg:#0b1220; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0;
+      --base-font:15px; --font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif;
+      --img-filter:none; --dir-aspect:4 / 5; --dir-fit:cover;
+    }
     * { box-sizing:border-box; }
-    html, body { margin:0; padding:0; min-height:100vh; display:flex; flex-direction:column; font-family:var(--font-family); font-size:var(--base-font); background:var(--bg-page, #ffffff); color:var(--text); }
-    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:contain; background-position:center top; background-repeat:no-repeat; opacity:.08; pointer-events:none; filter:var(--img-filter); }
+    html, body {
+      margin:0; padding:0; min-height:100vh; display:flex; flex-direction:column;
+      font-family:var(--font-family); font-size:var(--base-font);
+      background:var(--bg-page, #ffffff); color:var(--text);
+    }
+
     header { position:sticky; top:0; z-index:20; background:var(--bg); color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
     .nav-wrap { max-width:1160px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:12px; }
@@ -18,102 +26,116 @@
     nav { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
     .nav-btn { background:transparent; color:#e2e8f0; border:1px solid transparent; padding:7px 11px; border-radius:8px; cursor:pointer; font-size:13px; white-space:nowrap; }
     .nav-btn.active, .nav-btn:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); color:#fff; }
-    .nav-portal { background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,.25); padding:7px 11px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; white-space:nowrap; }
+    .nav-portal { background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,.25); padding:7px 11px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; white-nowrap; }
     .nav-portal:hover { border-color:var(--accent); }
     .lang-btn { background:var(--accent); color:#fff; border:none; padding:7px 12px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
 
-    main { flex:1 0 auto; width:100%; max-width:1160px; margin:18px auto 0; padding:0 16px 28px; }
+    main { flex:1 0 auto; width:100%; max-width:1160px; margin:16px auto 0; padding:0 16px 28px; }
     .page { display:none; }
     .page.active { display:block; }
 
-    /* Plain / Flat Page Banner + Full-View Hero Image */
-    .page-banner { background:#0f172a; color:#fff; border-radius:8px; padding:12px 16px; display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-    .page-banner img { height:34px; background:#fff; padding:3px 7px; border-radius:6px; object-fit:contain; filter:var(--img-filter); }
-    .page-banner-title { margin:0; font-size:clamp(16px,3vw,22px); font-weight:700; }
-    .page-hero-wrap { margin-bottom:18px; }
-    .page-hero-img { width:100%; max-height:460px; object-fit:contain; background:#f8fafc; border-radius:8px; display:block; cursor:pointer; filter:var(--img-filter); }
-    .page-hero-cap { font-size:13px; color:var(--muted); margin-top:6px; }
+    /* Unified Page Header Banner + Compact Full-Bleed Hero Image */
+    .page-banner { background:#0f172a; color:#fff; border-radius:8px; padding:11px 16px; display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+    .page-banner img { height:32px; background:#fff; padding:3px 7px; border-radius:6px; object-fit:contain; filter:var(--img-filter); }
+    .page-banner-title { margin:0; font-size:clamp(16px,2.8vw,21px); font-weight:700; }
 
-    /* Home Hero (Full view, no crop) */
-    .hero { position:relative; overflow:hidden; background:#0f172a; color:#fff; padding:22px; border-radius:10px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; cursor:pointer; }
-    .hero.has-wall { background:#0b1220; padding:0; }
-    .hero-wall-img { width:100%; max-height:460px; object-fit:contain; display:block; background:#0b1220; filter:var(--img-filter); }
-    .hero-overlay { padding:18px 20px; width:100%; background:#0f172a; }
-    .hero img.hero-logo { max-height:64px; background:#fff; padding:6px 10px; border-radius:8px; object-fit:contain; filter:var(--img-filter); }
-    #heroTitle { margin:0 0 6px; font-size:clamp(18px,4vw,30px); line-height:1.25; color:#fff; }
-    #heroDesc { margin:0 0 4px; color:#f1f5f9; max-width:780px; line-height:1.5; }
-    #heroDetail { margin:0; color:#cbd5e1; max-width:780px; font-size:14px; line-height:1.55; }
+    .hero-frame {
+      position:relative; width:100%; max-height:290px; overflow:hidden;
+      border-radius:10px; background:#0f172a; margin-bottom:14px; cursor:pointer;
+    }
+    .hero-frame img.hero-photo {
+      width:100%; height:290px; object-fit:cover; object-position:center;
+      display:block; filter:var(--img-filter);
+    }
+    .hero-caption-bar {
+      padding:12px 16px; background:#0f172a; color:#fff;
+      display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+    .hero-caption-bar img.hero-logo {
+      height:42px; background:#fff; padding:4px 8px; border-radius:6px; object-fit:contain; filter:var(--img-filter);
+    }
+    .hero-caption-bar h1 { margin:0; font-size:clamp(17px,3vw,24px); color:#fff; }
+    .hero-caption-bar p { margin:2px 0 0; color:#cbd5e1; font-size:13px; }
+    .page-hero-cap { font-size:13px; color:var(--muted); margin:-8px 0 14px; }
 
     /* Home Grid & Sister Concern */
-    .home-grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:18px; }
+    .home-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:14px; }
     @media (min-width:860px) {
-      .home-grid.has-concerns.side-left { grid-template-columns:250px 1fr; align-items:start; }
-      .home-grid.has-concerns.side-right { grid-template-columns:1fr 250px; align-items:start; }
+      .home-grid.has-concerns.side-left { grid-template-columns:245px 1fr; align-items:start; }
+      .home-grid.has-concerns.side-right { grid-template-columns:1fr 245px; align-items:start; }
       .home-grid.has-concerns.side-right .concern-panel { order:2; }
     }
-    .concern-panel { padding:10px 4px; }
-    .concern-heading { margin:0 0 10px; padding-bottom:5px; border-bottom:2px solid currentColor; font-size:14px; font-weight:700; display:inline-block; }
+    .concern-panel { padding:8px 4px; }
+    .concern-heading { margin:0 0 8px; padding-bottom:4px; border-bottom:2px solid currentColor; font-size:14px; font-weight:700; display:inline-block; }
     .concern-list { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; }
     .concern-item { line-height:1.45; cursor:pointer; }
     .concern-item:hover { text-decoration:underline; }
 
-    .concern-showcase { display:flex; flex-direction:column; gap:18px; margin-bottom:18px; }
-    .concern-card { padding:8px 0; display:flex; flex-direction:column; gap:8px; border-bottom:1px solid var(--border); }
+    .concern-showcase { display:flex; flex-direction:column; gap:18px; }
+    .concern-card { padding:6px 0 14px; display:flex; flex-direction:column; gap:8px; border-bottom:1px solid var(--border); }
     .concern-card:last-child { border-bottom:none; }
     .concern-card.align-left { align-items:flex-start; text-align:left; }
     .concern-card.align-center { align-items:center; text-align:center; }
     .concern-card.align-right { align-items:flex-end; text-align:right; }
-    .concern-img-box { overflow:hidden; border-radius:8px; cursor:pointer; background:#f8fafc; }
-    .concern-img-box img { width:100%; height:100%; object-fit:contain; display:block; filter:var(--img-filter); }
-    .concern-cap-title { font-weight:700; font-size:15px; }
-    .concern-dialog { font-size:14px; color:var(--muted); line-height:1.55; max-width:740px; }
 
-    /* Flat / Plain sections (no heavy shadow/box) */
-    .plain-section { padding:10px 0; }
+    /* Clean edge-to-edge image box without side blur/gap */
+    .concern-img-box {
+      width:100%; max-width:780px; max-height:270px; overflow:hidden;
+      border-radius:8px; cursor:pointer; background:#f8fafc;
+    }
+    .concern-img-box img {
+      width:100%; height:270px; object-fit:cover; object-position:center;
+      display:block; filter:var(--img-filter);
+    }
+    .concern-cap-title { font-weight:700; font-size:15px; }
+    .concern-dialog { font-size:14px; color:var(--muted); line-height:1.55; max-width:780px; }
+
+    /* Flat / Plain sections */
+    .plain-section { padding:6px 0; }
     .muted { color:var(--muted); }
-    .stack-col { display:flex; flex-direction:column; gap:14px; }
-    .plain-item { padding:12px 0; border-bottom:1px solid var(--border); }
+    .stack-col { display:flex; flex-direction:column; gap:12px; }
+    .plain-item { padding:10px 0; border-bottom:1px solid var(--border); }
     .plain-item:last-child { border-bottom:none; }
 
-    /* About compact 3-box strip */
-    .contact-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:16px; }
-    .contact-mini { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:13px; }
+    /* Compact 3-box contact strip in About */
+    .contact-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:14px; }
+    .contact-mini { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:13px; }
     .contact-mini strong { display:block; font-size:12px; color:var(--accent); margin-bottom:2px; }
 
     /* Products dropdown + grouped gallery */
     .cat-select-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
     .cat-select-wrap select { padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; background:#fff; min-width:220px; }
-    .cat-group { padding:10px 0 16px; border-bottom:1px solid var(--border); margin-bottom:12px; }
-    .cat-group-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .cat-group { padding:8px 0 14px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+    .cat-group-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
     .cat-group-title { margin:0; font-size:16px; font-weight:700; }
     .cat-count { font-size:12px; color:var(--muted); font-weight:600; }
-    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:10px; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
     .gallery-tile { border:1px solid var(--border); border-radius:8px; overflow:hidden; cursor:pointer; background:#fff; }
-    .gallery-tile img { width:100%; height:140px; object-fit:contain; background:#f8fafc; display:block; filter:var(--img-filter); }
+    .gallery-tile img { width:100%; height:140px; object-fit:cover; display:block; filter:var(--img-filter); }
     .gallery-cap { padding:6px 8px; font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .prod-card { border:1px solid var(--border); border-radius:8px; padding:12px; cursor:pointer; background:#fff; }
-    .prod-card img { width:100%; height:190px; object-fit:contain; background:#f8fafc; border-radius:6px; margin-bottom:8px; filter:var(--img-filter); }
+    .prod-card img { width:100%; height:180px; object-fit:cover; border-radius:6px; margin-bottom:8px; filter:var(--img-filter); }
 
-    .cycle-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:14px; }
+    .cycle-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:12px; }
     .flow-node { border:1px solid var(--border); border-radius:8px; padding:10px 12px; cursor:pointer; background:#fff; }
     .flow-badge { display:inline-block; background:#0f172a; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-bottom:4px; }
-    .cycle-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .cycle-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
     .cycle-card { border:1px solid var(--border); border-radius:8px; overflow:hidden; cursor:pointer; background:#fff; }
-    .cycle-card img { width:100%; max-height:280px; object-fit:contain; background:#f8fafc; display:block; filter:var(--img-filter); }
+    .cycle-card img { width:100%; height:220px; object-fit:cover; display:block; filter:var(--img-filter); }
 
     .leader-row { display:grid; grid-template-columns:1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--border); cursor:pointer; }
-    @media (min-width:780px) { .leader-row.has-msg { grid-template-columns:280px 1fr; align-items:start; } }
+    @media (min-width:780px) { .leader-row.has-msg { grid-template-columns:260px 1fr; align-items:start; } }
     .leader-photo-frame { width:100%; aspect-ratio:var(--dir-aspect); overflow:hidden; border-radius:8px; background:#f8fafc; margin-bottom:8px; }
-    .leader-photo { width:100%; height:100%; object-fit:var(--dir-fit); display:block; filter:var(--img-filter); }
+    .leader-photo { width:100%; height:100%; object-fit:var(--dir-fit); object-position:top center; display:block; filter:var(--img-filter); }
     .msg-box { border-left:3px solid var(--accent); padding:8px 14px; }
 
     .chip-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
     .chip { background:#f1f5f9; padding:5px 11px; border-radius:999px; font-size:13px; font-weight:600; }
     .empty { text-align:center; padding:28px 16px; color:var(--muted); }
 
-    .bottom-custom-wrap { margin-top:18px; text-align:center; }
-    .bottom-custom-wrap img { max-width:100%; max-height:140px; object-fit:contain; display:block; margin:0 auto 6px; filter:var(--img-filter); }
+    .bottom-custom-wrap { margin-top:16px; text-align:center; }
+    .bottom-custom-wrap img { max-width:100%; max-height:130px; object-fit:contain; display:block; margin:0 auto 6px; filter:var(--img-filter); }
     .bottom-custom-line { font-size:13px; font-weight:600; }
 
     footer { flex-shrink:0; text-align:center; padding:16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:#fff; }
@@ -128,8 +150,8 @@
     .m-btn.close { background:#dc2626; border-color:#dc2626; }
     .modal-content { overflow-y:auto; padding:18px; display:grid; grid-template-columns:1fr; gap:18px; }
     @media (min-width:760px) { .modal-content.has-photo { grid-template-columns:1.25fr 1fr; } }
-    .zoom-stage { background:#0f172a; border-radius:8px; overflow:auto; max-height:460px; display:flex; align-items:center; justify-content:center; padding:12px; }
-    .zoom-stage img { max-width:100%; max-height:430px; object-fit:contain; transition:transform .18s ease; filter:var(--img-filter); }
+    .zoom-stage { background:#0f172a; border-radius:8px; overflow:auto; max-height:480px; display:flex; align-items:center; justify-content:center; padding:12px; }
+    .zoom-stage img { max-width:100%; max-height:450px; object-fit:contain; transition:transform .18s ease; filter:var(--img-filter); }
     .gate-box { max-width:420px; width:100%; background:#fff; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px; }
     .gate-box input { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
     .meta-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:8px; }
@@ -137,7 +159,6 @@
   </style>
 </head>
 <body>
-  <div id="wallpaperBg" class="wallpaper-bg"></div>
   <header>
     <div class="nav-wrap">
       <div class="brand">
@@ -161,14 +182,17 @@
   </header>
 
   <main>
+    <!-- HOME (Fixed Top Hero Banner + Sister Concerns Below) -->
     <section id="page-home" class="page active">
-      <div id="heroBox" class="hero">
-        <img id="heroWallImg" class="hero-wall-img" src="" alt="" style="display:none;" />
-        <div class="hero-overlay">
+      <div id="homeHeroFrame" class="hero-frame">
+        <img id="heroWallImg" class="hero-photo" src="" alt="" style="display:none;" />
+        <div class="hero-caption-bar">
           <img id="heroLogo" class="hero-logo" src="assets/logo.png" alt="ELTRON Logo" />
-          <h1 id="heroTitle" style="margin-top:10px;">ELTRON PRIVATE Ltd.</h1>
-          <p id="heroDesc"></p>
-          <p id="heroDetail"></p>
+          <div>
+            <h1 id="heroTitle">ELTRON PRIVATE Ltd.</h1>
+            <p id="heroDesc"></p>
+            <p id="heroDetail"></p>
+          </div>
         </div>
       </div>
 
@@ -182,8 +206,8 @@
           <div id="concernShowcase" class="concern-showcase" style="display:none;"></div>
 
           <div id="cycleShowcase" style="display:none;">
-            <div id="cycleCombinedWrap" style="display:none;margin-bottom:14px;text-align:center;">
-              <img id="cycleCombinedImg" src="" alt="" style="width:100%;max-height:440px;object-fit:contain;background:#f8fafc;border-radius:8px;cursor:pointer;filter:var(--img-filter);" />
+            <div id="cycleCombinedWrap" style="display:none;margin-bottom:14px;">
+              <img id="cycleCombinedImg" src="" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:8px;cursor:pointer;filter:var(--img-filter);" />
             </div>
             <div id="cycleFlow" class="cycle-flow"></div>
             <div id="cycleCards" class="cycle-cards"></div>
@@ -197,32 +221,30 @@
       </div>
     </section>
 
+    <!-- ABOUT -->
     <section id="page-about" class="page">
-      <div class="plain-section">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
-          <img id="aboutLogo" src="assets/logo.png" alt="" style="height:44px;background:#fff;padding:4px 8px;border-radius:6px;object-fit:contain;" />
-          <h2 id="aboutCompanyTitle" style="margin:0;"></h2>
-        </div>
-        <div id="aboutHeroWrap" class="page-hero-wrap" style="display:none;">
-          <img id="aboutHeroImg" class="page-hero-img" src="" alt="" />
-          <div id="aboutHeroCaption" class="page-hero-cap"></div>
-        </div>
+      <div class="page-banner" id="aboutBanner">
+        <img class="page-banner-logo" src="assets/logo.png" alt="" />
+        <h2 class="page-banner-title" id="aboutCompanyTitle">ELTRON PRIVATE Ltd.</h2>
+      </div>
+      <div id="aboutHeroWrap" class="hero-frame" style="display:none;">
+        <img id="aboutHeroImg" class="hero-photo" src="" alt="" />
+      </div>
+      <div id="aboutHeroCaption" class="page-hero-cap" style="display:none;"></div>
 
+      <div class="plain-section">
         <div class="plain-item">
           <strong id="lblAboutProfile">Company Profile & Scope</strong>
           <p id="aboutText" style="line-height:1.65;margin:6px 0 0;"></p>
         </div>
-
         <div class="plain-item">
           <strong id="lblBizList">Business Lines & Offerings</strong>
           <div id="aboutBizList" class="stack-col" style="margin-top:8px;"></div>
         </div>
-
         <div class="plain-item">
           <strong id="lblAreas">Operating Areas</strong>
           <div id="aboutAreas" class="chip-wrap"></div>
         </div>
-
         <div class="contact-strip">
           <div class="contact-mini"><strong id="lblAddress">Address</strong><div id="aboutAddress"></div></div>
           <div class="contact-mini"><strong id="lblPhone">Phone</strong><div id="aboutPhone"></div></div>
@@ -231,28 +253,30 @@
       </div>
     </section>
 
+    <!-- DIRECTORS -->
     <section id="page-directors" class="page">
       <div class="page-banner" id="dirBanner">
         <img class="page-banner-logo" src="assets/logo.png" alt="" />
         <h2 class="page-banner-title" id="dirBannerTitle">ELTRON PRIVATE Ltd.</h2>
       </div>
-      <div id="dirHeroWrap" class="page-hero-wrap" style="display:none;">
-        <img id="dirHeroImg" class="page-hero-img" src="" alt="" />
-        <div id="dirHeroCaption" class="page-hero-cap"></div>
+      <div id="dirHeroWrap" class="hero-frame" style="display:none;">
+        <img id="dirHeroImg" class="hero-photo" src="" alt="" />
       </div>
+      <div id="dirHeroCaption" class="page-hero-cap" style="display:none;"></div>
       <h3 id="lblDirectorsTitle" style="margin:0 0 10px;">Board of Directors</h3>
       <div id="directorsList"></div>
     </section>
 
+    <!-- MISSION & VISION -->
     <section id="page-plans" class="page">
       <div class="page-banner" id="plansBanner">
         <img class="page-banner-logo" src="assets/logo.png" alt="" />
         <h2 class="page-banner-title" id="plansBannerTitle">ELTRON PRIVATE Ltd.</h2>
       </div>
-      <div id="plansHeroWrap" class="page-hero-wrap" style="display:none;">
-        <img id="plansHeroImg" class="page-hero-img" src="" alt="" />
-        <div id="plansHeroCaption" class="page-hero-cap"></div>
+      <div id="plansHeroWrap" class="hero-frame" style="display:none;">
+        <img id="plansHeroImg" class="hero-photo" src="" alt="" />
       </div>
+      <div id="plansHeroCaption" class="page-hero-cap" style="display:none;"></div>
       <div id="plansGrid" class="stack-col">
         <div class="plain-item"><h3 id="lblMission" style="margin:0 0 6px;">Mission</h3><p id="missionText" style="margin:0;line-height:1.6;"></p></div>
         <div class="plain-item"><h3 id="lblVision" style="margin:0 0 6px;">Vision</h3><p id="visionText" style="margin:0;line-height:1.6;"></p></div>
@@ -261,15 +285,16 @@
       </div>
     </section>
 
+    <!-- PRODUCTS -->
     <section id="page-products" class="page">
       <div class="page-banner" id="productsBanner">
         <img class="page-banner-logo" src="assets/logo.png" alt="" />
         <h2 class="page-banner-title" id="productsBannerTitle">ELTRON PRIVATE Ltd.</h2>
       </div>
-      <div id="productsHeroWrap" class="page-hero-wrap" style="display:none;">
-        <img id="productsHeroImg" class="page-hero-img" src="" alt="" />
-        <div id="productsHeroCaption" class="page-hero-cap"></div>
+      <div id="productsHeroWrap" class="hero-frame" style="display:none;">
+        <img id="productsHeroImg" class="hero-photo" src="" alt="" />
       </div>
+      <div id="productsHeroCaption" class="page-hero-cap" style="display:none;"></div>
       <div class="cat-select-wrap">
         <label for="catDropdown" id="lblCatFilter" style="font-weight:700;">Category:</label>
         <select id="catDropdown"></select>
@@ -374,7 +399,7 @@
       businessAreas: [], businessLines: [],
       concernMeta: { heading_en: "Our Sister Concern", heading_bn: "আওয়ার সিস্টার কনসার্ন", headingColor: "#0f172a", fontSize: 13, textColor: "#1e293b", side: "left" },
       sisterConcerns: [],
-      directorMeta: { aspectRatio: "4 / 5", objectFit: "contain" },
+      directorMeta: { aspectRatio: "4 / 5", objectFit: "cover" },
       theme: { bgColor: "#ffffff", textColor: "#0f172a", accentColor: "#d97706", fontFamily: "system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif", fontSize: 15, imgFilter: "none" },
       homeCycleMeta: { layout: "grid", combinedPhoto: "" },
       cycleItems: [], directors: [], products: []
@@ -470,7 +495,7 @@
       root.setProperty("--base-font", `${Number(th.fontSize) || 15}px`);
       root.setProperty("--img-filter", th.imgFilter || "none");
       root.setProperty("--dir-aspect", dm.aspectRatio || "4 / 5");
-      root.setProperty("--dir-fit", dm.objectFit || "contain");
+      root.setProperty("--dir-fit", dm.objectFit || "cover");
     }
 
     function bindPageHero(wrapId, imgId, capId, photoKey, capKey, title) {
@@ -484,9 +509,10 @@
         wrap.style.display = "block";
         capEl.textContent = cap;
         capEl.style.display = cap ? "block" : "none";
-        img.onclick = () => openModal([{ title, photo, fields: cap ? [{ lbl: lang === "en" ? "Caption" : "ক্যাপশন", val: cap }] : [] }], 0);
+        wrap.onclick = () => openModal([{ title, photo, fields: cap ? [{ lbl: lang === "en" ? "Caption" : "ক্যাপশন", val: cap }] : [] }], 0);
       } else {
         wrap.style.display = "none";
+        capEl.style.display = "none";
       }
     }
 
@@ -498,24 +524,16 @@
 
       document.getElementById("headerLogo").src = logo;
       document.getElementById("heroLogo").src = logo;
-      document.getElementById("aboutLogo").src = logo;
 
       const pl = siteData.portalLinks || {};
       document.getElementById("navShareholderLogin").textContent = lang === "en" ? (pl.loginLabel_en || "Shareholder Login") : (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন");
       document.getElementById("navShareApply").textContent = lang === "en" ? (pl.applyLabel_en || "Share Application Form") : (pl.applyLabel_bn || "শেয়ার আবেদন ফরম");
 
-      const heroBox = document.getElementById("heroBox");
+      /* Fixed Home Top Hero */
       const heroWallImg = document.getElementById("heroWallImg");
-      if (wall) {
-        heroWallImg.src = wall;
-        heroWallImg.style.display = "block";
-        heroBox.classList.add("has-wall");
-      } else {
-        heroWallImg.style.display = "none";
-        heroBox.classList.remove("has-wall");
-      }
-
-      heroBox.onclick = () => {
+      if (wall) { heroWallImg.src = wall; heroWallImg.style.display = "block"; }
+      else { heroWallImg.style.display = "none"; }
+      document.getElementById("homeHeroFrame").onclick = () => {
         if (wall || logo) openModal([{ title: t("companyName"), photo: wall || logo, fields: [{ lbl: lang === "en" ? "Overview" : "বিবরণ", val: t("heroDesc") || t("heroDetail") }] }], 0);
       };
 
@@ -533,22 +551,19 @@
         b.style.backgroundColor = siteData[colorKey] || "#0f172a";
         document.getElementById(titleId).textContent = pick(siteData, titleKey) || fallback;
       };
+      const aboutTitle = pick(siteData, "aboutBannerTitle") || t("companyName");
       const dirTitle = pick(siteData, "dirBannerTitle") || `${t("companyName")} — ${lang === "en" ? "Board of Directors" : "পরিচালনা পর্ষদ"}`;
       const plansTitle = pick(siteData, "plansBannerTitle") || `${t("companyName")} — ${lang === "en" ? "Mission & Vision" : "মিশন ও ভিশন"}`;
       const prodTitle = pick(siteData, "productsBannerTitle") || `${t("companyName")} — ${lang === "en" ? "Products & Gallery" : "পণ্য ও গ্যালারি"}`;
+      setBanner("aboutBanner", "aboutCompanyTitle", "aboutBannerTitle", "aboutBannerColor", aboutTitle);
       setBanner("dirBanner", "dirBannerTitle", "dirBannerTitle", "dirBannerColor", dirTitle);
       setBanner("plansBanner", "plansBannerTitle", "plansBannerTitle", "plansBannerColor", plansTitle);
       setBanner("productsBanner", "productsBannerTitle", "productsBannerTitle", "productsBannerColor", prodTitle);
 
+      bindPageHero("aboutHeroWrap", "aboutHeroImg", "aboutHeroCaption", "aboutHeroPhoto", "aboutHeroCaption", aboutTitle);
       bindPageHero("dirHeroWrap", "dirHeroImg", "dirHeroCaption", "dirHeroPhoto", "dirHeroCaption", dirTitle);
       bindPageHero("plansHeroWrap", "plansHeroImg", "plansHeroCaption", "plansHeroPhoto", "plansHeroCaption", plansTitle);
       bindPageHero("productsHeroWrap", "productsHeroImg", "productsHeroCaption", "productsHeroPhoto", "productsHeroCaption", prodTitle);
-
-      const aboutTitle = pick(siteData, "aboutBannerTitle") || t("companyName");
-      const aboutTitleEl = document.getElementById("aboutCompanyTitle");
-      aboutTitleEl.textContent = aboutTitle;
-      aboutTitleEl.style.color = siteData.aboutBannerColor || "var(--text)";
-      bindPageHero("aboutHeroWrap", "aboutHeroImg", "aboutHeroCaption", "aboutHeroPhoto", "aboutHeroCaption", aboutTitle);
 
       document.getElementById("footerText").textContent = t("footerText");
       const bLine = t("bottomLine");
@@ -598,7 +613,7 @@
       document.getElementById("futurePlanText").textContent = t("futurePlan");
       document.getElementById("lblDirectorsTitle").textContent = lang === "en" ? "Board of Directors" : "পরিচালনা পর্ষদ / ডিরেক্টরস";
 
-      /* Sister Concern Menu + Movable Full-View Images */
+      /* Sister Concern Menu + Full-Bleed Cards Below Hero */
       const cMeta = siteData.concernMeta || {};
       const concerns = toArr(siteData.sisterConcerns || siteData.systemConcerns)
         .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999))
@@ -638,11 +653,9 @@
             const isTop = pos.startsWith("top-");
             const cap = pick(sc, "caption");
             const dlg = pick(sc, "dialog");
-            const w = sc.imgWidth || "100%";
-            const h = Number(sc.imgHeight) || 260;
             const capHtml = cap ? `<div class="concern-cap-title" style="color:${sc.color || "#0f172a"};">${cap}</div>` : "";
             const dlgHtml = dlg ? `<div class="concern-dialog">${dlg}</div>` : "";
-            const imgHtml = sc.photo ? `<div class="concern-img-box" data-scpic="${idx}" style="width:${w};height:${h}px;"><img src="${sc.photo}" alt="${cap || ""}" /></div>` : "";
+            const imgHtml = sc.photo ? `<div class="concern-img-box" data-scpic="${idx}"><img src="${sc.photo}" alt="${cap || ""}" /></div>` : "";
             return `<div class="concern-card ${alignCls}">${isTop ? `${capHtml}${dlgHtml}${imgHtml}` : `${imgHtml}${capHtml}${dlgHtml}`}</div>`;
           }).join("");
 
