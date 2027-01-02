@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELTRON PRIVATE Ltd. — Admin</title>
   <style>
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f1f5f9; color:#0f172a; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif; background:#f1f5f9; color:#0f172a; }
     header { background:#0b1220; color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
     .btn { border:none; border-radius:8px; padding:8px 13px; cursor:pointer; font-weight:600; font-size:13px; }
     .btn:disabled { opacity:.55; cursor:not-allowed; }
@@ -15,25 +15,46 @@
     .btn-soft { background:#e2e8f0; color:#0f172a; }
     .btn-info { background:#0f172a; color:#fff; }
     .btn-warn { background:#f59e0b; color:#0f172a; }
-    main { max-width:1080px; margin:20px auto; padding:0 16px 56px; }
+    main { max-width:1100px; margin:20px auto; padding:0 16px 56px; }
+
+    .mode-switch { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+    .mode-btn { background:#fff; border:2px solid #cbd5e1; border-radius:12px; padding:13px 16px; cursor:pointer; font-weight:700; font-size:15px; text-align:center; color:#0f172a; }
+    .mode-btn.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+
     .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .tab-btn { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600; }
-    .tab-btn.active { background:#0f172a; color:#fff; border-color:#0f172a; }
-    .panel { display:none; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
+    .tab-btn { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:9px 13px; cursor:pointer; font-weight:600; font-size:13px; }
+    .tab-btn.active { background:#d97706; color:#fff; border-color:#d97706; }
+
+    .panel { display:none; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:18px; }
     .panel.active { display:block; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
-    label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+
+    .acc-block { border:1px solid #cbd5e1; border-radius:12px; margin-bottom:12px; overflow:hidden; background:#fff; }
+    .acc-head { width:100%; background:#f8fafc; border:none; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700; font-size:14px; color:#0f172a; text-align:left; }
+    .acc-head:hover { background:#f1f5f9; }
+    .acc-body { display:none; padding:16px; border-top:1px solid #e2e8f0; }
+    .acc-block.open .acc-body { display:block; }
+    .acc-arrow { font-size:12px; color:#64748b; }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:12px; }
+    label { display:block; font-size:13px; font-weight:600; margin:8px 0 4px; }
     input, textarea, select { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box; background:#fff; }
     input[type="color"] { padding:4px; height:42px; cursor:pointer; }
     input[type="range"] { padding:0; accent-color:#d97706; }
-    textarea { min-height:80px; }
+    textarea { min-height:78px; }
+
     .item-card { border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-top:12px; background:#f8fafc; }
     .item-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
     .item-body.collapsed { display:none; }
     .item-toolbar { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; align-items:center; margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; }
     .preview-box { margin-top:8px; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:8px; }
     .preview-thumb { max-height:120px; max-width:100%; object-fit:contain; display:block; margin:0 auto 8px; }
+
+    .new-entry-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .entry-tile { border:1px solid #cbd5e1; border-radius:12px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .entry-tile h4 { margin:0; font-size:15px; }
+    .entry-tile p { margin:0; font-size:12px; color:#475569; line-height:1.45; }
+
     .save-bar { background:#0f172a; color:#fff; padding:14px 18px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap; }
     #loginBox { max-width:400px; margin:60px auto; background:#fff; padding:24px; border-radius:14px; border:1px solid #e2e8f0; }
     .hint-inline { font-size:12px; color:#475569; margin-top:4px; }
@@ -63,291 +84,389 @@
   </div>
 
   <main id="adminApp" style="display:none;">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="home">হোম পেজ সেটিংস</button>
-      <button class="tab-btn" data-tab="about">এবাউট সেটিংস</button>
-      <button class="tab-btn" data-tab="directors">ডিরেক্টরস সেটিংস</button>
-      <button class="tab-btn" data-tab="plans">মিশন ও ভিশন সেটিংস</button>
-      <button class="tab-btn" data-tab="products">পণ্য ও গ্যালারি সেটিংস</button>
-      <button class="tab-btn" data-tab="portal">পোর্টাল ও অ্যাক্টিভেশন কোড</button>
-      <button class="tab-btn" data-tab="theme">থিম, ফন্ট ও কালার</button>
+    <!-- ২টি মূল ভাগ: এডিট ও সেটিংস বনাম নতুন এন্ট্রি -->
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" data-mode="edit">১. এডিট ও সেটিংস (মেনু অনুযায়ী)</button>
+      <button type="button" class="mode-btn" data-mode="new">২. নতুন এন্ট্রি যোগ করুন</button>
     </div>
 
-    <section id="tab-home" class="panel active">
-      <h3>হোম পেজ সেটিংস</h3>
-      <div class="grid-2">
-        <div><label>কোম্পানির নাম (বাংলা)</label><input id="companyName_bn" /></div>
-        <div><label>Company Name (English)</label><input id="companyName_en" /></div>
-        <div><label>ট্যাগলাইন (বাংলা)</label><input id="companyTag_bn" /></div>
-        <div><label>Tagline (English)</label><input id="companyTag_en" /></div>
+    <!-- ভাগ ২: নতুন এন্ট্রি প্যানেল -->
+    <section id="mode-new" class="panel" style="margin-bottom:18px;">
+      <h3 style="margin-top:0;">নতুন তথ্য বা আইটেম যুক্ত করুন</h3>
+      <p class="hint-inline" style="margin-bottom:14px;">যে অংশে নতুন তথ্য যোগ করতে চান সেটি বাছাই করুন—সরাসরি ফর্ম খুলে যাবে।</p>
+      <div class="new-entry-grid">
+        <div class="entry-tile">
+          <div>
+            <h4>+ সিস্টার কনসার্ন</h4>
+            <p>বাম পাশের মেনু সিরিয়াল এবং মুভেবল ছবি, ক্যাপশন ও ডায়ালগ যোগ করুন।</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-quickadd="concern">নতুন সিস্টার কনসার্ন</button>
+        </div>
+        <div class="entry-tile">
+          <div>
+            <h4>+ কার্যক্রম / প্রবৃদ্ধি ধাপ</h4>
+            <p>হোম পেজের সাইকেল/কার্ড ধাপ ও ছবি যুক্ত করুন।</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-quickadd="cycle">নতুন ধাপ যোগ</button>
+        </div>
+        <div class="entry-tile">
+          <div>
+            <h4>+ ডিরেক্টর / সদস্য ও বাণী</h4>
+            <p>চেয়ারম্যান, এমডি বা ডিরেক্টরের ছবি, পদবি ও বাণী যুক্ত করুন।</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-quickadd="director">নতুন ডিরেক্টর</button>
+        </div>
+        <div class="entry-tile">
+          <div>
+            <h4>+ পণ্য / গ্যালারি ছবি</h4>
+            <p>পণ্য ও কার্যক্রম গ্যালারিতে নতুন ছবি বা বিবরণ যোগ করুন।</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-quickadd="product">নতুন পণ্য / ছবি</button>
+        </div>
+        <div class="entry-tile">
+          <div>
+            <h4>+ কার্যক্রম এলাকা / ব্যবসা খাত</h4>
+            <p>এবাউট পেজে নতুন জেলা/এলাকা বা ব্যবসার খাত যোগ করুন।</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" data-quickadd="area">+ এলাকা</button>
+            <button type="button" class="btn btn-soft" data-quickadd="biz">+ ব্যবসা খাত</button>
+          </div>
+        </div>
+        <div class="entry-tile">
+          <div>
+            <h4>+ অ্যাক্টিভেশন কোড</h4>
+            <p>শেয়ার আবেদন ফরমে প্রবেশের জন্য গোপন কোড তৈরি করুন।</p>
+          </div>
+          <button type="button" class="btn btn-info" data-quickadd="code">নতুন কোড তৈরি</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ভাগ ১: এডিট ও সেটিংস প্যানেল -->
+    <div id="mode-edit">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="home">হোম পেজ</button>
+        <button class="tab-btn" data-tab="about">এবাউট</button>
+        <button class="tab-btn" data-tab="directors">ডিরেক্টরস</button>
+        <button class="tab-btn" data-tab="plans">মিশন ও ভিশন</button>
+        <button class="tab-btn" data-tab="products">পণ্য ও গ্যালারি</button>
+        <button class="tab-btn" data-tab="portal">পোর্টাল ও কোড</button>
+        <button class="tab-btn" data-tab="theme">থিম, ফন্ট ও কালার</button>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <label>লোগো আপলোড / পরিবর্তন</label>
-          <input id="logoFile" type="file" accept="image/*" />
-          <input id="logo" placeholder="URL বা assets/logo.png" style="margin-top:6px;" />
-          <div id="logoPreviewBox" class="preview-box" style="display:none;">
-            <img id="logoPreview" class="preview-thumb" alt="Logo preview" />
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" id="btnClearLogo" class="btn btn-danger">লোগো মুছুন</button>
-              <button type="button" id="btnDefaultLogo" class="btn btn-soft">ডিফল্ট লোগো</button>
+      <!-- হোম পেজ এডিট -->
+      <section id="tab-home" class="panel active">
+        <div class="acc-block open" id="acc-home-hero">
+          <button type="button" class="acc-head"><span>১. মূল হিরো ছবি, লোগো ও কোম্পানির শিরোনাম (সবসময় সবার উপরে থাকবে)</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div><label>কোম্পানির নাম (বাংলা)</label><input id="companyName_bn" /></div>
+              <div><label>Company Name (English)</label><input id="companyName_en" /></div>
+              <div><label>ট্যাগলাইন (বাংলা)</label><input id="companyTag_bn" /></div>
+              <div><label>Tagline (English)</label><input id="companyTag_en" /></div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>লোগো আপলোড / পরিবর্তন</label>
+                <input id="logoFile" type="file" accept="image/*" />
+                <input id="logo" placeholder="URL বা assets/logo.png" style="margin-top:6px;" />
+                <div id="logoPreviewBox" class="preview-box" style="display:none;">
+                  <img id="logoPreview" class="preview-thumb" alt="Logo preview" />
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" id="btnClearLogo" class="btn btn-danger">লোগো মুছুন</button>
+                    <button type="button" id="btnDefaultLogo" class="btn btn-soft">ডিফল্ট লোগো</button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label>মূল হোম পেজ হিরো / ব্যাকগ্রাউন্ড ছবি (সবার উপরে দেখাবে)</label>
+                <input id="wallFile" type="file" accept="image/*" />
+                <input id="wallpaper" placeholder="URL বা data:image/..." style="margin-top:6px;" />
+                <div id="wallPreviewBox" class="preview-box" style="display:none;">
+                  <img id="wallPreview" class="preview-thumb" alt="Wallpaper preview" />
+                  <button type="button" id="btnClearWall" class="btn btn-danger">ছবি মুছুন</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div><label>সংক্ষিপ্ত বিবরণ (বাংলা)</label><textarea id="heroDesc_bn"></textarea></div>
+              <div><label>Short Summary (English)</label><textarea id="heroDesc_en"></textarea></div>
+              <div><label>বিস্তারিত বর্ণনা (বাংলা)</label><textarea id="heroDetail_bn"></textarea></div>
+              <div><label>Detailed Overview (English)</label><textarea id="heroDetail_en"></textarea></div>
             </div>
           </div>
         </div>
-        <div>
-          <label>ফুল-স্ক্রিন ওয়ালপেপার / ব্যাকগ্রাউন্ড</label>
-          <input id="wallFile" type="file" accept="image/*" />
-          <input id="wallpaper" placeholder="URL বা data:image/..." style="margin-top:6px;" />
-          <div id="wallPreviewBox" class="preview-box" style="display:none;">
-            <img id="wallPreview" class="preview-thumb" alt="Wallpaper preview" />
-            <button type="button" id="btnClearWall" class="btn btn-danger">ওয়ালপেপার মুছুন</button>
+
+        <div class="acc-block" id="acc-home-concern">
+          <button type="button" class="acc-head"><span>২. সিস্টার কনসার্ন মেনু (বাম পাশে সিরিয়াল) ও মুভেবল ছবি/ডায়ালগ</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-3">
+              <div><label>মেনু হেডিং (বাংলা)</label><input id="concernHeading_bn" placeholder="আওয়ার সিস্টার কনসার্ন" /></div>
+              <div><label>Menu Heading (English)</label><input id="concernHeading_en" placeholder="Our Sister Concern" /></div>
+              <div><label>হেডিং ও আন্ডারলাইন কালার</label><input id="concernHeadingColor" type="color" value="#0f172a" /></div>
+              <div>
+                <label>মেনু লেখার সাইজ (8px – 10px)</label>
+                <input id="concernFontSize" type="range" min="8" max="10" step="0.5" value="9.5" />
+                <div id="concernFontSizeVal" class="hint-inline">9.5px</div>
+              </div>
+              <div><label>মেনু লেখার কালার</label><input id="concernTextColor" type="color" value="#1e293b" /></div>
+              <div>
+                <label>সিস্টার কনসার্ন মেনু অবস্থান</label>
+                <select id="concernSide">
+                  <option value="left">বাম দিকে (Left)</option>
+                  <option value="right">ডান দিকে (Right)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="btnAddConcern" class="btn btn-soft" style="margin-top:12px;">+ সিস্টার কনসার্ন যোগ করুন</button>
+            <div id="concernList"></div>
           </div>
         </div>
-      </div>
 
-      <div class="grid-2">
-        <div><label>সংক্ষিপ্ত বিবরণ (বাংলা)</label><textarea id="heroDesc_bn"></textarea></div>
-        <div><label>Short Summary (English)</label><textarea id="heroDesc_en"></textarea></div>
-        <div><label>বিস্তারিত বর্ণনা (বাংলা)</label><textarea id="heroDetail_bn"></textarea></div>
-        <div><label>Detailed Overview (English)</label><textarea id="heroDetail_en"></textarea></div>
-      </div>
-
-      <div style="margin-top:12px;">
-        <label style="display:flex;gap:8px;align-items:center;font-weight:600;">
-          <input id="hideHeroZoomHint" type="checkbox" checked style="width:auto;" />
-          হোম পেজের বড় ছবির ওপর "জুম করে দেখার জন্য এখানে ক্লিক করুন" লেখা লুকিয়ে রাখুন (ক্লিক করলে জুম চালু থাকবে)
-        </label>
-      </div>
-
-      <hr style="margin:24px 0;" />
-      <h4>সিস্টেম কনসার্ন (System Concern — বাম পাশে সিরিয়াল ও মুভেবল ছবি)</h4>
-      <div class="grid-3">
-        <div><label>হেডিং (বাংলা)</label><input id="concernHeading_bn" placeholder="সিস্টেম কনসার্ন" /></div>
-        <div><label>Heading (English)</label><input id="concernHeading_en" placeholder="System Concern" /></div>
-        <div><label>হেডিং কালার</label><input id="concernHeadingColor" type="color" value="#0f172a" /></div>
-        <div>
-          <label>লেখার সাইজ (8px – 10px)</label>
-          <input id="concernFontSize" type="range" min="8" max="10" step="0.5" value="9.5" />
-          <div id="concernFontSizeVal" class="hint-inline">9.5px</div>
-        </div>
-        <div><label>লেখার কালার</label><input id="concernTextColor" type="color" value="#1e293b" /></div>
-        <div>
-          <label>কলাম অবস্থান</label>
-          <select id="concernSide">
-            <option value="left">বাম দিকে (Left)</option>
-            <option value="right">ডান দিকে (Right)</option>
-          </select>
-        </div>
-      </div>
-      <button type="button" id="btnAddConcern" class="btn btn-soft" style="margin-top:12px;">+ সিস্টেম কনসার্ন পয়েন্ট যোগ করুন</button>
-      <div id="concernList"></div>
-
-      <hr style="margin:24px 0;" />
-      <h4>সাইকেল / কম্বাইন সেকশন সেটিংস</h4>
-      <div class="grid-2">
-        <div><label>সাইকেল শিরোনাম (বাংলা)</label><input id="cycleTitle_bn" /></div>
-        <div><label>Cycle Title (English)</label><input id="cycleTitle_en" /></div>
-        <div><label>সাবটাইটেল (বাংলা)</label><input id="cycleSub_bn" /></div>
-        <div><label>Subtitle (English)</label><input id="cycleSub_en" /></div>
-        <div>
-          <label>লেআউট ধরণ</label>
-          <select id="cycleLayout">
-            <option value="grid">গ্রিড + কার্ড</option>
-            <option value="circle">সার্কেল ফ্লো + কার্ড</option>
-            <option value="vertical">লম্বালম্বি (Vertical)</option>
-          </select>
-        </div>
-        <div>
-          <label>কম্বাইন ছবি আপলোড</label>
-          <input id="combinedFile" type="file" accept="image/*" />
-          <input id="combinedPhoto" placeholder="URL" style="margin-top:6px;" />
-          <div id="combinedPreviewBox" class="preview-box" style="display:none;">
-            <img id="combinedPreview" class="preview-thumb" alt="Combined preview" />
-            <button type="button" id="btnClearCombined" class="btn btn-danger">কম্বাইন ছবি মুছুন</button>
+        <div class="acc-block" id="acc-home-cycle">
+          <button type="button" class="acc-head"><span>৩. কার্যক্রম ও প্রবৃদ্ধি চক্র / কম্বাইন ছবি</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div><label>চক্র শিরোনাম (বাংলা)</label><input id="cycleTitle_bn" /></div>
+              <div><label>Cycle Title (English)</label><input id="cycleTitle_en" /></div>
+              <div><label>সাবটাইটেল (বাংলা)</label><input id="cycleSub_bn" /></div>
+              <div><label>Subtitle (English)</label><input id="cycleSub_en" /></div>
+              <div>
+                <label>লেআউট ধরণ</label>
+                <select id="cycleLayout">
+                  <option value="grid">গ্রিড + কার্ড</option>
+                  <option value="circle">সার্কেল ফ্লো + কার্ড</option>
+                  <option value="vertical">লম্বালম্বি (Vertical)</option>
+                </select>
+              </div>
+              <div>
+                <label>কম্বাইন ছবি আপলোড</label>
+                <input id="combinedFile" type="file" accept="image/*" />
+                <input id="combinedPhoto" placeholder="URL" style="margin-top:6px;" />
+                <div id="combinedPreviewBox" class="preview-box" style="display:none;">
+                  <img id="combinedPreview" class="preview-thumb" alt="Combined preview" />
+                  <button type="button" id="btnClearCombined" class="btn btn-danger">কম্বাইন ছবি মুছুন</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="btnAddCycle" class="btn btn-soft" style="margin-top:12px;">+ ধাপ যোগ করুন</button>
+            <div id="cycleList"></div>
           </div>
         </div>
-      </div>
-      <button type="button" id="btnAddCycle" class="btn btn-soft" style="margin-top:12px;">+ সাইকেল/কার্ড ধাপ যোগ করুন</button>
-      <div id="cycleList"></div>
-    </section>
 
-    <section id="tab-about" class="panel">
-      <h3>এবাউট সেটিংস</h3>
-      <div class="grid-2">
-        <div><label>এবাউট ব্যানার শিরোনাম (বাংলা)</label><input id="aboutBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd." /></div>
-        <div><label>About Banner Title (English)</label><input id="aboutBannerTitle_en" placeholder="ELTRON PRIVATE Ltd." /></div>
-        <div><label>ব্যানার শিরোনামের কালার</label><input id="aboutBannerColor" type="color" value="#0f172a" /></div>
-        <div>
-          <label>এবাউট বড় ছবি (হোমপেজের মতো)</label>
-          <input id="aboutHeroFile" type="file" accept="image/*" />
-          <input id="aboutHeroPhoto" placeholder="URL বা data:image/..." style="margin-top:6px;" />
-          <div id="aboutHeroPreviewBox" class="preview-box" style="display:none;">
-            <img id="aboutHeroPreview" class="preview-thumb" alt="About hero preview" />
-            <button type="button" id="btnClearAboutHero" class="btn btn-danger">এবাউট ছবি মুছুন</button>
+        <div class="acc-block" id="acc-home-bottom">
+          <button type="button" class="acc-head"><span>৪. হোম পেজের একদম নিচের ব্যানার / লাইন ও ফুটার ফরমালিটিস</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div><label>বটম লাইন / স্লোগান (বাংলা)</label><input id="bottomLine_bn" placeholder="ঐচ্ছিক বটম লাইন" /></div>
+              <div><label>Bottom Line / Slogan (English)</label><input id="bottomLine_en" placeholder="Optional bottom line" /></div>
+              <div><label>বটম লাইনের কালার</label><input id="bottomLineColor" type="color" value="#0f172a" /></div>
+              <div>
+                <label>বটম ছোট ব্যানার ছবি (ঐচ্ছিক)</label>
+                <input id="bottomImgFile" type="file" accept="image/*" />
+                <input id="bottomBannerImg" placeholder="URL" style="margin-top:6px;" />
+                <div id="bottomImgPreviewBox" class="preview-box" style="display:none;">
+                  <img id="bottomImgPreview" class="preview-thumb" alt="Bottom banner" />
+                  <button type="button" id="btnClearBottomImg" class="btn btn-danger">বটম ছবি মুছুন</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <div><label>ফুটার টেক্সট (বাংলা)</label><input id="footerText_bn" /></div>
+              <div><label>Footer Text (English)</label><input id="footerText_en" /></div>
+            </div>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:10px;">
+              <input id="footerStaticOnly" type="checkbox" checked style="width:auto;" />
+              ফুটারের ফোন, ইমেইল ও ওয়েবসাইট পাবলিক ভিউতে নন-ইন্টারেক্টিভ (ক্লিক করলে কোনো অ্যাকশন হবে না) রাখুন
+            </label>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="grid-2">
-        <div><label>কোম্পানির পরিচিতি (বাংলা)</label><textarea id="about_bn"></textarea></div>
-        <div><label>About Company (English)</label><textarea id="about_en"></textarea></div>
-        <div><label>ঠিকানা (বাংলা)</label><input id="address_bn" /></div>
-        <div><label>Address (English)</label><input id="address_en" /></div>
-      </div>
-      <div class="grid-2">
-        <div><label>মোবাইল / যোগাযোগ নম্বর</label><input id="phone" /></div>
-        <div><label>অফিশিয়াল ইমেইল</label><input id="email" type="email" placeholder="info@eltronbd.com" /></div>
-        <div><label>ওয়েবসাইট ঠিকানা</label><input id="websiteUrl" placeholder="https://eltronbd.com" /></div>
-      </div>
+      <!-- এবাউট এডিট -->
+      <section id="tab-about" class="panel">
+        <div class="acc-block open" id="acc-about-banner">
+          <button type="button" class="acc-head"><span>১. এবাউট শীর্ষ শিরোনাম (ELTRON PRIVATE Ltd.) ও বড় ছবি</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div><label>এবাউট ব্যানার শিরোনাম (বাংলা)</label><input id="aboutBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd." /></div>
+              <div><label>About Banner Title (English)</label><input id="aboutBannerTitle_en" placeholder="ELTRON PRIVATE Ltd." /></div>
+              <div><label>ব্যানার শিরোনামের কালার</label><input id="aboutBannerColor" type="color" value="#0f172a" /></div>
+              <div>
+                <label>এবাউট বড় ছবি (হোমপেজের মতো)</label>
+                <input id="aboutHeroFile" type="file" accept="image/*" />
+                <input id="aboutHeroPhoto" placeholder="URL বা data:image/..." style="margin-top:6px;" />
+                <div id="aboutHeroPreviewBox" class="preview-box" style="display:none;">
+                  <img id="aboutHeroPreview" class="preview-thumb" alt="About hero preview" />
+                  <button type="button" id="btnClearAboutHero" class="btn btn-danger">এবাউট ছবি মুছুন</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <h4 style="margin-top:20px;">কার্যক্রম এলাকা (যেমন: চট্টগ্রাম, ঢাকা)</h4>
-      <button type="button" id="btnAddArea" class="btn btn-soft">+ এলাকা যোগ করুন</button>
-      <div id="areaList"></div>
+        <div class="acc-block" id="acc-about-text">
+          <button type="button" class="acc-head"><span>২. কোম্পানির পরিচিতি, ঠিকানা ও যোগাযোগ</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div><label>কোম্পানির পরিচিতি (বাংলা)</label><textarea id="about_bn"></textarea></div>
+              <div><label>About Company (English)</label><textarea id="about_en"></textarea></div>
+              <div><label>ঠিকানা (বাংলা)</label><input id="address_bn" /></div>
+              <div><label>Address (English)</label><input id="address_en" /></div>
+            </div>
+            <div class="grid-3">
+              <div><label>মোবাইল / যোগাযোগ নম্বর</label><input id="phone" /></div>
+              <div><label>অফিশিয়াল ইমেইল</label><input id="email" type="email" placeholder="info@eltronbd.com" /></div>
+              <div><label>ওয়েবসাইট ঠিকানা</label><input id="websiteUrl" placeholder="https://eltronbd.com" /></div>
+            </div>
+          </div>
+        </div>
 
-      <h4 style="margin-top:20px;">ব্যবসা ও পণ্যসমূহের তালিকা</h4>
-      <button type="button" id="btnAddBiz" class="btn btn-soft">+ ব্যবসার খাত যোগ করুন</button>
-      <div id="bizList"></div>
-    </section>
+        <div class="acc-block" id="acc-about-areas">
+          <button type="button" class="acc-head"><span>৩. কার্যক্রম এলাকা ও ব্যবসার খাতসমূহ</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <h4>কার্যক্রম এলাকা (যেমন: চট্টগ্রাম, ঢাকা)</h4>
+            <button type="button" id="btnAddArea" class="btn btn-soft">+ এলাকা যোগ করুন</button>
+            <div id="areaList"></div>
 
-    <section id="tab-directors" class="panel">
-      <h3>ডিরেক্টরস সেটিংস (পদবি ও বাণী ডাইনামিক)</h3>
-      <div class="grid-3">
-        <div>
-          <label>ছবির ফ্রেম অনুপাত (চওড়া কমাতে)</label>
-          <select id="directorAspect">
-            <option value="4 / 5">4:5 (হালকা লম্বা — সুপারিশকৃত)</option>
-            <option value="3 / 4">3:4 (পোর্ট্রেট)</option>
-            <option value="1 / 1">1:1 (স্কয়ার)</option>
-          </select>
+            <h4 style="margin-top:20px;">ব্যবসা ও পণ্যসমূহের তালিকা</h4>
+            <button type="button" id="btnAddBiz" class="btn btn-soft">+ ব্যবসার খাত যোগ করুন</button>
+            <div id="bizList"></div>
+          </div>
         </div>
-        <div>
-          <label>ছবি ফিট (Cover / Contain)</label>
-          <select id="directorFit">
-            <option value="cover">Cover (পুরো ঘর ঢাকবে)</option>
-            <option value="contain">Contain (সম্পূর্ণ ছবি)</option>
-          </select>
-        </div>
-      </div>
-      <button type="button" id="btnAddDir" class="btn btn-soft" style="margin-top:12px;">+ সদস্য / বাণী যোগ করুন</button>
-      <div id="dirList"></div>
-    </section>
+      </section>
 
-    <section id="tab-plans" class="panel">
-      <h3>মিশন ও ভিশন সেটিংস</h3>
-      <div style="margin-bottom:12px;">
-        <label style="display:flex;gap:8px;align-items:center;font-weight:600;">
-          <input id="missionVisionStack" type="checkbox" checked style="width:auto;" />
-          কম্পিউটার/ল্যাপটপ ও মোবাইল—উভয় ডিভাইসে মিশন ও ভিশন উপরে-নিচে (Vertical) দেখান
-        </label>
-      </div>
-      <div class="grid-2">
-        <div><label>মিশন (বাংলা)</label><textarea id="mission_bn"></textarea></div>
-        <div><label>Mission (English)</label><textarea id="mission_en"></textarea></div>
-        <div><label>ভিশন (বাংলা)</label><textarea id="vision_bn"></textarea></div>
-        <div><label>Vision (English)</label><textarea id="vision_en"></textarea></div>
-        <div><label>বর্তমান পরিকল্পনা (বাংলা)</label><textarea id="currentPlan_bn"></textarea></div>
-        <div><label>Current Plans (English)</label><textarea id="currentPlan_en"></textarea></div>
-        <div><label>ভবিষ্যৎ পরিকল্পনা (বাংলা)</label><textarea id="futurePlan_bn"></textarea></div>
-        <div><label>Future Plans (English)</label><textarea id="futurePlan_en"></textarea></div>
-      </div>
-      <div class="grid-2">
-        <div><label>ফুটার (বাংলা)</label><input id="footerText_bn" /></div>
-        <div><label>Footer (English)</label><input id="footerText_en" /></div>
-      </div>
-      <div style="margin-top:10px;">
-        <label style="display:flex;gap:8px;align-items:center;font-weight:600;">
-          <input id="footerStaticOnly" type="checkbox" checked style="width:auto;" />
-          ফুটারের ফোন, ইমেইল ও ওয়েবসাইট পাবলিক ভিউতে নন-ইন্টারেক্টিভ (ক্লিক করলে কোনো অ্যাকশন হবে না) রাখুন
-        </label>
-      </div>
-    </section>
+      <!-- ডিরেক্টরস এডিট -->
+      <section id="tab-directors" class="panel">
+        <div class="acc-block open">
+          <button type="button" class="acc-head"><span>ডিরেক্টরস ফ্রেম সাইজ ও সদস্যদের তালিকা এডিট</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-3">
+              <div>
+                <label>ছবির ফ্রেম অনুপাত (চওড়া কমাতে)</label>
+                <select id="directorAspect">
+                  <option value="4 / 5">4:5 (হালকা লম্বা — সুপারিশকৃত)</option>
+                  <option value="3 / 4">3:4 (পোর্ট্রেট)</option>
+                  <option value="1 / 1">1:1 (স্কয়ার)</option>
+                </select>
+              </div>
+              <div>
+                <label>ছবি ফিট (সব ছবি ঘর কভার করবে)</label>
+                <select id="directorFit">
+                  <option value="cover">Cover (পুরো ঘর ঢাকবে)</option>
+                  <option value="contain">Contain (সম্পূর্ণ ছবি)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="btnAddDir" class="btn btn-soft" style="margin-top:12px;">+ সদস্য / বাণী যোগ করুন</button>
+            <div id="dirList"></div>
+          </div>
+        </div>
+      </section>
 
-    <section id="tab-products" class="panel">
-      <h3>পণ্য ও গ্যালারি সেটিংস</h3>
-      <div class="grid-3">
-        <div>
-          <label>গ্যালারি ভিউ মোড</label>
-          <select id="productGalleryMode">
-            <option value="gallery">কম্প্যাক্ট গ্যালারি (১০০০–২০০০ ছবির জন্য দ্রুত)</option>
-            <option value="cards">বিস্তৃত কার্ড গ্রিড</option>
-          </select>
+      <!-- মিশন ও ভিশন এডিট -->
+      <section id="tab-plans" class="panel">
+        <div class="acc-block open">
+          <button type="button" class="acc-head"><span>মিশন, ভিশন ও পরিকল্পনা এডিট (উপরে-নিচে লেআউট)</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:10px;">
+              <input id="missionVisionStack" type="checkbox" checked style="width:auto;" />
+              কম্পিউটার/ল্যাপটপ ও মোবাইল—উভয় ডিভাইসে মিশন ও ভিশন উপরে-নিচে (Vertical) দেখান
+            </label>
+            <div class="grid-2">
+              <div><label>মিশন (বাংলা)</label><textarea id="mission_bn"></textarea></div>
+              <div><label>Mission (English)</label><textarea id="mission_en"></textarea></div>
+              <div><label>ভিশন (বাংলা)</label><textarea id="vision_bn"></textarea></div>
+              <div><label>Vision (English)</label><textarea id="vision_en"></textarea></div>
+              <div><label>বর্তমান পরিকল্পনা (বাংলা)</label><textarea id="currentPlan_bn"></textarea></div>
+              <div><label>Current Plans (English)</label><textarea id="currentPlan_en"></textarea></div>
+              <div><label>ভবিষ্যৎ পরিকল্পনা (বাংলা)</label><textarea id="futurePlan_bn"></textarea></div>
+              <div><label>Future Plans (English)</label><textarea id="futurePlan_en"></textarea></div>
+            </div>
+          </div>
         </div>
-      </div>
-      <button type="button" id="btnAddProd" class="btn btn-soft" style="margin-top:12px;">+ পণ্য / ছবি যোগ করুন</button>
-      <div id="prodList"></div>
-    </section>
+      </section>
 
-    <section id="tab-portal" class="panel">
-      <h3>পোর্টাল লিংক ও শেয়ারহোল্ডার অ্যাক্টিভেশন কোড</h3>
-      <div class="grid-2">
-        <div>
-          <label>শেয়ারহোল্ডার লগইন লেবেল (বাংলা — স্ল্যাশ ছাড়া)</label>
-          <input id="portalLoginLabel_bn" placeholder="শেয়ারহোল্ডার লগইন" />
+      <!-- পণ্য ও গ্যালারি এডিট -->
+      <section id="tab-products" class="panel">
+        <div class="acc-block open">
+          <button type="button" class="acc-head"><span>পণ্য ও গ্যালারি ছবি এডিট (এক ক্লিকে বড় হবে)</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-3">
+              <div>
+                <label>গ্যালারি ভিউ মোড</label>
+                <select id="productGalleryMode">
+                  <option value="gallery">কম্প্যাক্ট গ্যালারি (১০০০–২০০০ ছবির জন্য)</option>
+                  <option value="cards">বিস্তৃত কার্ড গ্রিড</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="btnAddProd" class="btn btn-soft" style="margin-top:12px;">+ পণ্য / ছবি যোগ করুন</button>
+            <div id="prodList"></div>
+          </div>
         </div>
-        <div>
-          <label>Shareholder Login Label (English)</label>
-          <input id="portalLoginLabel_en" placeholder="Shareholder Login" />
-        </div>
-        <div>
-          <label>মূল অ্যাপস / পোর্টাল URL</label>
-          <input id="portalAppUrl" placeholder="https://app.eltronbd.com" />
-        </div>
-        <div>
-          <label>শেয়ার আবেদন ফরম লেবেল (বাংলা)</label>
-          <input id="portalApplyLabel_bn" placeholder="শেয়ার আবেদন ফরম" />
-        </div>
-        <div>
-          <label>Share Application Label (English)</label>
-          <input id="portalApplyLabel_en" placeholder="Share Application Form" />
-        </div>
-        <div>
-          <label>আবেদন ফরম URL</label>
-          <input id="portalApplyUrl" placeholder="https://apply.eltronbd.com" />
-        </div>
-      </div>
+      </section>
 
-      <hr style="margin:20px 0;" />
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <h4 style="margin:0;">অ্যাক্টিভেশন / গোপনীয়তা কোড (শেয়ার আবেদন ফরমের জন্য)</h4>
-        <button type="button" id="btnGenCode" class="btn btn-info">+ নতুন কোড তৈরি করুন</button>
-      </div>
-      <div id="codeList"></div>
-    </section>
+      <!-- পোর্টাল ও কোড এডিট -->
+      <section id="tab-portal" class="panel">
+        <div class="acc-block open">
+          <button type="button" class="acc-head"><span>শেয়ারহোল্ডার লগইন ও শেয়ার আবেদন ফরম সেটিংস</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div><label>শেয়ারহোল্ডার লগইন লেবেল (বাংলা)</label><input id="portalLoginLabel_bn" placeholder="শেয়ারহোল্ডার লগইন" /></div>
+              <div><label>Shareholder Login Label (English)</label><input id="portalLoginLabel_en" placeholder="Shareholder Login" /></div>
+              <div><label>মূল অ্যাপস URL</label><input id="portalAppUrl" placeholder="https://app.eltronbd.com" /></div>
+              <div><label>শেয়ার আবেদন ফরম লেবেল (বাংলা)</label><input id="portalApplyLabel_bn" placeholder="শেয়ার আবেদন ফরম" /></div>
+              <div><label>Share Application Label (English)</label><input id="portalApplyLabel_en" placeholder="Share Application Form" /></div>
+              <div><label>আবেদন ফরম URL</label><input id="portalApplyUrl" placeholder="https://apply.eltronbd.com" /></div>
+            </div>
+            <hr style="margin:18px 0;" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <h4 style="margin:0;">অ্যাক্টিভেশন কোডসমূহ</h4>
+              <button type="button" id="btnGenCode" class="btn btn-info">+ নতুন কোড তৈরি করুন</button>
+            </div>
+            <div id="codeList"></div>
+          </div>
+        </div>
+      </section>
 
-    <section id="tab-theme" class="panel">
-      <h3>গ্লোবাল থিম, ফন্ট ও কালার সেটিংস (সব মেনুর জন্য)</h3>
-      <div class="grid-3">
-        <div><label>পেজ ব্যাকগ্রাউন্ড কালার</label><input id="themeBgColor" type="color" value="#ffffff" /></div>
-        <div><label>মূল টেক্সট কালার</label><input id="themeTextColor" type="color" value="#0f172a" /></div>
-        <div><label>অ্যাকসেন্ট / হাইলাইট কালার</label><input id="themeAccentColor" type="color" value="#d97706" /></div>
-        <div>
-          <label>ফন্ট ফ্যামিলি</label>
-          <select id="themeFontFamily">
-            <option value="system-ui, 'Noto Sans Bengali', sans-serif">System + Noto Sans Bengali</option>
-            <option value="'Inter', 'Hind Siliguri', sans-serif">Inter + Hind Siliguri</option>
-            <option value="Georgia, 'Noto Serif Bengali', serif">Serif (Classic Corporate)</option>
-          </select>
+      <!-- থিম, ফন্ট ও কালার এডিট -->
+      <section id="tab-theme" class="panel">
+        <div class="acc-block open">
+          <button type="button" class="acc-head"><span>সব পেজের ব্যাকগ্রাউন্ড, টেক্সট কালার, ফন্ট ও ছবির ফিল্টার</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <div class="grid-3">
+              <div><label>পেজ ব্যাকগ্রাউন্ড কালার</label><input id="themeBgColor" type="color" value="#ffffff" /></div>
+              <div><label>মূল টেক্সট কালার</label><input id="themeTextColor" type="color" value="#0f172a" /></div>
+              <div><label>অ্যাকসেন্ট / হাইলাইট কালার</label><input id="themeAccentColor" type="color" value="#d97706" /></div>
+              <div>
+                <label>ফন্ট ফ্যামিলি</label>
+                <select id="themeFontFamily">
+                  <option value="system-ui, 'Noto Sans Bengali', sans-serif">System + Noto Sans Bengali</option>
+                  <option value="'Inter', 'Hind Siliguri', sans-serif">Inter + Hind Siliguri</option>
+                  <option value="Georgia, 'Noto Serif Bengali', serif">Serif (Classic Corporate)</option>
+                </select>
+              </div>
+              <div><label>বেস ফন্ট সাইজ (px)</label><input id="themeFontSize" type="number" min="12" max="22" value="15" /></div>
+              <div>
+                <label>ছবির কালার ফিল্টার (সব মেনু)</label>
+                <select id="themeImgFilter">
+                  <option value="none">স্বাভাবিক (None)</option>
+                  <option value="grayscale(100%)">Grayscale</option>
+                  <option value="sepia(35%)">Warm Sepia</option>
+                  <option value="contrast(112%) saturate(110%)">Crisp Contrast</option>
+                  <option value="brightness(105%)">Bright</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:16px;">
+              <button type="button" id="btnResetTheme" class="btn btn-soft">ডিফল্ট থিম রিসেট করুন</button>
+            </div>
+          </div>
         </div>
-        <div>
-          <label>বেস ফন্ট সাইজ (px)</label>
-          <input id="themeFontSize" type="number" min="12" max="22" value="15" />
-        </div>
-        <div>
-          <label>ছবির কালার ফিল্টার (সব মেনু)</label>
-          <select id="themeImgFilter">
-            <option value="none">স্বাভাবিক (None)</option>
-            <option value="grayscale(100%)">Grayscale</option>
-            <option value="sepia(35%)">Warm Sepia</option>
-            <option value="contrast(112%) saturate(110%)">Crisp Contrast</option>
-            <option value="brightness(105%)">Bright</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:16px;">
-        <button type="button" id="btnResetTheme" class="btn btn-soft">ডিফল্ট থিম রিসেট করুন</button>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <div class="save-bar">
       <span id="saveStatus" style="color:#cbd5e1;font-size:13px;">প্রস্তুত — পরিবর্তন শেষে সেভ করুন</span>
@@ -391,11 +510,36 @@
       cycleItems: [],
       directors: [],
       products: [],
-      systemConcerns: [],
+      sisterConcerns: [],
       activationCodes: []
     };
     const collapsed = {};
     const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {}).filter(Boolean);
+
+    function setMode(mode) {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      document.getElementById("mode-new").style.display = mode === "new" ? "block" : "none";
+      document.getElementById("mode-edit").style.display = mode === "edit" ? "block" : "none";
+    }
+    document.querySelectorAll(".mode-btn").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+    function openTabAndAcc(tabId, accId) {
+      setMode("edit");
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x.dataset.tab === tabId));
+      document.querySelectorAll("#mode-edit .panel").forEach(x => x.classList.toggle("active", x.id === "tab-" + tabId));
+      if (accId) {
+        const acc = document.getElementById(accId);
+        if (acc) acc.classList.add("open");
+      }
+    }
+
+    document.querySelectorAll(".acc-head").forEach(h => h.onclick = () => {
+      h.parentElement.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+      openTabAndAcc(b.dataset.tab, null);
+    }));
 
     function syncPreviews() {
       const setPrev = (inpId, boxId, imgId) => {
@@ -407,6 +551,7 @@
       setPrev("wallpaper", "wallPreviewBox", "wallPreview");
       setPrev("combinedPhoto", "combinedPreviewBox", "combinedPreview");
       setPrev("aboutHeroPhoto", "aboutHeroPreviewBox", "aboutHeroPreview");
+      setPrev("bottomBannerImg", "bottomImgPreviewBox", "bottomImgPreview");
     }
 
     function bindClear(btnId, fileId, inpId, msg) {
@@ -418,9 +563,11 @@
       };
     }
     bindClear("btnClearLogo", "logoFile", "logo", "লোগো ক্লিয়ার হয়েছে (সেভ করলে আপডেট হবে)");
-    bindClear("btnClearWall", "wallFile", "wallpaper", "ওয়ালপেপার ক্লিয়ার হয়েছে");
+    bindClear("btnClearWall", "wallFile", "wallpaper", "হিরো ছবি ক্লিয়ার হয়েছে");
     bindClear("btnClearCombined", "combinedFile", "combinedPhoto", "কম্বাইন ছবি ক্লিয়ার হয়েছে");
     bindClear("btnClearAboutHero", "aboutHeroFile", "aboutHeroPhoto", "এবাউট ছবি ক্লিয়ার হয়েছে");
+    bindClear("btnClearBottomImg", "bottomImgFile", "bottomBannerImg", "বটম ছবি ক্লিয়ার হয়েছে");
+
     document.getElementById("btnDefaultLogo").onclick = () => {
       document.getElementById("logoFile").value = "";
       document.getElementById("logo").value = "assets/logo.png";
@@ -475,13 +622,7 @@
     bindFile("wallFile", "wallpaper", 1280);
     bindFile("combinedFile", "combinedPhoto", 1100);
     bindFile("aboutHeroFile", "aboutHeroPhoto", 1280);
-
-    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      document.getElementById("tab-" + b.dataset.tab).classList.add("active");
-    }));
+    bindFile("bottomImgFile", "bottomBannerImg", 900);
 
     function isCollapsed(listName, i) { return Boolean(collapsed[`${listName}:${i}`]); }
     function toggleCollapse(listName, i) {
@@ -542,27 +683,49 @@
         </div>
       `).join("");
 
-      document.getElementById("concernList").innerHTML = state.systemConcerns.map((sc, i) => itemCardShell(
-        "systemConcerns", i, state.systemConcerns.length, sc.text_bn || sc.text_en || sc.caption_bn || `পয়েন্ট ${i + 1}`,
+      document.getElementById("concernList").innerHTML = state.sisterConcerns.map((sc, i) => itemCardShell(
+        "sisterConcerns", i, state.sisterConcerns.length, sc.name_bn || sc.name_en || sc.caption_bn || `সিস্টার কনসার্ন ${i + 1}`,
         `<div class="grid-3">
-          <input value="${sc.text_bn || ""}" placeholder="কনসার্ন লেখা (বাংলা)" data-arr="systemConcerns" data-i="${i}" data-k="text_bn" />
-          <input value="${sc.text_en || ""}" placeholder="Concern Text (English)" data-arr="systemConcerns" data-i="${i}" data-k="text_en" />
-          <input type="color" value="${sc.color || "#1e293b"}" data-arr="systemConcerns" data-i="${i}" data-k="color" title="লেখার কালার" />
-          <input value="${sc.caption_bn || ""}" placeholder="ছবির ক্যাপশন (যেমন: ক্যালিব্রেশন টেস্টিং)" data-arr="systemConcerns" data-i="${i}" data-k="caption_bn" />
-          <input value="${sc.caption_en || ""}" placeholder="Photo Caption (English)" data-arr="systemConcerns" data-i="${i}" data-k="caption_en" />
-          <select data-arr="systemConcerns" data-i="${i}" data-k="position">
+          <input value="${sc.name_bn || sc.text_bn || ""}" placeholder="মেনু নাম (বাংলা — যেমন: ক্যালিব্রেশন)" data-arr="sisterConcerns" data-i="${i}" data-k="name_bn" />
+          <input value="${sc.name_en || sc.text_en || ""}" placeholder="Menu Name (English — e.g. Calibration)" data-arr="sisterConcerns" data-i="${i}" data-k="name_en" />
+          <input type="color" value="${sc.color || "#1e293b"}" data-arr="sisterConcerns" data-i="${i}" data-k="color" title="লেখার কালার" />
+          <input value="${sc.caption_bn || ""}" placeholder="ছবির ক্যাপশন / শিরোনাম (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_bn" />
+          <input value="${sc.caption_en || ""}" placeholder="Photo Caption / Title (English)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_en" />
+          <select data-arr="sisterConcerns" data-i="${i}" data-k="position">
             <option value="bottom-left" ${(sc.position || "bottom-left") === "bottom-left" ? "selected" : ""}>নিচে বাম কোণায়</option>
+            <option value="bottom-center" ${sc.position === "bottom-center" ? "selected" : ""}>নিচে মাঝখানে</option>
             <option value="bottom-right" ${sc.position === "bottom-right" ? "selected" : ""}>নিচে ডান কোণায়</option>
             <option value="top-left" ${sc.position === "top-left" ? "selected" : ""}>উপরে বাম কোণায়</option>
+            <option value="top-center" ${sc.position === "top-center" ? "selected" : ""}>উপরে মাঝখানে</option>
             <option value="top-right" ${sc.position === "top-right" ? "selected" : ""}>উপরে ডান কোণায়</option>
-            <option value="center" ${sc.position === "center" ? "selected" : ""}>মাঝখানে (Center)</option>
+            <option value="center" ${sc.position === "center" ? "selected" : ""}>একদম মাঝখানে (Center)</option>
           </select>
         </div>
         <div class="grid-2" style="margin-top:8px;">
-          <input type="file" accept="image/*" data-file="systemConcerns:${i}" />
-          <input value="${sc.photo || ""}" placeholder="ছবির URL" data-arr="systemConcerns" data-i="${i}" data-k="photo" />
+          <textarea placeholder="ছবির সাথে ডায়ালগ / বিস্তারিত বিবরণ (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_bn">${sc.dialog_bn || ""}</textarea>
+          <textarea placeholder="Dialogue / Description (English)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_en">${sc.dialog_en || ""}</textarea>
         </div>
-        ${sc.photo ? `<div class="preview-box"><img src="${sc.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="systemConcerns:${i}">ছবি মুছুন</button></div>` : ""}`
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <label style="margin:0 0 4px;">ছবির আকার (Width %)</label>
+            <select data-arr="sisterConcerns" data-i="${i}" data-k="imgWidth">
+              <option value="100%" ${(sc.imgWidth || "100%") === "100%" ? "selected" : ""}>পূর্ণ ঘর (100%)</option>
+              <option value="75%" ${sc.imgWidth === "75%" ? "selected" : ""}>মাঝারি বড় (75%)</option>
+              <option value="50%" ${sc.imgWidth === "50%" ? "selected" : ""}>অর্ধেক (50%)</option>
+              <option value="35%" ${sc.imgWidth === "35%" ? "selected" : ""}>ছোট (35%)</option>
+            </select>
+          </div>
+          <div>
+            <label style="margin:0 0 4px;">ছবির উচ্চতা (px)</label>
+            <input type="number" min="110" max="480" value="${sc.imgHeight || 200}" data-arr="sisterConcerns" data-i="${i}" data-k="imgHeight" />
+          </div>
+          <div>
+            <label style="margin:0 0 4px;">ছবি আপলোড</label>
+            <input type="file" accept="image/*" data-file="sisterConcerns:${i}" />
+          </div>
+        </div>
+        <input value="${sc.photo || ""}" placeholder="ছবির URL" data-arr="sisterConcerns" data-i="${i}" data-k="photo" style="margin-top:8px;" />
+        ${sc.photo ? `<div class="preview-box"><img src="${sc.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="sisterConcerns:${i}">ছবি মুছুন</button></div>` : ""}`
       )).join("");
 
       document.getElementById("areaList").innerHTML = state.businessAreas.map((a, i) => itemCardShell(
@@ -634,7 +797,7 @@
       )).join("");
 
       document.getElementById("prodList").innerHTML = state.products.map((p, i) => itemCardShell(
-        "products", i, state.products.length, p.name_bn || p.name || p.name_en || "পণ্য",
+        "products", i, state.products.length, p.name_bn || p.name || p.name_en || "পণ্য / ছবি",
         `<div class="grid-2">
           <input value="${p.name_bn || p.name || ""}" placeholder="পণ্যের নাম (বাংলা)" data-arr="products" data-i="${i}" data-k="name_bn" />
           <input value="${p.name_en || ""}" placeholder="Product Name (English)" data-arr="products" data-i="${i}" data-k="name_en" />
@@ -711,25 +874,45 @@
       });
     }
 
-    document.getElementById("btnGenCode").onclick = () => {
+    const addConcern = () => {
+      state.sisterConcerns.push({ name_bn: "", name_en: "", caption_bn: "", caption_en: "", dialog_bn: "", dialog_en: "", color: "#1e293b", position: "bottom-left", imgWidth: "100%", imgHeight: 200, photo: "", order: state.sisterConcerns.length + 1 });
+      renderDynamicLists();
+    };
+    const addArea = () => { state.businessAreas.push({ name_bn: "", name_en: "", order: state.businessAreas.length + 1 }); renderDynamicLists(); };
+    const addBiz = () => { state.businessLines.push({ title_bn: "", title_en: "", desc_bn: "", desc_en: "", order: state.businessLines.length + 1 }); renderDynamicLists(); };
+    const addCycle = () => { state.cycleItems.push({ step: state.cycleItems.length + 1, order: state.cycleItems.length + 1, visible: true }); renderDynamicLists(); };
+    const addDir = () => { state.directors.push({ order: state.directors.length + 1 }); renderDynamicLists(); };
+    const addProd = () => { state.products.push({ order: state.products.length + 1 }); renderDynamicLists(); };
+    const genCode = () => {
       const rnd = Math.floor(100000 + Math.random() * 900000);
       state.activationCodes.unshift({ code: `ELT-${rnd}`, note: "", status: "active" });
       renderDynamicLists();
       showToast("নতুন অ্যাক্টিভেশন কোড তৈরি হয়েছে ✓");
     };
-    document.getElementById("btnAddConcern").onclick = () => {
-      state.systemConcerns.push({ text_bn: "", text_en: "", caption_bn: "", caption_en: "", color: "#1e293b", position: "bottom-left", photo: "", order: state.systemConcerns.length + 1 });
-      renderDynamicLists();
-    };
-    document.getElementById("btnAddArea").onclick = () => { state.businessAreas.push({ name_bn: "", name_en: "", order: state.businessAreas.length + 1 }); renderDynamicLists(); };
-    document.getElementById("btnAddBiz").onclick = () => { state.businessLines.push({ title_bn: "", title_en: "", desc_bn: "", desc_en: "", order: state.businessLines.length + 1 }); renderDynamicLists(); };
-    document.getElementById("btnAddCycle").onclick = () => { state.cycleItems.push({ step: state.cycleItems.length + 1, order: state.cycleItems.length + 1, visible: true }); renderDynamicLists(); };
-    document.getElementById("btnAddDir").onclick = () => { state.directors.push({ order: state.directors.length + 1 }); renderDynamicLists(); };
-    document.getElementById("btnAddProd").onclick = () => { state.products.push({ order: state.products.length + 1 }); renderDynamicLists(); };
+
+    document.getElementById("btnAddConcern").onclick = addConcern;
+    document.getElementById("btnAddArea").onclick = addArea;
+    document.getElementById("btnAddBiz").onclick = addBiz;
+    document.getElementById("btnAddCycle").onclick = addCycle;
+    document.getElementById("btnAddDir").onclick = addDir;
+    document.getElementById("btnAddProd").onclick = addProd;
+    document.getElementById("btnGenCode").onclick = genCode;
+
+    document.querySelectorAll("[data-quickadd]").forEach(b => b.onclick = () => {
+      const t = b.dataset.quickadd;
+      if (t === "concern") { addConcern(); openTabAndAcc("home", "acc-home-concern"); }
+      if (t === "cycle") { addCycle(); openTabAndAcc("home", "acc-home-cycle"); }
+      if (t === "director") { addDir(); openTabAndAcc("directors", null); }
+      if (t === "product") { addProd(); openTabAndAcc("products", null); }
+      if (t === "area") { addArea(); openTabAndAcc("about", "acc-about-areas"); }
+      if (t === "biz") { addBiz(); openTabAndAcc("about", "acc-about-areas"); }
+      if (t === "code") { genCode(); openTabAndAcc("portal", null); }
+    });
 
     const fields = [
       "companyName_bn","companyName_en","companyTag_bn","companyTag_en","logo","wallpaper",
       "heroDesc_bn","heroDesc_en","heroDetail_bn","heroDetail_en",
+      "bottomLine_bn","bottomLine_en","bottomBannerImg",
       "aboutBannerTitle_bn","aboutBannerTitle_en","aboutHeroPhoto",
       "about_bn","about_en","address_bn","address_en","phone","email","websiteUrl",
       "mission_bn","mission_en","vision_bn","vision_en",
@@ -743,7 +926,7 @@
       const d = snap.val();
       fields.forEach(k => { if (document.getElementById(k) && d[k] !== undefined) document.getElementById(k).value = d[k]; });
 
-      document.getElementById("hideHeroZoomHint").checked = d.hideHeroZoomHint !== false;
+      document.getElementById("bottomLineColor").value = d.bottomLineColor || "#0f172a";
       document.getElementById("aboutBannerColor").value = d.aboutBannerColor || "#0f172a";
       document.getElementById("missionVisionStack").checked = d.missionVisionStack !== false;
       document.getElementById("footerStaticOnly").checked = d.footerStaticOnly !== false;
@@ -758,8 +941,8 @@
       document.getElementById("portalApplyUrl").value = pl.applyUrl || "https://apply.eltronbd.com";
 
       const cMeta = d.concernMeta || {};
-      document.getElementById("concernHeading_bn").value = cMeta.heading_bn || "সিস্টেম কনসার্ন";
-      document.getElementById("concernHeading_en").value = cMeta.heading_en || "System Concern";
+      document.getElementById("concernHeading_bn").value = cMeta.heading_bn || "আওয়ার সিস্টার কনসার্ন";
+      document.getElementById("concernHeading_en").value = cMeta.heading_en || "Our Sister Concern";
       document.getElementById("concernHeadingColor").value = cMeta.headingColor || "#0f172a";
       document.getElementById("concernFontSize").value = cMeta.fontSize || 9.5;
       document.getElementById("concernFontSizeVal").textContent = `${cMeta.fontSize || 9.5}px`;
@@ -786,7 +969,7 @@
       document.getElementById("cycleLayout").value = meta.layout || "grid";
       document.getElementById("combinedPhoto").value = meta.combinedPhoto || "";
 
-      state.systemConcerns = toArr(d.systemConcerns);
+      state.sisterConcerns = toArr(d.sisterConcerns || d.systemConcerns);
       state.businessAreas = toArr(d.businessAreas);
       state.businessLines = toArr(d.businessLines);
       state.cycleItems = toArr(d.cycleItems);
@@ -804,7 +987,7 @@
       statusEl.textContent = "সেভ হচ্ছে...";
       try {
         const payload = {
-          hideHeroZoomHint: document.getElementById("hideHeroZoomHint").checked,
+          bottomLineColor: document.getElementById("bottomLineColor").value,
           aboutBannerColor: document.getElementById("aboutBannerColor").value,
           missionVisionStack: document.getElementById("missionVisionStack").checked,
           footerStaticOnly: document.getElementById("footerStaticOnly").checked,
@@ -845,7 +1028,7 @@
             layout: document.getElementById("cycleLayout").value,
             combinedPhoto: document.getElementById("combinedPhoto").value
           },
-          systemConcerns: state.systemConcerns,
+          sisterConcerns: state.sisterConcerns,
           businessAreas: state.businessAreas,
           businessLines: state.businessLines,
           cycleItems: state.cycleItems,
