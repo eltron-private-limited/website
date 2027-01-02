@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELTRON PRIVATE Ltd.</title>
   <style>
-    :root { --bg:#0b1220; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; --base-font:15px; --font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif; --img-filter:none; --dir-aspect:4 / 5; --dir-fit:cover; }
+    :root { --bg:#0b1220; --text:#0f172a; --muted:#475569; --accent:#d97706; --border:#e2e8f0; --base-font:15px; --font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif; --img-filter:none; --dir-aspect:4 / 5; --dir-fit:contain; }
     * { box-sizing:border-box; }
-    html, body { margin:0; padding:0; min-height:100vh; display:flex; flex-direction:column; font-family:var(--font-family); font-size:var(--base-font); background:var(--bg-page, #f8fafc); color:var(--text); }
-    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; opacity:.14; pointer-events:none; filter:var(--img-filter); }
+    html, body { margin:0; padding:0; min-height:100vh; display:flex; flex-direction:column; font-family:var(--font-family); font-size:var(--base-font); background:var(--bg-page, #ffffff); color:var(--text); }
+    .wallpaper-bg { position:fixed; inset:0; z-index:-1; background-size:contain; background-position:center top; background-repeat:no-repeat; opacity:.08; pointer-events:none; filter:var(--img-filter); }
     header { position:sticky; top:0; z-index:20; background:var(--bg); color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
     .nav-wrap { max-width:1160px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:12px; }
-    .brand img { height:40px; width:auto; background:#fff; padding:4px 8px; border-radius:8px; object-fit:contain; filter:var(--img-filter); }
+    .brand img { height:40px; width:auto; background:#fff; padding:4px 8px; border-radius:6px; object-fit:contain; filter:var(--img-filter); }
     .brand-title { font-weight:700; font-size:15px; line-height:1.2; color:#fff; }
     .brand-sub { color:#cbd5e1; font-size:12px; line-height:1.3; display:block; margin-top:2px; }
     nav { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
@@ -22,117 +22,118 @@
     .nav-portal:hover { border-color:var(--accent); }
     .lang-btn { background:var(--accent); color:#fff; border:none; padding:7px 12px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
 
-    main { flex:1 0 auto; width:100%; max-width:1160px; margin:20px auto 0; padding:0 16px 28px; }
+    main { flex:1 0 auto; width:100%; max-width:1160px; margin:18px auto 0; padding:0 16px 28px; }
     .page { display:none; }
     .page.active { display:block; }
 
-    /* প্রতিটি পেজের শুরুতে হেডার ব্যানার + বড় ফ্রন্ট ছবি */
-    .page-banner { background:#0f172a; color:#fff; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-    .page-banner img { height:38px; background:#fff; padding:4px 8px; border-radius:8px; object-fit:contain; filter:var(--img-filter); }
-    .page-banner-title { margin:0; font-size:clamp(16px,3.2vw,24px); font-weight:700; }
-    .page-hero-img { width:100%; max-height:380px; object-fit:cover; border-radius:14px; margin-bottom:18px; display:block; cursor:pointer; box-shadow:0 10px 24px rgba(15,23,42,.12); filter:var(--img-filter); }
+    /* Plain / Flat Page Banner + Full-View Hero Image */
+    .page-banner { background:#0f172a; color:#fff; border-radius:8px; padding:12px 16px; display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .page-banner img { height:34px; background:#fff; padding:3px 7px; border-radius:6px; object-fit:contain; filter:var(--img-filter); }
+    .page-banner-title { margin:0; font-size:clamp(16px,3vw,22px); font-weight:700; }
+    .page-hero-wrap { margin-bottom:18px; }
+    .page-hero-img { width:100%; max-height:460px; object-fit:contain; background:#f8fafc; border-radius:8px; display:block; cursor:pointer; filter:var(--img-filter); }
+    .page-hero-cap { font-size:13px; color:var(--muted); margin-top:6px; }
 
-    /* মূল হিরো ছবি সবসময় সবার উপরে */
-    .hero { position:relative; overflow:hidden; background-color:#0f172a; background-image:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:26px 22px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-height:220px; background-size:cover; background-position:center; box-shadow:0 12px 30px rgba(15,23,42,.18); cursor:pointer; }
-    .hero.has-wall::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(11,18,32,.72),rgba(15,23,42,.62)); z-index:0; }
-    .hero > * { position:relative; z-index:1; }
-    .hero img { max-height:84px; background:#fff; padding:8px 12px; border-radius:12px; object-fit:contain; filter:var(--img-filter); }
-    .hero > div { width:100%; min-width:0; }
-    #heroTitle { margin:0 0 6px; font-size:clamp(16px, 4.4vw, 32px); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#ffffff; }
-    #heroDesc { margin:0 0 6px; color:#f1f5f9; max-width:720px; line-height:1.55; }
-    #heroDetail { margin:0; color:#e2e8f0; max-width:760px; font-size:14px; line-height:1.6; }
+    /* Home Hero (Full view, no crop) */
+    .hero { position:relative; overflow:hidden; background:#0f172a; color:#fff; padding:22px; border-radius:10px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; cursor:pointer; }
+    .hero.has-wall { background:#0b1220; padding:0; }
+    .hero-wall-img { width:100%; max-height:460px; object-fit:contain; display:block; background:#0b1220; filter:var(--img-filter); }
+    .hero-overlay { padding:18px 20px; width:100%; background:#0f172a; }
+    .hero img.hero-logo { max-height:64px; background:#fff; padding:6px 10px; border-radius:8px; object-fit:contain; filter:var(--img-filter); }
+    #heroTitle { margin:0 0 6px; font-size:clamp(18px,4vw,30px); line-height:1.25; color:#fff; }
+    #heroDesc { margin:0 0 4px; color:#f1f5f9; max-width:780px; line-height:1.5; }
+    #heroDetail { margin:0; color:#cbd5e1; max-width:780px; font-size:14px; line-height:1.55; }
 
-    .home-grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:20px; }
+    /* Home Grid & Sister Concern */
+    .home-grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:18px; }
     @media (min-width:860px) {
       .home-grid.has-concerns.side-left { grid-template-columns:250px 1fr; align-items:start; }
       .home-grid.has-concerns.side-right { grid-template-columns:1fr 250px; align-items:start; }
       .home-grid.has-concerns.side-right .concern-panel { order:2; }
     }
-    .concern-panel { background:rgba(255,255,255,.97); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
-    .concern-heading { margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid currentColor; font-size:13px; font-weight:700; display:inline-block; }
-    .concern-list { margin:0; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
-    .concern-item { line-height:1.4; cursor:pointer; }
+    .concern-panel { padding:10px 4px; }
+    .concern-heading { margin:0 0 10px; padding-bottom:5px; border-bottom:2px solid currentColor; font-size:14px; font-weight:700; display:inline-block; }
+    .concern-list { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; }
+    .concern-item { line-height:1.45; cursor:pointer; }
     .concern-item:hover { text-decoration:underline; }
 
-    .concern-showcase { display:flex; flex-direction:column; gap:14px; margin-bottom:18px; }
-    .concern-card { background:rgba(255,255,255,.97); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .concern-showcase { display:flex; flex-direction:column; gap:18px; margin-bottom:18px; }
+    .concern-card { padding:8px 0; display:flex; flex-direction:column; gap:8px; border-bottom:1px solid var(--border); }
+    .concern-card:last-child { border-bottom:none; }
     .concern-card.align-left { align-items:flex-start; text-align:left; }
     .concern-card.align-center { align-items:center; text-align:center; }
     .concern-card.align-right { align-items:flex-end; text-align:right; }
-    .concern-img-box { overflow:hidden; border-radius:10px; border:1px solid var(--border); cursor:pointer; background:#f1f5f9; }
-    .concern-img-box img { width:100%; height:100%; object-fit:cover; display:block; filter:var(--img-filter); }
-    .concern-cap-title { font-weight:700; font-size:14px; }
-    .concern-dialog { font-size:13px; color:var(--muted); line-height:1.55; max-width:680px; }
+    .concern-img-box { overflow:hidden; border-radius:8px; cursor:pointer; background:#f8fafc; }
+    .concern-img-box img { width:100%; height:100%; object-fit:contain; display:block; filter:var(--img-filter); }
+    .concern-cap-title { font-weight:700; font-size:15px; }
+    .concern-dialog { font-size:14px; color:var(--muted); line-height:1.55; max-width:740px; }
 
-    .card { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    /* Flat / Plain sections (no heavy shadow/box) */
+    .plain-section { padding:10px 0; }
     .muted { color:var(--muted); }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:10px; }
-    .gallery-tile { background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; cursor:pointer; }
-    .gallery-tile img { width:100%; height:125px; object-fit:cover; display:block; filter:var(--img-filter); }
-    .gallery-cap { padding:6px 8px; font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .stack-col { display:flex; flex-direction:column; gap:16px; }
-    .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:rgba(255,255,255,.96); }
+    .stack-col { display:flex; flex-direction:column; gap:14px; }
+    .plain-item { padding:12px 0; border-bottom:1px solid var(--border); }
+    .plain-item:last-child { border-bottom:none; }
 
-    /* ক্যাটাগরি ফিল্টার ও গ্রুপ সেকশন */
-    .cat-filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .cat-pill { background:#fff; border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; color:var(--text); }
-    .cat-pill.active { background:#0f172a; color:#fff; border-color:#0f172a; }
-    .cat-group { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:18px; }
-    .cat-group-head { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--accent); padding-bottom:8px; margin-bottom:12px; }
-    .cat-group-title { margin:0; font-size:17px; font-weight:700; }
-    .cat-count { font-size:12px; background:#f1f5f9; border:1px solid var(--border); padding:3px 10px; border-radius:999px; font-weight:600; }
+    /* About compact 3-box strip */
+    .contact-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:16px; }
+    .contact-mini { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:13px; }
+    .contact-mini strong { display:block; font-size:12px; color:var(--accent); margin-bottom:2px; }
 
-    .bottom-custom-wrap { margin-top:20px; text-align:center; }
-    .bottom-custom-wrap img { max-width:100%; max-height:140px; object-fit:cover; border-radius:10px; display:block; margin:0 auto 8px; filter:var(--img-filter); }
+    /* Products dropdown + grouped gallery */
+    .cat-select-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .cat-select-wrap select { padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; background:#fff; min-width:220px; }
+    .cat-group { padding:10px 0 16px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+    .cat-group-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .cat-group-title { margin:0; font-size:16px; font-weight:700; }
+    .cat-count { font-size:12px; color:var(--muted); font-weight:600; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .gallery-tile { border:1px solid var(--border); border-radius:8px; overflow:hidden; cursor:pointer; background:#fff; }
+    .gallery-tile img { width:100%; height:140px; object-fit:contain; background:#f8fafc; display:block; filter:var(--img-filter); }
+    .gallery-cap { padding:6px 8px; font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .prod-card { border:1px solid var(--border); border-radius:8px; padding:12px; cursor:pointer; background:#fff; }
+    .prod-card img { width:100%; height:190px; object-fit:contain; background:#f8fafc; border-radius:6px; margin-bottom:8px; filter:var(--img-filter); }
+
+    .cycle-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:14px; }
+    .flow-node { border:1px solid var(--border); border-radius:8px; padding:10px 12px; cursor:pointer; background:#fff; }
+    .flow-badge { display:inline-block; background:#0f172a; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-bottom:4px; }
+    .cycle-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .cycle-card { border:1px solid var(--border); border-radius:8px; overflow:hidden; cursor:pointer; background:#fff; }
+    .cycle-card img { width:100%; max-height:280px; object-fit:contain; background:#f8fafc; display:block; filter:var(--img-filter); }
+
+    .leader-row { display:grid; grid-template-columns:1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--border); cursor:pointer; }
+    @media (min-width:780px) { .leader-row.has-msg { grid-template-columns:280px 1fr; align-items:start; } }
+    .leader-photo-frame { width:100%; aspect-ratio:var(--dir-aspect); overflow:hidden; border-radius:8px; background:#f8fafc; margin-bottom:8px; }
+    .leader-photo { width:100%; height:100%; object-fit:var(--dir-fit); display:block; filter:var(--img-filter); }
+    .msg-box { border-left:3px solid var(--accent); padding:8px 14px; }
+
+    .chip-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .chip { background:#f1f5f9; padding:5px 11px; border-radius:999px; font-size:13px; font-weight:600; }
+    .empty { text-align:center; padding:28px 16px; color:var(--muted); }
+
+    .bottom-custom-wrap { margin-top:18px; text-align:center; }
+    .bottom-custom-wrap img { max-width:100%; max-height:140px; object-fit:contain; display:block; margin:0 auto 6px; filter:var(--img-filter); }
     .bottom-custom-line { font-size:13px; font-weight:600; }
 
-    footer { flex-shrink:0; text-align:center; padding:18px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:rgba(255,255,255,.98); }
+    footer { flex-shrink:0; text-align:center; padding:16px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); background:#fff; }
     .footer-meta { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:6px; font-size:12px; }
     .footer-meta.static-only { pointer-events:none; user-select:text; }
 
-    .showcase-wrap { margin-top:0; }
-    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-    .cycle-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:18px; }
-    .cycle-flow.circle-mode { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
-    .cycle-flow.circle-mode .flow-node { width:190px; border-radius:999px; text-align:center; padding:18px 14px; }
-    .cycle-flow.vertical-mode { grid-template-columns:1fr; }
-    .flow-node { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:12px; padding:14px; cursor:pointer; }
-    .flow-node:hover { border-color:var(--accent); }
-    .flow-badge { display:inline-block; background:#0f172a; color:#fff; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; margin-bottom:6px; }
-
-    .cycle-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
-    .cycle-cards.vertical-mode { grid-template-columns:1fr; }
-    .cycle-card { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; }
-    .media-box { position:relative; background:#f1f5f9; height:220px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .media-box img { width:100%; height:100%; object-fit:cover; filter:var(--img-filter); }
-    .cycle-body { padding:16px; display:flex; flex-direction:column; gap:8px; }
-    .meta-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; }
-    .meta-lbl { font-weight:700; font-size:12px; color:var(--accent); display:block; margin-bottom:2px; }
-
-    .about-hero-img { width:100%; max-height:360px; object-fit:cover; border-radius:12px; margin:12px 0 16px; display:block; cursor:pointer; filter:var(--img-filter); }
-
-    .leader-row { display:grid; grid-template-columns:1fr; gap:16px; background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:18px; }
-    @media (min-width: 780px) { .leader-row.has-msg { grid-template-columns:300px 1fr; align-items:start; } }
-    .leader-photo-frame { width:100%; aspect-ratio:var(--dir-aspect); overflow:hidden; border-radius:10px; background:#f1f5f9; margin-bottom:10px; }
-    .leader-photo { width:100%; height:100%; object-fit:var(--dir-fit); display:block; filter:var(--img-filter); }
-    .msg-box { background:#fffbeb; border-left:4px solid var(--accent); border-radius:10px; padding:14px 16px; }
-
-    .chip-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-    .chip { background:#f1f5f9; border:1px solid var(--border); padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; }
-
     .modal-backdrop { position:fixed; inset:0; background:rgba(2,6,23,.84); z-index:100; display:none; align-items:center; justify-content:center; padding:16px; }
     .modal-backdrop.open { display:flex; }
-    .modal-box { background:#fff; width:100%; max-width:940px; max-height:92vh; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+    .modal-box { background:#fff; width:100%; max-width:940px; max-height:92vh; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
     .modal-top { padding:12px 16px; background:#0f172a; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .m-btn { background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.25); padding:6px 10px; border-radius:8px; cursor:pointer; font-size:13px; }
     .m-btn.close { background:#dc2626; border-color:#dc2626; }
     .modal-content { overflow-y:auto; padding:18px; display:grid; grid-template-columns:1fr; gap:18px; }
-    @media (min-width:760px) { .modal-content.has-photo { grid-template-columns:1.15fr 1fr; } }
-    .zoom-stage { background:#0f172a; border-radius:12px; overflow:auto; max-height:430px; display:flex; align-items:center; justify-content:center; padding:12px; }
-    .zoom-stage img { max-width:100%; max-height:400px; object-fit:contain; transition:transform .18s ease; filter:var(--img-filter); }
-    .gate-box { max-width:420px; width:100%; background:#fff; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; }
+    @media (min-width:760px) { .modal-content.has-photo { grid-template-columns:1.25fr 1fr; } }
+    .zoom-stage { background:#0f172a; border-radius:8px; overflow:auto; max-height:460px; display:flex; align-items:center; justify-content:center; padding:12px; }
+    .zoom-stage img { max-width:100%; max-height:430px; object-fit:contain; transition:transform .18s ease; filter:var(--img-filter); }
+    .gate-box { max-width:420px; width:100%; background:#fff; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px; }
     .gate-box input { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
+    .meta-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:8px; }
+    .meta-lbl { font-weight:700; font-size:12px; color:var(--accent); display:block; margin-bottom:2px; }
   </style>
 </head>
 <body>
@@ -147,14 +148,14 @@
         </div>
       </div>
       <nav id="menuBar">
-        <button class="nav-btn active" data-page="home" data-bn="হোম পেজ" data-en="Home Page">হোম পেজ</button>
-        <button class="nav-btn" data-page="about" data-bn="এবাউট" data-en="About">এবাউট</button>
-        <button class="nav-btn" data-page="directors" data-bn="ডিরেক্টরস" data-en="Directors">ডিরেক্টরস</button>
-        <button class="nav-btn" data-page="plans" data-bn="মিশন ও ভিশন" data-en="Mission & Vision">মিশন ও ভিশন</button>
-        <button class="nav-btn" data-page="products" data-bn="পণ্য ও গ্যালারি" data-en="Products">পণ্য ও গ্যালারি</button>
-        <button class="nav-portal" id="navShareholderLogin">শেয়ারহোল্ডার লগইন</button>
-        <button class="nav-portal" id="navShareApply">শেয়ার আবেদন ফরম</button>
-        <button class="lang-btn" id="langToggle">English</button>
+        <button class="nav-btn active" data-page="home" data-en="Home Page" data-bn="হোম পেজ">Home Page</button>
+        <button class="nav-btn" data-page="about" data-en="About" data-bn="এবাউট">About</button>
+        <button class="nav-btn" data-page="directors" data-en="Directors" data-bn="ডিরেক্টরস">Directors</button>
+        <button class="nav-btn" data-page="plans" data-en="Mission & Vision" data-bn="মিশন ও ভিশন">Mission & Vision</button>
+        <button class="nav-btn" data-page="products" data-en="Products" data-bn="পণ্য ও গ্যালারি">Products</button>
+        <button class="nav-portal" id="navShareholderLogin">Shareholder Login</button>
+        <button class="nav-portal" id="navShareApply">Share Application Form</button>
+        <button class="lang-btn" id="langToggle">বাংলা</button>
       </nav>
     </div>
   </header>
@@ -162,9 +163,10 @@
   <main>
     <section id="page-home" class="page active">
       <div id="heroBox" class="hero">
-        <img id="heroLogo" src="assets/logo.png" alt="ELTRON Logo" />
-        <div>
-          <h1 id="heroTitle">ELTRON PRIVATE Ltd.</h1>
+        <img id="heroWallImg" class="hero-wall-img" src="" alt="" style="display:none;" />
+        <div class="hero-overlay">
+          <img id="heroLogo" class="hero-logo" src="assets/logo.png" alt="ELTRON Logo" />
+          <h1 id="heroTitle" style="margin-top:10px;">ELTRON PRIVATE Ltd.</h1>
           <p id="heroDesc"></p>
           <p id="heroDetail"></p>
         </div>
@@ -172,22 +174,16 @@
 
       <div id="homeGrid" class="home-grid">
         <aside id="concernPanel" class="concern-panel" style="display:none;">
-          <h3 id="concernHeading" class="concern-heading">আওয়ার সিস্টার কনসার্ন</h3>
+          <h3 id="concernHeading" class="concern-heading">Our Sister Concern</h3>
           <ol id="concernList" class="concern-list"></ol>
         </aside>
 
         <div>
           <div id="concernShowcase" class="concern-showcase" style="display:none;"></div>
 
-          <div id="cycleShowcase" class="showcase-wrap" style="display:none;">
-            <div class="section-head">
-              <div>
-                <h2 id="cycleTitle" style="margin:0;">কার্যক্রম ও প্রবৃদ্ধি চক্র</h2>
-                <div id="cycleSub" class="muted" style="font-size:14px;margin-top:4px;"></div>
-              </div>
-            </div>
-            <div id="cycleCombinedWrap" class="card" style="display:none;margin-bottom:16px;text-align:center;">
-              <img id="cycleCombinedImg" src="" alt="" style="max-width:100%;max-height:420px;object-fit:cover;border-radius:10px;cursor:pointer;filter:var(--img-filter);" />
+          <div id="cycleShowcase" style="display:none;">
+            <div id="cycleCombinedWrap" style="display:none;margin-bottom:14px;text-align:center;">
+              <img id="cycleCombinedImg" src="" alt="" style="width:100%;max-height:440px;object-fit:contain;background:#f8fafc;border-radius:8px;cursor:pointer;filter:var(--img-filter);" />
             </div>
             <div id="cycleFlow" class="cycle-flow"></div>
             <div id="cycleCards" class="cycle-cards"></div>
@@ -202,27 +198,35 @@
     </section>
 
     <section id="page-about" class="page">
-      <div class="card">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-          <img id="aboutLogo" src="assets/logo.png" alt="" style="height:56px;background:#f8fafc;padding:6px 10px;border-radius:10px;object-fit:contain;" />
+      <div class="plain-section">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+          <img id="aboutLogo" src="assets/logo.png" alt="" style="height:44px;background:#fff;padding:4px 8px;border-radius:6px;object-fit:contain;" />
           <h2 id="aboutCompanyTitle" style="margin:0;"></h2>
         </div>
-        <img id="aboutHeroImg" class="about-hero-img" src="" alt="" style="display:none;" />
-        <p id="aboutText" style="line-height:1.65;"></p>
+        <div id="aboutHeroWrap" class="page-hero-wrap" style="display:none;">
+          <img id="aboutHeroImg" class="page-hero-img" src="" alt="" />
+          <div id="aboutHeroCaption" class="page-hero-cap"></div>
+        </div>
 
-        <div style="margin-top:18px;">
-          <strong id="lblAreas">কার্যক্রম এলাকা ও ব্যবসার ক্ষেত্র</strong>
+        <div class="plain-item">
+          <strong id="lblAboutProfile">Company Profile & Scope</strong>
+          <p id="aboutText" style="line-height:1.65;margin:6px 0 0;"></p>
+        </div>
+
+        <div class="plain-item">
+          <strong id="lblBizList">Business Lines & Offerings</strong>
+          <div id="aboutBizList" class="stack-col" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="plain-item">
+          <strong id="lblAreas">Operating Areas</strong>
           <div id="aboutAreas" class="chip-wrap"></div>
         </div>
 
-        <div style="margin-top:18px;">
-          <strong id="lblBizList">ব্যবসা ও পণ্যসমূহের বিবরণ</strong>
-          <div id="aboutBizList" class="grid-2" style="margin-top:10px;"></div>
-        </div>
-
-        <div class="grid-2" style="margin-top:20px;">
-          <div class="card"><strong id="lblAddress">ঠিকানা</strong><div id="aboutAddress" class="muted" style="margin-top:6px;"></div></div>
-          <div class="card"><strong id="lblPhone">মোবাইল / যোগাযোগ</strong><div id="aboutPhone" class="muted" style="margin-top:6px;"></div></div>
+        <div class="contact-strip">
+          <div class="contact-mini"><strong id="lblAddress">Address</strong><div id="aboutAddress"></div></div>
+          <div class="contact-mini"><strong id="lblPhone">Phone</strong><div id="aboutPhone"></div></div>
+          <div class="contact-mini"><strong id="lblEmail">Email</strong><div id="aboutEmail"></div></div>
         </div>
       </div>
     </section>
@@ -232,9 +236,12 @@
         <img class="page-banner-logo" src="assets/logo.png" alt="" />
         <h2 class="page-banner-title" id="dirBannerTitle">ELTRON PRIVATE Ltd.</h2>
       </div>
-      <img id="dirHeroImg" class="page-hero-img" src="" alt="" style="display:none;" />
-      <h3 id="lblDirectorsTitle" style="margin:0 0 12px;">পরিচালনা পর্ষদ / ডিরেক্টরস</h3>
-      <div id="directorsList" style="display:grid;gap:16px;"></div>
+      <div id="dirHeroWrap" class="page-hero-wrap" style="display:none;">
+        <img id="dirHeroImg" class="page-hero-img" src="" alt="" />
+        <div id="dirHeroCaption" class="page-hero-cap"></div>
+      </div>
+      <h3 id="lblDirectorsTitle" style="margin:0 0 10px;">Board of Directors</h3>
+      <div id="directorsList"></div>
     </section>
 
     <section id="page-plans" class="page">
@@ -242,12 +249,15 @@
         <img class="page-banner-logo" src="assets/logo.png" alt="" />
         <h2 class="page-banner-title" id="plansBannerTitle">ELTRON PRIVATE Ltd.</h2>
       </div>
-      <img id="plansHeroImg" class="page-hero-img" src="" alt="" style="display:none;" />
-      <div id="plansGrid" class="grid-2">
-        <div class="card"><h3 id="lblMission">মিশন</h3><p id="missionText"></p></div>
-        <div class="card"><h3 id="lblVision">ভিশন</h3><p id="visionText"></p></div>
-        <div class="card"><h3 id="lblCurrentPlan">বর্তমান পরিকল্পনা</h3><p id="currentPlanText"></p></div>
-        <div class="card"><h3 id="lblFuturePlan">ভবিষ্যৎ পরিকল্পনা</h3><p id="futurePlanText"></p></div>
+      <div id="plansHeroWrap" class="page-hero-wrap" style="display:none;">
+        <img id="plansHeroImg" class="page-hero-img" src="" alt="" />
+        <div id="plansHeroCaption" class="page-hero-cap"></div>
+      </div>
+      <div id="plansGrid" class="stack-col">
+        <div class="plain-item"><h3 id="lblMission" style="margin:0 0 6px;">Mission</h3><p id="missionText" style="margin:0;line-height:1.6;"></p></div>
+        <div class="plain-item"><h3 id="lblVision" style="margin:0 0 6px;">Vision</h3><p id="visionText" style="margin:0;line-height:1.6;"></p></div>
+        <div class="plain-item"><h3 id="lblCurrentPlan" style="margin:0 0 6px;">Current Plans</h3><p id="currentPlanText" style="margin:0;line-height:1.6;"></p></div>
+        <div class="plain-item"><h3 id="lblFuturePlan" style="margin:0 0 6px;">Future Plans</h3><p id="futurePlanText" style="margin:0;line-height:1.6;"></p></div>
       </div>
     </section>
 
@@ -256,9 +266,14 @@
         <img class="page-banner-logo" src="assets/logo.png" alt="" />
         <h2 class="page-banner-title" id="productsBannerTitle">ELTRON PRIVATE Ltd.</h2>
       </div>
-      <img id="productsHeroImg" class="page-hero-img" src="" alt="" style="display:none;" />
-      <h3 id="lblProductsTitle" style="margin:0 0 10px;">পণ্য ও গ্যালারি</h3>
-      <div id="catFilterBar" class="cat-filter-bar"></div>
+      <div id="productsHeroWrap" class="page-hero-wrap" style="display:none;">
+        <img id="productsHeroImg" class="page-hero-img" src="" alt="" />
+        <div id="productsHeroCaption" class="page-hero-cap"></div>
+      </div>
+      <div class="cat-select-wrap">
+        <label for="catDropdown" id="lblCatFilter" style="font-weight:700;">Category:</label>
+        <select id="catDropdown"></select>
+      </div>
       <div id="productsList"></div>
     </section>
   </main>
@@ -271,20 +286,20 @@
   <div id="gateModal" class="modal-backdrop">
     <div class="gate-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="gateTitle">শেয়ারহোল্ডার লগইন</strong>
+        <strong id="gateTitle">Shareholder Login</strong>
         <button class="m-btn close" id="btnCloseGate">✕</button>
       </div>
       <div id="gateLoginFields">
-        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">ইউজার আইডি বা ইমেইল</label>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">User ID / Email</label>
         <input id="gateUserId" type="text" />
-        <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;">পাসওয়ার্ড</label>
+        <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px;">Password</label>
         <input id="gatePass" type="password" />
-        <button class="lang-btn" id="btnGateLoginGo" style="width:100%;margin-top:12px;">প্রবেশ করুন</button>
+        <button class="lang-btn" id="btnGateLoginGo" style="width:100%;margin-top:12px;">Login</button>
       </div>
       <div id="gateCodeFields" style="display:none;">
-        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">অ্যাক্টিভেশন কোড</label>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Activation Code</label>
         <input id="gateCodeInput" type="text" />
-        <button class="lang-btn" id="btnGateCodeGo" style="width:100%;margin-top:12px;">আবেদন ফরম খুলুন</button>
+        <button class="lang-btn" id="btnGateCodeGo" style="width:100%;margin-top:12px;">Open Form</button>
       </div>
       <div id="gateMsg" style="color:#dc2626;font-size:13px;min-height:18px;"></div>
     </div>
@@ -293,7 +308,7 @@
   <div id="detailModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-top">
-        <strong id="modalTitle">বিবরণ</strong>
+        <strong id="modalTitle">Details</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="m-btn" id="btnPrev">←</button>
           <button class="m-btn" id="btnNext">→</button>
@@ -325,7 +340,7 @@
       measurementId: "G-ZXGJLNKW1J"
     };
 
-    let lang = "bn";
+    let lang = "en";
     let activeCategory = "__ALL__";
     let modalList = [];
     let modalIndex = -1;
@@ -333,38 +348,39 @@
 
     let siteData = {
       logo: "", wallpaper: "",
-      companyName_bn: "ELTRON PRIVATE Ltd.", companyName_en: "ELTRON PRIVATE Ltd.",
-      companyTag_bn: "", companyTag_en: "",
-      heroDesc_bn: "", heroDesc_en: "", heroDetail_bn: "", heroDetail_en: "",
-      bottomLine_bn: "", bottomLine_en: "", bottomLineColor: "#0f172a", bottomBannerImg: "",
-      aboutBannerTitle_bn: "", aboutBannerTitle_en: "", aboutBannerColor: "#0f172a", aboutHeroPhoto: "",
-      dirBannerTitle_bn: "", dirBannerTitle_en: "", dirBannerColor: "#0f172a", dirHeroPhoto: "",
-      plansBannerTitle_bn: "", plansBannerTitle_en: "", plansBannerColor: "#0f172a", plansHeroPhoto: "",
-      productsBannerTitle_bn: "", productsBannerTitle_en: "", productsBannerColor: "#0f172a", productsHeroPhoto: "",
-      footerText_bn: "© ২০২৭ এলট্রন প্রাইভেট লিমিটেড। সর্বস্বত্ব সংরক্ষিত।",
+      companyName_en: "ELTRON PRIVATE Ltd.", companyName_bn: "এলট্রন প্রাইভেট লিমিটেড",
+      companyTag_en: "", companyTag_bn: "",
+      heroDesc_en: "", heroDesc_bn: "", heroDetail_en: "", heroDetail_bn: "",
+      bottomLine_en: "", bottomLine_bn: "", bottomLineColor: "#0f172a", bottomBannerImg: "",
+      aboutBannerTitle_en: "", aboutBannerTitle_bn: "", aboutHeroCaption_en: "", aboutHeroCaption_bn: "", aboutBannerColor: "#0f172a", aboutHeroPhoto: "",
+      dirBannerTitle_en: "", dirBannerTitle_bn: "", dirHeroCaption_en: "", dirHeroCaption_bn: "", dirBannerColor: "#0f172a", dirHeroPhoto: "",
+      plansBannerTitle_en: "", plansBannerTitle_bn: "", plansHeroCaption_en: "", plansHeroCaption_bn: "", plansBannerColor: "#0f172a", plansHeroPhoto: "",
+      productsBannerTitle_en: "", productsBannerTitle_bn: "", productsHeroCaption_en: "", productsHeroCaption_bn: "", productsBannerColor: "#0f172a", productsHeroPhoto: "",
       footerText_en: "© 2027 Eltron Private Limited. All rights reserved.",
+      footerText_bn: "© ২০২৭ এলট্রন প্রাইভেট লিমিটেড। সর্বস্বত্ব সংরক্ষিত।",
       footerStaticOnly: true,
+      showCycleSection: true,
       missionVisionStack: true,
       productGalleryMode: "gallery",
       groupProductsByCategory: true,
       portalLinks: {
-        loginLabel_bn: "শেয়ারহোল্ডার লগইন", loginLabel_en: "Shareholder Login",
+        loginLabel_en: "Shareholder Login", loginLabel_bn: "শেয়ারহোল্ডার লগইন",
         appUrl: "https://app.eltronbd.com",
-        applyLabel_bn: "শেয়ার আবেদন ফরম", applyLabel_en: "Share Application Form",
+        applyLabel_en: "Share Application Form", applyLabel_bn: "শেয়ার আবেদন ফরম",
         applyUrl: "https://apply.eltronbd.com"
       },
       activationCodes: [],
-      about_bn: "", about_en: "", address_bn: "", address_en: "", phone: "", email: "", websiteUrl: "",
+      about_en: "", about_bn: "", address_en: "", address_bn: "", phone: "", email: "", websiteUrl: "",
       businessAreas: [], businessLines: [],
-      concernMeta: { heading_bn: "আওয়ার সিস্টার কনসার্ন", heading_en: "Our Sister Concern", headingColor: "#0f172a", fontSize: 9.5, textColor: "#1e293b", side: "left" },
+      concernMeta: { heading_en: "Our Sister Concern", heading_bn: "আওয়ার সিস্টার কনসার্ন", headingColor: "#0f172a", fontSize: 13, textColor: "#1e293b", side: "left" },
       sisterConcerns: [],
-      directorMeta: { aspectRatio: "4 / 5", objectFit: "cover" },
-      theme: { bgColor: "#f8fafc", textColor: "#0f172a", accentColor: "#d97706", fontFamily: "system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif", fontSize: 15, imgFilter: "none" },
-      homeCycleMeta: { layout: "grid", combinedPhoto: "", title_bn: "", title_en: "", subtitle_bn: "", subtitle_en: "" },
+      directorMeta: { aspectRatio: "4 / 5", objectFit: "contain" },
+      theme: { bgColor: "#ffffff", textColor: "#0f172a", accentColor: "#d97706", fontFamily: "system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif", fontSize: 15, imgFilter: "none" },
+      homeCycleMeta: { layout: "grid", combinedPhoto: "" },
       cycleItems: [], directors: [], products: []
     };
 
-    const pick = (obj, k) => (obj && (obj[`${k}_${lang}`] || obj[`${k}_bn`] || obj[`${k}_en`] || obj[k])) || "";
+    const pick = (obj, k) => (obj && (obj[`${k}_${lang}`] || obj[`${k}_en`] || obj[`${k}_bn`] || obj[k])) || "";
     const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {}).filter(Boolean);
 
     function showPage(pageId) {
@@ -378,11 +394,11 @@
       const pl = siteData.portalLinks || {};
       document.getElementById("gateMsg").textContent = "";
       if (mode === "login") {
-        document.getElementById("gateTitle").textContent = lang === "bn" ? (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন") : (pl.loginLabel_en || "Shareholder Login");
+        document.getElementById("gateTitle").textContent = lang === "en" ? (pl.loginLabel_en || "Shareholder Login") : (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন");
         document.getElementById("gateLoginFields").style.display = "block";
         document.getElementById("gateCodeFields").style.display = "none";
       } else {
-        document.getElementById("gateTitle").textContent = lang === "bn" ? (pl.applyLabel_bn || "শেয়ার আবেদন ফরম") : (pl.applyLabel_en || "Share Application Form");
+        document.getElementById("gateTitle").textContent = lang === "en" ? (pl.applyLabel_en || "Share Application Form") : (pl.applyLabel_bn || "শেয়ার আবেদন ফরম");
         document.getElementById("gateLoginFields").style.display = "none";
         document.getElementById("gateCodeFields").style.display = "block";
       }
@@ -397,27 +413,21 @@
     document.getElementById("btnGateLoginGo").addEventListener("click", () => {
       const uid = document.getElementById("gateUserId").value.trim();
       const pass = document.getElementById("gatePass").value;
-      if (!uid || !pass) {
-        document.getElementById("gateMsg").textContent = lang === "bn" ? "ইউজার আইডি ও পাসওয়ার্ড দিন।" : "Enter User ID and Password.";
-        return;
-      }
+      if (!uid || !pass) { document.getElementById("gateMsg").textContent = lang === "en" ? "Enter User ID and Password." : "ইউজার আইডি ও পাসওয়ার্ড দিন।"; return; }
       window.open((siteData.portalLinks?.appUrl || "https://app.eltronbd.com") + "?prefill=" + encodeURIComponent(uid), "_blank", "noopener");
     });
 
     document.getElementById("btnGateCodeGo").addEventListener("click", () => {
       const code = document.getElementById("gateCodeInput").value.trim().toUpperCase();
       const valid = toArr(siteData.activationCodes).some(c => String(c.code || "").trim().toUpperCase() === code && (c.status || "active") === "active");
-      if (!valid) {
-        document.getElementById("gateMsg").textContent = lang === "bn" ? "সঠিক বা সক্রিয় অ্যাক্টিভেশন কোড দিন।" : "Invalid or inactive activation code.";
-        return;
-      }
+      if (!valid) { document.getElementById("gateMsg").textContent = lang === "en" ? "Invalid activation code." : "সঠিক অ্যাক্টিভেশন কোড দিন।"; return; }
       window.open((siteData.portalLinks?.applyUrl || "https://apply.eltronbd.com") + "?code=" + encodeURIComponent(code), "_blank", "noopener");
     });
 
     document.getElementById("langToggle").addEventListener("click", () => {
-      lang = lang === "bn" ? "en" : "bn";
+      lang = lang === "en" ? "bn" : "en";
       document.documentElement.lang = lang;
-      document.getElementById("langToggle").textContent = lang === "bn" ? "English" : "বাংলা";
+      document.getElementById("langToggle").textContent = lang === "en" ? "বাংলা" : "English";
       render();
       if (modalIndex >= 0) openModal(modalList, modalIndex);
     });
@@ -431,16 +441,10 @@
       const wrap = document.getElementById("modalPhotoWrap");
       const content = document.getElementById("modalContent");
       const img = document.getElementById("modalImg");
-      if (item.photo) {
-        img.src = item.photo; img.style.transform = "scale(1)";
-        wrap.style.display = "flex"; content.classList.add("has-photo");
-      } else {
-        wrap.style.display = "none"; content.classList.remove("has-photo");
-      }
-      const rows = (item.fields || []).filter(f => f.val).map(f =>
-        `<div class="meta-box"><span class="meta-lbl">${f.lbl}</span><div style="line-height:1.55;">${f.val}</div></div>`
-      ).join("");
-      document.getElementById("modalTextCol").innerHTML = rows || `<div class="muted">${lang === "bn" ? "বিস্তারিত তথ্য নেই।" : "No extra details."}</div>`;
+      if (item.photo) { img.src = item.photo; img.style.transform = "scale(1)"; wrap.style.display = "flex"; content.classList.add("has-photo"); }
+      else { wrap.style.display = "none"; content.classList.remove("has-photo"); }
+      const rows = (item.fields || []).filter(f => f.val).map(f => `<div class="meta-box"><span class="meta-lbl">${f.lbl}</span><div style="line-height:1.55;">${f.val}</div></div>`).join("");
+      document.getElementById("modalTextCol").innerHTML = rows || "";
       document.getElementById("detailModal").classList.add("open");
     }
 
@@ -459,38 +463,36 @@
       const th = siteData.theme || {};
       const dm = siteData.directorMeta || {};
       const root = document.documentElement.style;
-      root.setProperty("--bg-page", th.bgColor || "#f8fafc");
+      root.setProperty("--bg-page", th.bgColor || "#ffffff");
       root.setProperty("--text", th.textColor || "#0f172a");
       root.setProperty("--accent", th.accentColor || "#d97706");
       root.setProperty("--font-family", th.fontFamily || "system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif");
       root.setProperty("--base-font", `${Number(th.fontSize) || 15}px`);
       root.setProperty("--img-filter", th.imgFilter || "none");
       root.setProperty("--dir-aspect", dm.aspectRatio || "4 / 5");
-      root.setProperty("--dir-fit", dm.objectFit || "cover");
+      root.setProperty("--dir-fit", dm.objectFit || "contain");
     }
 
-    function bindPageBanner(bannerId, titleId, imgId, titleKey, colorKey, photoKey, fallbackTitle) {
-      const logo = (siteData.logo || "").trim() || "assets/logo.png";
-      const banner = document.getElementById(bannerId);
-      const titleEl = document.getElementById(titleId);
-      const imgEl = document.getElementById(imgId);
-      const title = pick(siteData, titleKey) || fallbackTitle;
-      banner.querySelector(".page-banner-logo").src = logo;
-      banner.style.backgroundColor = siteData[colorKey] || "#0f172a";
-      titleEl.textContent = title;
+    function bindPageHero(wrapId, imgId, capId, photoKey, capKey, title) {
+      const wrap = document.getElementById(wrapId);
+      const img = document.getElementById(imgId);
+      const capEl = document.getElementById(capId);
       const photo = (siteData[photoKey] || "").trim();
+      const cap = pick(siteData, capKey);
       if (photo) {
-        imgEl.src = photo;
-        imgEl.style.display = "block";
-        imgEl.onclick = () => openModal([{ title, photo, fields: [{ lbl: siteData.companyName_bn || "ELTRON PRIVATE Ltd.", val: title }] }], 0);
+        img.src = photo;
+        wrap.style.display = "block";
+        capEl.textContent = cap;
+        capEl.style.display = cap ? "block" : "none";
+        img.onclick = () => openModal([{ title, photo, fields: cap ? [{ lbl: lang === "en" ? "Caption" : "ক্যাপশন", val: cap }] : [] }], 0);
       } else {
-        imgEl.style.display = "none";
+        wrap.style.display = "none";
       }
     }
 
     function render() {
       applyTheme();
-      const t = (k) => siteData[`${k}_${lang}`] || siteData[`${k}_bn`] || siteData[`${k}_en`] || "";
+      const t = (k) => siteData[`${k}_${lang}`] || siteData[`${k}_en`] || siteData[`${k}_bn`] || "";
       const logo = (siteData.logo || "").trim() || "assets/logo.png";
       const wall = (siteData.wallpaper || "").trim();
 
@@ -499,55 +501,56 @@
       document.getElementById("aboutLogo").src = logo;
 
       const pl = siteData.portalLinks || {};
-      document.getElementById("navShareholderLogin").textContent = lang === "bn" ? (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন") : (pl.loginLabel_en || "Shareholder Login");
-      document.getElementById("navShareApply").textContent = lang === "bn" ? (pl.applyLabel_bn || "শেয়ার আবেদন ফরম") : (pl.applyLabel_en || "Share Application Form");
+      document.getElementById("navShareholderLogin").textContent = lang === "en" ? (pl.loginLabel_en || "Shareholder Login") : (pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন");
+      document.getElementById("navShareApply").textContent = lang === "en" ? (pl.applyLabel_en || "Share Application Form") : (pl.applyLabel_bn || "শেয়ার আবেদন ফরম");
 
-      const bgEl = document.getElementById("wallpaperBg");
       const heroBox = document.getElementById("heroBox");
+      const heroWallImg = document.getElementById("heroWallImg");
       if (wall) {
-        bgEl.style.backgroundImage = `url("${wall}")`;
-        heroBox.style.backgroundImage = `linear-gradient(135deg,rgba(11,18,32,.72),rgba(15,23,42,.62)), url("${wall}")`;
+        heroWallImg.src = wall;
+        heroWallImg.style.display = "block";
         heroBox.classList.add("has-wall");
       } else {
-        bgEl.style.backgroundImage = "none";
-        heroBox.style.backgroundImage = "linear-gradient(135deg,#0f172a,#1e293b)";
+        heroWallImg.style.display = "none";
         heroBox.classList.remove("has-wall");
       }
 
       heroBox.onclick = () => {
-        if (wall || logo) {
-          openModal([{ title: t("companyName"), photo: wall || logo, fields: [{ lbl: lang === "bn" ? "বিবরণ" : "Overview", val: t("heroDesc") || t("heroDetail") }] }], 0);
-        }
+        if (wall || logo) openModal([{ title: t("companyName"), photo: wall || logo, fields: [{ lbl: lang === "en" ? "Overview" : "বিবরণ", val: t("heroDesc") || t("heroDetail") }] }], 0);
       };
 
       document.querySelectorAll(".nav-btn").forEach(b => b.textContent = b.dataset[lang]);
       document.getElementById("companyName").textContent = t("companyName");
       document.getElementById("heroTitle").textContent = t("companyName");
+      document.getElementById("companyTag").textContent = t("companyTag");
+      document.getElementById("heroDesc").textContent = t("heroDesc");
+      document.getElementById("heroDetail").textContent = t("heroDetail");
 
-      /* ডিরেক্টরস, মিশন ও ভিশন, পণ্য ও গ্যালারি — প্রতিটিতে হেডার ব্যানার + বড় ছবি */
-      bindPageBanner("dirBanner", "dirBannerTitle", "dirHeroImg", "dirBannerTitle", "dirBannerColor", "dirHeroPhoto", `${t("companyName")} — ${lang === "bn" ? "পরিচালনা পর্ষদ" : "Board of Directors"}`);
-      bindPageBanner("plansBanner", "plansBannerTitle", "plansHeroImg", "plansBannerTitle", "plansBannerColor", "plansHeroPhoto", `${t("companyName")} — ${lang === "bn" ? "মিশন ও ভিশন" : "Mission & Vision"}`);
-      bindPageBanner("productsBanner", "productsBannerTitle", "productsHeroImg", "productsBannerTitle", "productsBannerColor", "productsHeroPhoto", `${t("companyName")} — ${lang === "bn" ? "পণ্য ও গ্যালারি" : "Products & Gallery"}`);
+      /* Page banners + heroes */
+      const setBanner = (bannerId, titleId, titleKey, colorKey, fallback) => {
+        const b = document.getElementById(bannerId);
+        b.querySelector(".page-banner-logo").src = logo;
+        b.style.backgroundColor = siteData[colorKey] || "#0f172a";
+        document.getElementById(titleId).textContent = pick(siteData, titleKey) || fallback;
+      };
+      const dirTitle = pick(siteData, "dirBannerTitle") || `${t("companyName")} — ${lang === "en" ? "Board of Directors" : "পরিচালনা পর্ষদ"}`;
+      const plansTitle = pick(siteData, "plansBannerTitle") || `${t("companyName")} — ${lang === "en" ? "Mission & Vision" : "মিশন ও ভিশন"}`;
+      const prodTitle = pick(siteData, "productsBannerTitle") || `${t("companyName")} — ${lang === "en" ? "Products & Gallery" : "পণ্য ও গ্যালারি"}`;
+      setBanner("dirBanner", "dirBannerTitle", "dirBannerTitle", "dirBannerColor", dirTitle);
+      setBanner("plansBanner", "plansBannerTitle", "plansBannerTitle", "plansBannerColor", plansTitle);
+      setBanner("productsBanner", "productsBannerTitle", "productsBannerTitle", "productsBannerColor", prodTitle);
+
+      bindPageHero("dirHeroWrap", "dirHeroImg", "dirHeroCaption", "dirHeroPhoto", "dirHeroCaption", dirTitle);
+      bindPageHero("plansHeroWrap", "plansHeroImg", "plansHeroCaption", "plansHeroPhoto", "plansHeroCaption", plansTitle);
+      bindPageHero("productsHeroWrap", "productsHeroImg", "productsHeroCaption", "productsHeroPhoto", "productsHeroCaption", prodTitle);
 
       const aboutTitle = pick(siteData, "aboutBannerTitle") || t("companyName");
       const aboutTitleEl = document.getElementById("aboutCompanyTitle");
       aboutTitleEl.textContent = aboutTitle;
       aboutTitleEl.style.color = siteData.aboutBannerColor || "var(--text)";
+      bindPageHero("aboutHeroWrap", "aboutHeroImg", "aboutHeroCaption", "aboutHeroPhoto", "aboutHeroCaption", aboutTitle);
 
-      const aboutHeroEl = document.getElementById("aboutHeroImg");
-      if (siteData.aboutHeroPhoto) {
-        aboutHeroEl.src = siteData.aboutHeroPhoto;
-        aboutHeroEl.style.display = "block";
-        aboutHeroEl.onclick = () => openModal([{ title: aboutTitle, photo: siteData.aboutHeroPhoto, fields: [{ lbl: lang === "bn" ? "পরিচিতি" : "About", val: t("about") }] }], 0);
-      } else {
-        aboutHeroEl.style.display = "none";
-      }
-
-      document.getElementById("companyTag").textContent = t("companyTag");
-      document.getElementById("heroDesc").textContent = t("heroDesc");
-      document.getElementById("heroDetail").textContent = t("heroDetail");
       document.getElementById("footerText").textContent = t("footerText");
-
       const bLine = t("bottomLine");
       const bImg = (siteData.bottomBannerImg || "").trim();
       const bWrap = document.getElementById("bottomCustomWrap");
@@ -558,45 +561,49 @@
         const bLineEl = document.getElementById("bottomCustomLine");
         bLineEl.textContent = bLine;
         bLineEl.style.color = siteData.bottomLineColor || "var(--text)";
-      } else {
-        bWrap.style.display = "none";
-      }
+      } else { bWrap.style.display = "none"; }
 
       const metaParts = [siteData.phone, siteData.email, siteData.websiteUrl].filter(Boolean);
       const footerMetaEl = document.getElementById("footerMeta");
       footerMetaEl.classList.toggle("static-only", siteData.footerStaticOnly !== false);
       footerMetaEl.innerHTML = metaParts.map(x => `<span>${x}</span>`).join("");
 
+      /* About stacked order */
+      document.getElementById("lblAboutProfile").textContent = lang === "en" ? "Company Profile & Scope" : "কোম্পানির পরিচিতি ও পরিধি";
       document.getElementById("aboutText").textContent = t("about");
+      document.getElementById("lblBizList").textContent = lang === "en" ? "Business Lines & Offerings" : "ব্যবসার ক্ষেত্রসমূহ";
+      document.getElementById("lblAreas").textContent = lang === "en" ? "Operating Areas" : "কার্যক্রম এলাকা";
+      document.getElementById("lblAddress").textContent = lang === "en" ? "Address" : "ঠিকানা";
+      document.getElementById("lblPhone").textContent = lang === "en" ? "Phone" : "মোবাইল";
+      document.getElementById("lblEmail").textContent = lang === "en" ? "Email" : "ইমেইল";
       document.getElementById("aboutAddress").textContent = t("address");
       document.getElementById("aboutPhone").textContent = siteData.phone || "";
+      document.getElementById("aboutEmail").textContent = siteData.email || "";
 
-      document.getElementById("lblAreas").textContent = lang === "bn" ? "কার্যক্রম এলাকা ও ব্যবসার ক্ষেত্র" : "Business Areas & Locations";
-      document.getElementById("lblBizList").textContent = lang === "bn" ? "ব্যবসা ও পণ্যসমূহের বিবরণ" : "Business Lines & Offerings";
-      document.getElementById("lblAddress").textContent = lang === "bn" ? "ঠিকানা" : "Address";
-      document.getElementById("lblPhone").textContent = lang === "bn" ? "মোবাইল / যোগাযোগ" : "Phone / Contact";
+      const biz = toArr(siteData.businessLines).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+      document.getElementById("aboutBizList").innerHTML = biz.map(b => `<div class="plain-item"><strong style="font-size:15px;">${pick(b, "title")}</strong><p class="muted" style="margin:4px 0 0;line-height:1.55;">${pick(b, "desc")}</p></div>`).join("") || "";
 
       const areas = toArr(siteData.businessAreas).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       document.getElementById("aboutAreas").innerHTML = areas.map(a => `<span class="chip">${pick(a, "name") || a}</span>`).join("") || `<span class="muted">-</span>`;
 
-      const biz = toArr(siteData.businessLines).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
-      document.getElementById("aboutBizList").innerHTML = biz.map(b => `
-        <div class="card"><h4 style="margin:0 0 6px;">${pick(b, "title")}</h4><p class="muted" style="margin:0;">${pick(b, "desc")}</p></div>
-      `).join("") || "";
-
       const plansGrid = document.getElementById("plansGrid");
       plansGrid.className = siteData.missionVisionStack !== false ? "stack-col" : "grid-2";
+      document.getElementById("lblMission").textContent = lang === "en" ? "Mission" : "মিশন";
+      document.getElementById("lblVision").textContent = lang === "en" ? "Vision" : "ভিশন";
+      document.getElementById("lblCurrentPlan").textContent = lang === "en" ? "Current Plans" : "বর্তমান পরিকল্পনা";
+      document.getElementById("lblFuturePlan").textContent = lang === "en" ? "Future Plans" : "ভবিষ্যৎ পরিকল্পনা";
       document.getElementById("missionText").textContent = t("mission");
       document.getElementById("visionText").textContent = t("vision");
       document.getElementById("currentPlanText").textContent = t("currentPlan");
       document.getElementById("futurePlanText").textContent = t("futurePlan");
-      document.getElementById("lblDirectorsTitle").textContent = lang === "bn" ? "পরিচালনা পর্ষদ / ডিরেক্টরস" : "Board of Directors";
-      document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও গ্যালারি" : "Products & Gallery";
+      document.getElementById("lblDirectorsTitle").textContent = lang === "en" ? "Board of Directors" : "পরিচালনা পর্ষদ / ডিরেক্টরস";
 
-      /* সিস্টার কনসার্ন মেনু ও মুভেবল ছবি */
+      /* Sister Concern Menu + Movable Full-View Images */
       const cMeta = siteData.concernMeta || {};
-      const rawConcerns = toArr(siteData.sisterConcerns || siteData.systemConcerns).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
-      const concerns = rawConcerns.filter(sc => (pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || sc.photo));
+      const concerns = toArr(siteData.sisterConcerns || siteData.systemConcerns)
+        .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999))
+        .filter(sc => pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || sc.photo);
+
       const concernPanel = document.getElementById("concernPanel");
       const concernShowcase = document.getElementById("concernShowcase");
       const homeGrid = document.getElementById("homeGrid");
@@ -605,10 +612,10 @@
         concernPanel.style.display = "block";
         homeGrid.className = `home-grid has-concerns side-${cMeta.side === "right" ? "right" : "left"}`;
         const cHeading = document.getElementById("concernHeading");
-        cHeading.textContent = pick(cMeta, "heading") || (lang === "bn" ? "আওয়ার সিস্টার কনসার্ন" : "Our Sister Concern");
+        cHeading.textContent = pick(cMeta, "heading") || (lang === "en" ? "Our Sister Concern" : "আওয়ার সিস্টার কনসার্ন");
         cHeading.style.color = cMeta.headingColor || "#0f172a";
 
-        const cSize = Math.min(10, Math.max(8, Number(cMeta.fontSize) || 9.5));
+        const cSize = Math.min(32, Math.max(8, Number(cMeta.fontSize) || 13));
         const menuItems = concerns.filter(sc => pick(sc, "name") || pick(sc, "text") || pick(sc, "caption"));
         document.getElementById("concernList").innerHTML = menuItems.map((sc, idx) => {
           const label = pick(sc, "name") || pick(sc, "text") || pick(sc, "caption");
@@ -618,7 +625,7 @@
         const scModal = concerns.map(sc => ({
           title: pick(sc, "caption") || pick(sc, "name") || pick(sc, "text") || "Sister Concern",
           photo: sc.photo || "",
-          fields: [{ lbl: lang === "bn" ? "বিবরণ" : "Details", val: pick(sc, "dialog") || pick(sc, "text") }]
+          fields: [{ lbl: lang === "en" ? "Details" : "বিবরণ", val: pick(sc, "dialog") || pick(sc, "text") }]
         }));
         document.getElementById("concernList").querySelectorAll("[data-scmenu]").forEach(el => el.addEventListener("click", () => openModal(scModal, Number(el.dataset.scmenu))));
 
@@ -629,10 +636,10 @@
             const pos = sc.position || "bottom-left";
             const alignCls = pos.endsWith("right") ? "align-right" : pos.endsWith("center") || pos === "center" ? "align-center" : "align-left";
             const isTop = pos.startsWith("top-");
-            const cap = pick(sc, "caption") || pick(sc, "name");
+            const cap = pick(sc, "caption");
             const dlg = pick(sc, "dialog");
             const w = sc.imgWidth || "100%";
-            const h = Number(sc.imgHeight) || 200;
+            const h = Number(sc.imgHeight) || 260;
             const capHtml = cap ? `<div class="concern-cap-title" style="color:${sc.color || "#0f172a"};">${cap}</div>` : "";
             const dlgHtml = dlg ? `<div class="concern-dialog">${dlg}</div>` : "";
             const imgHtml = sc.photo ? `<div class="concern-img-box" data-scpic="${idx}" style="width:${w};height:${h}px;"><img src="${sc.photo}" alt="${cap || ""}" /></div>` : "";
@@ -642,157 +649,112 @@
           const picModal = mediaConcerns.map(sc => ({
             title: pick(sc, "caption") || pick(sc, "name") || "Sister Concern",
             photo: sc.photo || "",
-            fields: [{ lbl: lang === "bn" ? "বিবরণ" : "Details", val: pick(sc, "dialog") }]
+            fields: [{ lbl: lang === "en" ? "Details" : "বিবরণ", val: pick(sc, "dialog") }]
           }));
           concernShowcase.querySelectorAll("[data-scpic]").forEach(el => el.addEventListener("click", () => openModal(picModal, Number(el.dataset.scpic))));
-        } else {
-          concernShowcase.style.display = "none";
-        }
+        } else { concernShowcase.style.display = "none"; }
       } else {
         concernPanel.style.display = "none";
         concernShowcase.style.display = "none";
         homeGrid.className = "home-grid";
       }
 
-      /* সাইকেল আইটেম */
+      /* Lower home image / steps (no cycle heading) */
       const meta = siteData.homeCycleMeta || {};
-      const layout = meta.layout || "grid";
+      const showCycle = siteData.showCycleSection !== false;
       const cycleItems = toArr(siteData.cycleItems)
-        .filter(i => i.visible !== false && (pick(i, "title") || pick(i, "purpose") || pick(i, "benefits") || pick(i, "desc") || i.photo))
+        .filter(i => i.visible !== false && (pick(i, "title") || pick(i, "desc") || i.photo))
         .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
 
       const showcase = document.getElementById("cycleShowcase");
       const combinedWrap = document.getElementById("cycleCombinedWrap");
       const combinedImg = document.getElementById("cycleCombinedImg");
-      if (meta.combinedPhoto) {
+      if (showCycle && meta.combinedPhoto) {
         combinedWrap.style.display = "block";
         combinedImg.src = meta.combinedPhoto;
-        combinedImg.onclick = () => openModal([{ title: pick(meta, "title") || "Overview", photo: meta.combinedPhoto, fields: [{ lbl: lang === "bn" ? "বিবরণ" : "Overview", val: pick(meta, "subtitle") }] }], 0);
-      } else {
-        combinedWrap.style.display = "none";
-      }
+        combinedImg.onclick = () => openModal([{ title: t("companyName"), photo: meta.combinedPhoto, fields: [] }], 0);
+      } else { combinedWrap.style.display = "none"; }
 
-      if (cycleItems.length || meta.combinedPhoto) {
+      if (showCycle && (cycleItems.length || meta.combinedPhoto)) {
         showcase.style.display = "block";
-        document.getElementById("cycleTitle").textContent = pick(meta, "title") || (lang === "bn" ? "কার্যক্রম ও প্রবৃদ্ধি চক্র" : "Operations & Growth Cycle");
-        document.getElementById("cycleSub").textContent = pick(meta, "subtitle");
-
-        const flowEl = document.getElementById("cycleFlow");
-        flowEl.className = "cycle-flow " + (layout === "circle" ? "circle-mode" : layout === "vertical" ? "vertical-mode" : "");
-        flowEl.innerHTML = cycleItems.map((it, idx) => `
+        document.getElementById("cycleFlow").innerHTML = cycleItems.filter(it => pick(it, "title")).map((it, idx) => `
           <div class="flow-node" data-cidx="${idx}">
-            <div class="flow-badge">${lang === "bn" ? "ধাপ" : "Step"} ${it.step || idx + 1}</div>
+            <div class="flow-badge">${lang === "en" ? "Step" : "ধাপ"} ${it.step || idx + 1}</div>
             <div style="font-weight:700;">${pick(it, "title")}</div>
-            <div class="muted" style="font-size:12px;margin-top:4px;">${pick(it, "purpose")}</div>
           </div>
         `).join("");
-
-        const cardsEl = document.getElementById("cycleCards");
-        cardsEl.className = "cycle-cards " + (layout === "vertical" ? "vertical-mode" : "");
-        cardsEl.innerHTML = cycleItems.map((it, idx) => `
+        document.getElementById("cycleCards").innerHTML = cycleItems.map((it, idx) => `
           <article class="cycle-card" data-cidx="${idx}">
-            ${it.photo ? `<div class="media-box"><img src="${it.photo}" alt="${pick(it, "title")}" /></div>` : ""}
-            <div class="cycle-body">
-              <h3 style="margin:0;">${pick(it, "title")}</h3>
-              ${pick(it, "purpose") ? `<div class="meta-box"><span class="meta-lbl">${lang === "bn" ? "উদ্দেশ্য" : "Purpose"}</span>${pick(it, "purpose")}</div>` : ""}
-              ${pick(it, "benefits") ? `<div class="meta-box"><span class="meta-lbl">${lang === "bn" ? "সুবিধা" : "Benefits"}</span>${pick(it, "benefits")}</div>` : ""}
-              ${pick(it, "desc") ? `<p class="muted" style="margin:0;font-size:14px;">${pick(it, "desc")}</p>` : ""}
-            </div>
+            ${it.photo ? `<img src="${it.photo}" alt="${pick(it, "title")}" />` : ""}
+            ${(pick(it, "title") || pick(it, "desc")) ? `<div style="padding:12px;">${pick(it, "title") ? `<h4 style="margin:0 0 4px;">${pick(it, "title")}</h4>` : ""}${pick(it, "desc") ? `<p class="muted" style="margin:0;font-size:13px;">${pick(it, "desc")}</p>` : ""}</div>` : ""}
           </article>
         `).join("");
-
-        const modalItems = cycleItems.map(it => ({
-          title: pick(it, "title"), photo: it.photo || "",
-          fields: [
-            { lbl: lang === "bn" ? "উদ্দেশ্য" : "Purpose", val: pick(it, "purpose") },
-            { lbl: lang === "bn" ? "সুবিধা" : "Benefits", val: pick(it, "benefits") },
-            { lbl: lang === "bn" ? "বিস্তারিত বিবরণ" : "Details", val: pick(it, "desc") }
-          ]
-        }));
+        const modalItems = cycleItems.map(it => ({ title: pick(it, "title") || t("companyName"), photo: it.photo || "", fields: [{ lbl: lang === "en" ? "Details" : "বিবরণ", val: pick(it, "desc") }] }));
         showcase.querySelectorAll("[data-cidx]").forEach(el => el.addEventListener("click", () => openModal(modalItems, Number(el.dataset.cidx))));
-      } else {
-        showcase.style.display = "none";
-      }
+      } else { showcase.style.display = "none"; }
 
-      /* ডিরেক্টরস */
+      /* Directors */
       const dirs = toArr(siteData.directors).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       const dirBox = document.getElementById("directorsList");
       dirBox.innerHTML = dirs.length ? dirs.map((d, idx) => {
         const msg = pick(d, "message");
-        const msgTitle = pick(d, "messageTitle") || (lang === "bn" ? "বাণী / পরামর্শ" : "Message / Advisory");
+        const msgTitle = pick(d, "messageTitle") || (lang === "en" ? "Message" : "বাণী");
         return `
-          <div class="leader-row ${msg ? "has-msg" : ""}" data-didx="${idx}" style="cursor:pointer;">
+          <div class="leader-row ${msg ? "has-msg" : ""}" data-didx="${idx}">
             <div>
               ${d.photo ? `<div class="leader-photo-frame"><img class="leader-photo" src="${d.photo}" alt="${pick(d, "name")}" /></div>` : ""}
               <h3 style="margin:0 0 4px;">${pick(d, "name")}</h3>
               <div style="font-weight:600;color:var(--accent);">${pick(d, "role")}</div>
-              ${pick(d, "profile") ? `<p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.55;">${pick(d, "profile")}</p>` : ""}
+              ${pick(d, "profile") ? `<p class="muted" style="margin:6px 0 0;font-size:14px;line-height:1.55;">${pick(d, "profile")}</p>` : ""}
             </div>
-            ${msg ? `<div class="msg-box"><strong>${msgTitle}</strong><p style="margin:8px 0 0;line-height:1.6;">${msg}</p></div>` : ""}
+            ${msg ? `<div class="msg-box"><strong>${msgTitle}</strong><p style="margin:6px 0 0;line-height:1.6;">${msg}</p></div>` : ""}
           </div>
         `;
-      }).join("") : `<div class="empty">${lang === "bn" ? "কোনো তথ্য যুক্ত করা হয়নি।" : "No records yet."}</div>`;
+      }).join("") : `<div class="empty">${lang === "en" ? "No records yet." : "কোনো তথ্য যুক্ত করা হয়নি।"}</div>`;
 
-      const dirModal = dirs.map(d => ({
-        title: `${pick(d, "name")} — ${pick(d, "role")}`, photo: d.photo || "",
-        fields: [
-          { lbl: lang === "bn" ? "প্রোফাইল / অভিজ্ঞতা" : "Profile", val: pick(d, "profile") },
-          { lbl: pick(d, "messageTitle") || (lang === "bn" ? "বাণী" : "Message"), val: pick(d, "message") }
-        ]
-      }));
+      const dirModal = dirs.map(d => ({ title: `${pick(d, "name")} — ${pick(d, "role")}`, photo: d.photo || "", fields: [{ lbl: lang === "en" ? "Profile" : "প্রোফাইল", val: pick(d, "profile") }, { lbl: pick(d, "messageTitle") || (lang === "en" ? "Message" : "বাণী"), val: pick(d, "message") }] }));
       dirBox.querySelectorAll("[data-didx]").forEach(el => el.addEventListener("click", () => openModal(dirModal, Number(el.dataset.didx))));
 
-      /* পণ্য ও গ্যালারি — ক্যাটাগরি অনুযায়ী গ্রুপিং (ল্যাপটপ, বাল্ব, ফ্যান একসাথে) */
+      /* Products with Dropdown Filter + Category Groups */
       const prods = toArr(siteData.products).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       const prodBox = document.getElementById("productsList");
-      const filterBar = document.getElementById("catFilterBar");
+      const dropdown = document.getElementById("catDropdown");
+      document.getElementById("lblCatFilter").textContent = lang === "en" ? "Category:" : "ক্যাটাগরি:";
       const isGallery = (siteData.productGalleryMode || "gallery") === "gallery";
       const groupByCat = siteData.groupProductsByCategory !== false;
 
       if (!prods.length) {
-        filterBar.innerHTML = "";
-        prodBox.innerHTML = `<div class="empty">${lang === "bn" ? "কোনো পণ্য যুক্ত করা হয়নি।" : "No products yet."}</div>`;
+        dropdown.innerHTML = "";
+        prodBox.innerHTML = `<div class="empty">${lang === "en" ? "No products yet." : "কোনো পণ্য যুক্ত করা হয়নি।"}</div>`;
         return;
       }
 
       const groupsMap = new Map();
       prods.forEach((p, globalIdx) => {
-        const cat = (pick(p, "category") || (lang === "bn" ? "অন্যান্য" : "General")).trim();
+        const cat = (pick(p, "category") || (lang === "en" ? "General" : "অন্যান্য")).trim();
         if (!groupsMap.has(cat)) groupsMap.set(cat, []);
         groupsMap.get(cat).push({ ...p, _globalIdx: globalIdx });
       });
-
       const cats = Array.from(groupsMap.keys());
       if (activeCategory !== "__ALL__" && !groupsMap.has(activeCategory)) activeCategory = "__ALL__";
 
-      filterBar.innerHTML = [
-        `<button type="button" class="cat-pill ${activeCategory === "__ALL__" ? "active" : ""}" data-cat="__ALL__">${lang === "bn" ? "সব ক্যাটাগরি" : "All"} (${prods.length})</button>`,
-        ...cats.map(c => `<button type="button" class="cat-pill ${activeCategory === c ? "active" : ""}" data-cat="${c.replace(/"/g, "&quot;")}">${c} (${groupsMap.get(c).length})</button>`)
+      dropdown.innerHTML = [
+        `<option value="__ALL__" ${activeCategory === "__ALL__" ? "selected" : ""}>${lang === "en" ? "All Categories" : "সব ক্যাটাগরি"} (${prods.length})</option>`,
+        ...cats.map(c => `<option value="${c.replace(/"/g, "&quot;")}" ${activeCategory === c ? "selected" : ""}>${c} (${groupsMap.get(c).length})</option>`)
       ].join("");
+      dropdown.onchange = () => { activeCategory = dropdown.value; render(); };
 
-      filterBar.querySelectorAll("[data-cat]").forEach(btn => {
-        btn.onclick = () => { activeCategory = btn.dataset.cat; render(); };
-      });
-
-      const modalAll = prods.map(p => ({
-        title: pick(p, "name"), photo: p.photo || "",
-        fields: [
-          { lbl: lang === "bn" ? "ধরণ" : "Category", val: pick(p, "category") },
-          { lbl: lang === "bn" ? "বিস্তারিত" : "Details", val: pick(p, "desc") }
-        ]
-      }));
-
+      const modalAll = prods.map(p => ({ title: pick(p, "name"), photo: p.photo || "", fields: [{ lbl: lang === "en" ? "Category" : "ক্যাটাগরি", val: pick(p, "category") }, { lbl: lang === "en" ? "Details" : "বিস্তারিত", val: pick(p, "desc") }] }));
       const renderItems = (list) => list.map(p => isGallery ? `
         <div class="gallery-tile" data-pidx="${p._globalIdx}">
-          ${p.photo ? `<img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" />` : `<div style="height:125px;background:#f1f5f9;"></div>`}
+          ${p.photo ? `<img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" />` : `<div style="height:140px;background:#f8fafc;"></div>`}
           <div class="gallery-cap">${pick(p, "name") || ""}</div>
         </div>
       ` : `
-        <div class="card" data-pidx="${p._globalIdx}" style="cursor:pointer;">
-          ${p.photo ? `<div class="media-box" style="margin-bottom:12px;border-radius:10px;"><img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" /></div>` : ""}
-          <h3 style="margin:0 0 6px;">${pick(p, "name")}</h3>
-          ${pick(p, "category") ? `<div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px;">${pick(p, "category")}</div>` : ""}
-          <p class="muted" style="margin:0;line-height:1.55;">${pick(p, "desc")}</p>
+        <div class="prod-card" data-pidx="${p._globalIdx}">
+          ${p.photo ? `<img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" />` : ""}
+          <h4 style="margin:0 0 4px;">${pick(p, "name")}</h4>
+          ${pick(p, "desc") ? `<p class="muted" style="margin:0;font-size:13px;">${pick(p, "desc")}</p>` : ""}
         </div>
       `).join("");
 
@@ -800,15 +762,7 @@
       if (groupByCat) {
         prodBox.innerHTML = visibleCats.map(cat => {
           const items = groupsMap.get(cat) || [];
-          return `
-            <div class="cat-group">
-              <div class="cat-group-head">
-                <h4 class="cat-group-title">${cat}</h4>
-                <span class="cat-count">${items.length}</span>
-              </div>
-              <div class="${isGallery ? "gallery-grid" : "grid-2"}">${renderItems(items)}</div>
-            </div>
-          `;
+          return `<div class="cat-group"><div class="cat-group-head"><h4 class="cat-group-title">${cat}</h4><span class="cat-count">${items.length}</span></div><div class="${isGallery ? "gallery-grid" : "grid-2"}">${renderItems(items)}</div></div>`;
         }).join("");
       } else {
         const flat = visibleCats.flatMap(cat => groupsMap.get(cat) || []);
