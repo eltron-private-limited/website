@@ -65,10 +65,11 @@
     }
     .page-hero-cap { font-size:13px; color:var(--muted); margin:-6px 0 14px; }
 
-    .home-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:14px; }
-    @media (min-width:860px) {
-      .home-grid.has-concerns.side-left { grid-template-columns:240px minmax(0, 1fr); align-items:start; }
-      .home-grid.has-concerns.side-right { grid-template-columns:minmax(0, 1fr) 240px; align-items:start; }
+    /* Home Grid & Sister Concern */
+    .home-grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:14px; }
+    @media (min-width:900px) {
+      .home-grid.has-concerns.side-left { grid-template-columns:220px minmax(0, 1fr); align-items:start; }
+      .home-grid.has-concerns.side-right { grid-template-columns:minmax(0, 1fr) 220px; align-items:start; }
       .home-grid.has-concerns.side-right .concern-panel { order:2; }
     }
     .concern-panel { padding:8px 4px; }
@@ -77,45 +78,48 @@
     .concern-item { line-height:1.45; cursor:pointer; }
     .concern-item:hover { text-decoration:underline; }
 
-    /* Sister Concern aligned single-column + multi-photo split grids */
+    /* Sister Concern Row: Left = Numbered Headline + Description, Right = 1 or Multiple Full-View Photos */
     .concern-showcase { display:flex; flex-direction:column; gap:18px; width:100%; }
-    .concern-card {
-      width:100%; margin:0; padding:0 0 16px;
-      display:flex; flex-direction:column; align-items:stretch; text-align:left; gap:8px;
-      border-bottom:1px solid var(--border);
+    .concern-row {
+      display:grid; grid-template-columns:1fr; gap:14px;
+      padding:14px; border:1px solid var(--border); border-radius:10px; background:#fff;
     }
-    .concern-card:last-child { border-bottom:none; }
+    @media (min-width:740px) {
+      .concern-row.has-media { grid-template-columns:minmax(240px, 1fr) minmax(260px, 1.25fr); align-items:start; }
+    }
+    .concern-text-col { display:flex; flex-direction:column; gap:6px; }
+    .concern-title-line { display:flex; align-items:baseline; gap:8px; }
+    .concern-num {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:24px; height:24px; padding:0 7px; border-radius:999px;
+      background:#0f172a; color:#fff; font-size:12px; font-weight:700; flex-shrink:0;
+    }
+    .concern-cap-title { font-weight:700; font-size:16px; line-height:1.35; }
+    .concern-subcap { font-weight:600; font-size:13px; color:var(--accent); }
+    .concern-dialog { font-size:14px; color:var(--muted); line-height:1.6; white-space:pre-line; }
+
     .sc-gallery { display:grid; gap:8px; width:100%; }
     .sc-gallery.count-1 { grid-template-columns:1fr; }
     .sc-gallery.count-2 { grid-template-columns:repeat(2, 1fr); }
     .sc-gallery.count-3 { grid-template-columns:repeat(3, 1fr); }
     .sc-gallery.count-4 { grid-template-columns:repeat(2, 1fr); }
     .sc-gallery.count-6 { grid-template-columns:repeat(3, 1fr); }
-    .sc-gallery.count-many { grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); }
-    @media (max-width:640px) {
-      .sc-gallery.count-2, .sc-gallery.count-3, .sc-gallery.count-4, .sc-gallery.count-6 {
-        grid-template-columns:repeat(2, 1fr);
-      }
-    }
+    .sc-gallery.count-many { grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); }
+
     .concern-img-box {
-      position:relative; width:100%; border-radius:8px; overflow:hidden; cursor:pointer;
-      background:#0f172a; border:1px solid var(--border);
+      width:100%; border-radius:8px; overflow:hidden; cursor:pointer;
+      background:#f8fafc; border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center; padding:6px;
     }
-    .concern-img-box .hero-backdrop { opacity:.75; }
     .concern-img-box img.concern-main {
-      position:relative; z-index:1; width:100%; display:block; margin:0 auto; filter:var(--img-filter);
+      width:100%; height:auto; display:block; object-fit:contain; filter:var(--img-filter);
     }
-    .sc-gallery.count-1 .concern-img-box img.concern-main { max-height:460px; height:auto; object-fit:contain; }
-    @media (min-width:960px) {
-      .sc-gallery.count-1 .concern-img-box img.concern-main { height:410px; object-fit:cover; }
-    }
+    .sc-gallery.count-1 .concern-img-box img.concern-main { max-height:260px; }
     .sc-gallery.count-2 .concern-img-box img.concern-main,
-    .sc-gallery.count-4 .concern-img-box img.concern-main { height:250px; object-fit:cover; }
+    .sc-gallery.count-4 .concern-img-box img.concern-main { max-height:175px; }
     .sc-gallery.count-3 .concern-img-box img.concern-main,
     .sc-gallery.count-6 .concern-img-box img.concern-main,
-    .sc-gallery.count-many .concern-img-box img.concern-main { height:200px; object-fit:cover; }
-    .concern-cap-title { font-weight:700; font-size:15px; }
-    .concern-dialog { font-size:14px; color:var(--muted); line-height:1.55; }
+    .sc-gallery.count-many .concern-img-box img.concern-main { max-height:140px; }
 
     .plain-section { padding:6px 0; }
     .muted { color:var(--muted); }
@@ -639,11 +643,11 @@
 
       lblDirectorsTitle.textContent = lang === "en" ? "Board of Directors" : "পরিচালনা পর্ষদ / ডিরেক্টরস";
 
-      /* Sister Concern multi-photo split grid */
+      /* Sister Concern: Numbered Headline + Description on Left, Photos (No Crop) on Right */
       const cMeta = siteData.concernMeta || {};
       const concerns = toArr(siteData.sisterConcerns || siteData.systemConcerns)
         .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999))
-        .filter(sc => pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || getConcernPhotos(sc).length);
+        .filter(sc => pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || pick(sc, "dialog") || getConcernPhotos(sc).length);
 
       if (concerns.length) {
         concernPanel.style.display = "block";
@@ -652,54 +656,60 @@
         concernHeading.style.color = cMeta.headingColor || "#0f172a";
 
         const cSize = Math.min(32, Math.max(8, Number(cMeta.fontSize) || 13));
-        const menuItems = concerns.filter(sc => pick(sc, "name") || pick(sc, "text") || pick(sc, "caption"));
-        concernList.innerHTML = menuItems.map((sc, idx) => {
-          const label = pick(sc, "name") || pick(sc, "text") || pick(sc, "caption");
-          return `<li class="concern-item" data-scmenu="${idx}" style="font-size:${cSize}px;color:${sc.color || cMeta.textColor || "#1e293b"};">${label}</li>`;
+        concernList.innerHTML = concerns.map((sc, idx) => {
+          const label = pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || `${lang === "en" ? "Sister Concern" : "সিস্টার কনসার্ন"} #${idx + 1}`;
+          return `<li class="concern-item" data-scjump="${idx}" style="font-size:${cSize}px;color:${sc.color || cMeta.textColor || "#1e293b"};">${label}</li>`;
         }).join("");
 
-        const scModal = concerns.map(sc => ({
-          title: pick(sc, "caption") || pick(sc, "name") || pick(sc, "text") || "Sister Concern",
-          photo: getConcernPhotos(sc)[0] || "",
-          fields: [{ lbl: lang === "en" ? "Details" : "বিবরণ", val: pick(sc, "dialog") || pick(sc, "text") }]
+        concernList.querySelectorAll("[data-scjump]").forEach(el => el.addEventListener("click", () => {
+          const target = document.getElementById(`sc-row-${el.dataset.scjump}`);
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
         }));
-        concernList.querySelectorAll("[data-scmenu]").forEach(el => el.addEventListener("click", () => openModal(scModal, Number(el.dataset.scmenu))));
 
-        const mediaConcerns = concerns.filter(sc => getConcernPhotos(sc).length || pick(sc, "caption") || pick(sc, "dialog"));
-        if (mediaConcerns.length) {
-          concernShowcase.style.display = "flex";
-          concernShowcase.innerHTML = mediaConcerns.map((sc, cIdx) => {
-            const cap = pick(sc, "caption"); const dlg = pick(sc, "dialog");
-            const photos = getConcernPhotos(sc);
-            const capHtml = cap ? `<div class="concern-cap-title" style="color:${sc.color || "#0f172a"};">${cap}</div>` : "";
-            const dlgHtml = dlg ? `<div class="concern-dialog">${dlg}</div>` : "";
-            const galleryHtml = photos.length ? `
-              <div class="sc-gallery ${splitClass(photos.length)}">
-                ${photos.map((url, pIdx) => `
-                  <div class="concern-img-box" data-scopen="${cIdx}:${pIdx}">
-                    <img class="hero-backdrop" src="${url}" alt="" aria-hidden="true" />
-                    <img class="concern-main" src="${url}" alt="${cap || ""}" />
-                  </div>
-                `).join("")}
+        concernShowcase.style.display = "flex";
+        concernShowcase.innerHTML = concerns.map((sc, cIdx) => {
+          const headline = pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || `${lang === "en" ? "Sister Concern" : "সিস্টার কনসার্ন"} #${cIdx + 1}`;
+          const subcap = (pick(sc, "name") && pick(sc, "caption") && pick(sc, "caption") !== pick(sc, "name")) ? pick(sc, "caption") : "";
+          const dlg = pick(sc, "dialog");
+          const photos = getConcernPhotos(sc);
+
+          const textColHtml = `
+            <div class="concern-text-col">
+              <div class="concern-title-line">
+                <span class="concern-num">${cIdx + 1}</span>
+                <div class="concern-cap-title" style="color:${sc.color || "#0f172a"};">${headline}</div>
               </div>
-            ` : "";
-            return `<div class="concern-card">${galleryHtml}${capHtml}${dlgHtml}</div>`;
-          }).join("");
+              ${subcap ? `<div class="concern-subcap">${subcap}</div>` : ""}
+              ${dlg ? `<div class="concern-dialog">${dlg}</div>` : ""}
+            </div>
+          `;
 
-          concernShowcase.querySelectorAll("[data-scopen]").forEach(el => el.addEventListener("click", () => {
-            const [cIdx, pIdx] = el.dataset.scopen.split(":").map(Number);
-            const sc = mediaConcerns[cIdx];
-            const photos = getConcernPhotos(sc);
-            const title = pick(sc, "caption") || pick(sc, "name") || "Sister Concern";
-            const dlg = pick(sc, "dialog");
-            const slides = photos.map((url, i) => ({
-              title: photos.length > 1 ? `${title} (${i + 1}/${photos.length})` : title,
-              photo: url,
-              fields: [{ lbl: lang === "en" ? "Details" : "বিবরণ", val: dlg }]
-            }));
-            openModal(slides, pIdx);
+          const galleryHtml = photos.length ? `
+            <div class="sc-gallery ${splitClass(photos.length)}">
+              ${photos.map((url, pIdx) => `
+                <div class="concern-img-box" data-scopen="${cIdx}:${pIdx}">
+                  <img class="concern-main" src="${url}" alt="${headline}" />
+                </div>
+              `).join("")}
+            </div>
+          ` : "";
+
+          return `<div id="sc-row-${cIdx}" class="concern-row ${photos.length ? "has-media" : ""}">${textColHtml}${galleryHtml}</div>`;
+        }).join("");
+
+        concernShowcase.querySelectorAll("[data-scopen]").forEach(el => el.addEventListener("click", () => {
+          const [cIdx, pIdx] = el.dataset.scopen.split(":").map(Number);
+          const sc = concerns[cIdx];
+          const photos = getConcernPhotos(sc);
+          const title = pick(sc, "name") || pick(sc, "caption") || "Sister Concern";
+          const dlg = pick(sc, "dialog");
+          const slides = photos.map((url, i) => ({
+            title: photos.length > 1 ? `${title} (${i + 1}/${photos.length})` : title,
+            photo: url,
+            fields: [{ lbl: lang === "en" ? "Details" : "বিবরণ", val: dlg }]
           }));
-        } else { concernShowcase.style.display = "none"; }
+          openModal(slides, pIdx);
+        }));
       } else {
         concernPanel.style.display = "none"; concernShowcase.style.display = "none"; homeGrid.className = "home-grid";
       }
