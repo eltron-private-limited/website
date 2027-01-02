@@ -48,13 +48,17 @@
     .preview-box { margin-top:8px; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:8px; }
     .preview-thumb { max-height:120px; max-width:100%; object-fit:contain; display:block; margin:0 auto 8px; }
 
+    .multi-thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; margin-top:10px; }
+    .multi-thumb-card { background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:6px; }
+    .multi-thumb-card img { width:100%; height:84px; object-fit:contain; background:#f8fafc; border-radius:6px; }
+
     .new-entry-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
     .entry-tile { border:1px solid #cbd5e1; border-radius:12px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
     .entry-tile h4 { margin:0; font-size:15px; }
     .entry-tile p { margin:0; font-size:12px; color:#475569; line-height:1.45; }
 
     .save-bar { background:#0f172a; color:#fff; padding:14px 18px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap; }
-    #loginBox { max-width:400px; margin:60px auto; background:#fff; padding:24px; border-radius:14px; border:1px solid #e2e8f0; }
+    #loginBox { max-width:420px; margin:60px auto; background:#fff; padding:24px; border-radius:14px; border:1px solid #e2e8f0; }
 
     .toast { position:fixed; top:20px; right:18px; z-index:999; background:#16a34a; color:#fff; padding:12px 18px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 12px 28px rgba(22,163,74,.35); opacity:0; transform:translateY(-10px); transition:opacity .25s ease, transform .25s ease; pointer-events:none; }
     .toast.show { opacity:1; transform:translateY(0); }
@@ -65,7 +69,10 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <header>
-    <strong>ELTRON PRIVATE Ltd. — Admin</strong>
+    <div>
+      <strong>ELTRON PRIVATE Ltd. — Admin</strong>
+      <span id="roleBadge" style="margin-left:8px;font-size:12px;background:#1e293b;padding:3px 8px;border-radius:999px;color:#fbbf24;"></span>
+    </div>
     <div style="display:flex;gap:8px;align-items:center;">
       <a class="btn btn-dark" href="./" target="_blank">Public Site ↗</a>
       <button id="btnLogout" class="btn btn-danger" style="display:none;">Logout</button>
@@ -73,10 +80,21 @@
   </header>
 
   <div id="loginBox">
-    <h2 style="margin-top:0;">Admin Login</h2>
-    <label>Email</label><input id="loginEmail" type="email" />
-    <label>Password</label><input id="loginPass" type="password" />
-    <button id="btnLogin" class="btn btn-primary" style="width:100%;margin-top:14px;">Login</button>
+    <h2 style="margin-top:0;">Admin / Sub-Admin Login</h2>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <button type="button" id="authModeSuper" class="btn btn-primary" style="flex:1;">Super Admin (Email)</button>
+      <button type="button" id="authModeSub" class="btn btn-soft" style="flex:1;">Sub-Admin (User ID)</button>
+    </div>
+    <div id="superLoginFields">
+      <label>Email</label><input id="loginEmail" type="email" />
+      <label>Password</label><input id="loginPass" type="password" />
+      <button id="btnLogin" class="btn btn-primary" style="width:100%;margin-top:14px;">Login</button>
+    </div>
+    <div id="subLoginFields" style="display:none;">
+      <label>Sub-Admin User ID</label><input id="subLoginId" type="text" placeholder="e.g. editor01" />
+      <label>Password</label><input id="subLoginPass" type="password" />
+      <button id="btnSubLogin" class="btn btn-info" style="width:100%;margin-top:14px;">Sub-Admin Login</button>
+    </div>
     <div id="loginMsg" style="color:#dc2626;margin-top:8px;font-size:13px;"></div>
   </div>
 
@@ -102,7 +120,7 @@
           <button type="button" class="btn btn-soft" data-quickadd="contact">+ Info Box</button>
         </div>
         <div class="entry-tile">
-          <div><h4>+ Sister Concern</h4><p>Menu item, photo, caption & dialogue.</p></div>
+          <div><h4>+ Sister Concern</h4><p>Menu item, multiple photos (1, 2, 3, 4, 6), caption & dialogue.</p></div>
           <button type="button" class="btn btn-primary" data-quickadd="concern">+ Sister Concern</button>
         </div>
         <div class="entry-tile">
@@ -127,6 +145,7 @@
         <button class="tab-btn" data-tab="plans">Mission & Vision</button>
         <button class="tab-btn" data-tab="products">Products & Gallery</button>
         <button class="tab-btn" data-tab="portal">Portal & Codes</button>
+        <button class="tab-btn" data-tab="subadmins" id="tabBtnSubAdmins">Sub-Admins</button>
         <button class="tab-btn" data-tab="theme">Theme, Font & Color</button>
       </div>
 
@@ -173,8 +192,8 @@
           </div>
         </div>
 
-        <div class="acc-block" id="acc-home-concern">
-          <button type="button" class="acc-head"><span>2. Sister Concern Menu (Font Size 8–32px, Color) & Images</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-block open" id="acc-home-concern">
+          <button type="button" class="acc-head"><span>2. Sister Concern Menu & Multi-Photo Split Grid (1, 2, 3, 4, 6...)</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-3">
               <div><label>Menu Heading (English)</label><input id="concernHeading_en" /></div>
@@ -282,7 +301,6 @@
         <div class="acc-block open" id="acc-about-sections">
           <button type="button" class="acc-head"><span>2. Dynamic Headlines & Paragraphs (No Code Needed)</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
-            <p style="margin:0 0 10px;font-size:13px;color:#475569;">Add any headline + paragraph block (e.g., Company Profile, Scope, Business Lines, Operating Areas, Compliance) and reorder freely.</p>
             <button type="button" id="btnAddAboutSec" class="btn btn-primary">+ Add Headline & Paragraph</button>
             <div id="aboutSecList"></div>
           </div>
@@ -505,6 +523,18 @@
         </div>
       </section>
 
+      <!-- Sub-Admins -->
+      <section id="tab-subadmins" class="panel">
+        <div class="acc-block open">
+          <button type="button" class="acc-head"><span>Create & Manage Sub-Admins (User ID + Password)</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <p style="margin:0 0 12px;font-size:13px;color:#475569;">Create User ID and Password for team members so they can log in and update content. Remember to click <strong>Save & Publish All</strong>.</p>
+            <button type="button" id="btnAddSubAdmin" class="btn btn-primary">+ Create Sub-Admin</button>
+            <div id="subAdminList"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- Theme -->
       <section id="tab-theme" class="panel">
         <div class="acc-block open">
@@ -566,6 +596,9 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    let sessionRole = null; // "super" | "sub" | null
+    let activeSubUser = null;
+
     let toastTimer = null;
     function showToast(msg, isError = false) {
       const el = document.getElementById("toast");
@@ -577,11 +610,30 @@
     }
 
     let state = {
-      aboutSections: [], planSections: [], contactBoxes: [],
+      aboutSections: [], planSections: [], contactBoxes: [], subAdmins: [],
       businessAreas: [], businessLines: [], cycleItems: [], directors: [], products: [], sisterConcerns: [], activationCodes: []
     };
     const collapsed = {};
     const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {}).filter(Boolean);
+
+    /* Login mode switcher */
+    document.getElementById("authModeSuper").onclick = () => {
+      authModeSuper.className = "btn btn-primary"; authModeSub.className = "btn btn-soft";
+      superLoginFields.style.display = "block"; subLoginFields.style.display = "none"; loginMsg.textContent = "";
+    };
+    document.getElementById("authModeSub").onclick = () => {
+      authModeSub.className = "btn btn-info"; authModeSuper.className = "btn btn-soft";
+      subLoginFields.style.display = "block"; superLoginFields.style.display = "none"; loginMsg.textContent = "";
+    };
+
+    function applyRoleUI() {
+      const isSuper = sessionRole === "super";
+      tabBtnSubAdmins.style.display = isSuper ? "inline-block" : "none";
+      roleBadge.textContent = isSuper ? "Super Admin" : (sessionRole === "sub" ? `Sub-Admin: ${activeSubUser}` : "");
+      if (!isSuper && document.getElementById("tab-subadmins").classList.contains("active")) {
+        openTabAndAcc("home", null);
+      }
+    }
 
     function setMode(mode) {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
@@ -640,12 +692,8 @@
     };
 
     document.getElementById("btnResetTheme").onclick = () => {
-      document.getElementById("themeBgColor").value = "#ffffff";
-      document.getElementById("themeTextColor").value = "#0f172a";
-      document.getElementById("themeAccentColor").value = "#d97706";
-      document.getElementById("themeFontFamily").value = "system-ui, 'Noto Sans Bengali', sans-serif";
-      document.getElementById("themeFontSize").value = "15";
-      document.getElementById("themeImgFilter").value = "none";
+      themeBgColor.value = "#ffffff"; themeTextColor.value = "#0f172a"; themeAccentColor.value = "#d97706";
+      themeFontFamily.value = "system-ui, 'Noto Sans Bengali', sans-serif"; themeFontSize.value = "15"; themeImgFilter.value = "none";
       showToast("Theme reset");
     };
 
@@ -697,6 +745,12 @@
       renderDynamicLists();
     }
 
+    function getConcernPhotos(sc) {
+      const list = toArr(sc.photos);
+      if (list.length) return list;
+      return sc.photo ? [sc.photo] : [];
+    }
+
     function itemCardShell(listName, i, total, labelText, bodyHtml) {
       const col = isCollapsed(listName, i);
       return `
@@ -743,6 +797,24 @@
         </div>`
       )).join("");
 
+      document.getElementById("subAdminList").innerHTML = state.subAdmins.map((u, i) => `
+        <div class="item-card">
+          <div class="item-head">
+            <strong>Sub-Admin #${i + 1} — ${u.userId || "New"}</strong>
+            <button type="button" class="btn btn-danger" data-del="subAdmins:${i}">Delete</button>
+          </div>
+          <div class="grid-3">
+            <input value="${u.name || ""}" placeholder="Full Name" data-arr="subAdmins" data-i="${i}" data-k="name" />
+            <input value="${u.userId || ""}" placeholder="User ID (login)" data-arr="subAdmins" data-i="${i}" data-k="userId" />
+            <input value="${u.password || ""}" placeholder="Password" data-arr="subAdmins" data-i="${i}" data-k="password" />
+            <select data-arr="subAdmins" data-i="${i}" data-k="status">
+              <option value="active" ${(u.status || "active") === "active" ? "selected" : ""}>Active</option>
+              <option value="disabled" ${u.status === "disabled" ? "selected" : ""}>Disabled</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+
       document.getElementById("codeList").innerHTML = state.activationCodes.map((c, i) => `
         <div class="item-card">
           <div class="item-head">
@@ -764,23 +836,42 @@
         </div>
       `).join("");
 
-      document.getElementById("concernList").innerHTML = state.sisterConcerns.map((sc, i) => itemCardShell(
-        "sisterConcerns", i, state.sisterConcerns.length, sc.name_en || sc.name_bn || sc.caption_en || `Concern ${i + 1}`,
-        `<div class="grid-3">
-          <input value="${sc.name_en || sc.text_en || ""}" placeholder="Menu Name (English)" data-arr="sisterConcerns" data-i="${i}" data-k="name_en" />
-          <input value="${sc.name_bn || sc.text_bn || ""}" placeholder="মেনু নাম (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="name_bn" />
-          <input type="color" value="${sc.color || "#1e293b"}" data-arr="sisterConcerns" data-i="${i}" data-k="color" />
-          <input value="${sc.caption_en || ""}" placeholder="Caption (English — optional)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_en" />
-          <input value="${sc.caption_bn || ""}" placeholder="ক্যাপশন (বাংলা — ঐচ্ছিক)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_bn" />
-          <input type="file" accept="image/*" data-file="sisterConcerns:${i}" />
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <textarea placeholder="Dialogue / Description (English)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_en">${sc.dialog_en || ""}</textarea>
-          <textarea placeholder="ডায়ালগ / বিবরণ (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_bn">${sc.dialog_bn || ""}</textarea>
-        </div>
-        <input value="${sc.photo || ""}" placeholder="Photo URL" data-arr="sisterConcerns" data-i="${i}" data-k="photo" style="margin-top:8px;" />
-        ${sc.photo ? `<div class="preview-box"><img src="${sc.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="sisterConcerns:${i}">Clear Photo</button></div>` : ""}`
-      )).join("");
+      document.getElementById("concernList").innerHTML = state.sisterConcerns.map((sc, i) => {
+        const photos = getConcernPhotos(sc);
+        return itemCardShell(
+          "sisterConcerns", i, state.sisterConcerns.length, `${sc.name_en || sc.name_bn || sc.caption_en || `Concern ${i + 1}`} (${photos.length} photo${photos.length === 1 ? "" : "s"})`,
+          `<div class="grid-3">
+            <input value="${sc.name_en || sc.text_en || ""}" placeholder="Menu Name (English)" data-arr="sisterConcerns" data-i="${i}" data-k="name_en" />
+            <input value="${sc.name_bn || sc.text_bn || ""}" placeholder="মেনু নাম (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="name_bn" />
+            <input type="color" value="${sc.color || "#1e293b"}" data-arr="sisterConcerns" data-i="${i}" data-k="color" />
+            <input value="${sc.caption_en || ""}" placeholder="Caption (English — optional)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_en" />
+            <input value="${sc.caption_bn || ""}" placeholder="ক্যাপশন (বাংলা — ঐচ্ছিক)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_bn" />
+            <div>
+              <label style="margin:0 0 4px;">Upload Multiple Photos (1, 2, 3, 4, 6...)</label>
+              <input type="file" accept="image/*" multiple data-scmulti="${i}" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <textarea placeholder="Dialogue / Description (English)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_en">${sc.dialog_en || ""}</textarea>
+            <textarea placeholder="ডায়ালগ / বিবরণ (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_bn">${sc.dialog_bn || ""}</textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="btn btn-soft" data-addscurl="${i}">+ Add Photo URL</button>
+            ${photos.length ? `<button type="button" class="btn btn-danger" data-clearscphotos="${i}">Clear All Photos</button>` : ""}
+          </div>
+          ${photos.length ? `
+            <div class="multi-thumbs">
+              ${photos.map((url, pIdx) => `
+                <div class="multi-thumb-card">
+                  <img src="${url}" alt="" />
+                  <input value="${url}" data-scurl="${i}:${pIdx}" style="padding:5px;font-size:11px;" />
+                  <button type="button" class="btn btn-danger" style="padding:4px 6px;font-size:11px;" data-delscphoto="${i}:${pIdx}">Remove</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}`
+        );
+      }).join("");
 
       document.getElementById("areaList").innerHTML = state.businessAreas.map((a, i) => itemCardShell(
         "businessAreas", i, state.businessAreas.length, a.name_en || a.name_bn || "Area",
@@ -855,6 +946,62 @@
         el.oninput = () => { state[el.dataset.arr][el.dataset.i][el.dataset.k] = el.value; };
         el.onchange = () => { state[el.dataset.arr][el.dataset.i][el.dataset.k] = el.value; };
       });
+
+      /* Multi-photo handlers for Sister Concerns */
+      document.querySelectorAll("[data-scmulti]").forEach(el => {
+        el.onchange = async (e) => {
+          const i = Number(el.dataset.scmulti);
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          const sc = state.sisterConcerns[i];
+          const existing = getConcernPhotos(sc);
+          for (const f of files) existing.push(await compressImage(f, 1100, 0.76));
+          sc.photos = existing;
+          sc.photo = existing[0] || "";
+          renderDynamicLists();
+          showToast(`${files.length} photo(s) added ✓`);
+        };
+      });
+      document.querySelectorAll("[data-addscurl]").forEach(b => {
+        b.onclick = () => {
+          const i = Number(b.dataset.addscurl);
+          const sc = state.sisterConcerns[i];
+          const existing = getConcernPhotos(sc);
+          existing.push("");
+          sc.photos = existing;
+          renderDynamicLists();
+        };
+      });
+      document.querySelectorAll("[data-scurl]").forEach(inp => {
+        inp.oninput = () => {
+          const [i, pIdx] = inp.dataset.scurl.split(":").map(Number);
+          const sc = state.sisterConcerns[i];
+          const existing = getConcernPhotos(sc);
+          existing[pIdx] = inp.value;
+          sc.photos = existing;
+          sc.photo = existing.find(Boolean) || "";
+        };
+      });
+      document.querySelectorAll("[data-delscphoto]").forEach(b => {
+        b.onclick = () => {
+          const [i, pIdx] = b.dataset.delscphoto.split(":").map(Number);
+          const sc = state.sisterConcerns[i];
+          const existing = getConcernPhotos(sc);
+          existing.splice(pIdx, 1);
+          sc.photos = existing;
+          sc.photo = existing[0] || "";
+          renderDynamicLists();
+        };
+      });
+      document.querySelectorAll("[data-clearscphotos]").forEach(b => {
+        b.onclick = () => {
+          const i = Number(b.dataset.clearscphotos);
+          state.sisterConcerns[i].photos = [];
+          state.sisterConcerns[i].photo = "";
+          renderDynamicLists();
+        };
+      });
+
       document.querySelectorAll("[data-copycode]").forEach(b => b.onclick = () => { navigator.clipboard?.writeText(state.activationCodes[Number(b.dataset.copycode)]?.code || ""); showToast("Copied"); });
       document.querySelectorAll("[data-toggle]").forEach(b => { const [arr, i] = b.dataset.toggle.split(":"); b.onclick = () => toggleCollapse(arr, Number(i)); });
       document.querySelectorAll("[data-clearphoto]").forEach(b => { const [arr, i] = b.dataset.clearphoto.split(":"); b.onclick = () => { state[arr][Number(i)].photo = ""; renderDynamicLists(); }; });
@@ -870,13 +1017,14 @@
     const addAboutSec = () => { state.aboutSections.push({ title_en: "", title_bn: "", body_en: "", body_bn: "", order: state.aboutSections.length + 1 }); renderDynamicLists(); };
     const addPlanSec = () => { state.planSections.push({ title_en: "", title_bn: "", body_en: "", body_bn: "", order: state.planSections.length + 1 }); renderDynamicLists(); };
     const addContact = () => { state.contactBoxes.push({ label_en: "", label_bn: "", value_en: "", value_bn: "", order: state.contactBoxes.length + 1 }); renderDynamicLists(); };
-    const addConcern = () => { state.sisterConcerns.push({ name_en: "", name_bn: "", caption_en: "", caption_bn: "", dialog_en: "", dialog_bn: "", color: "#1e293b", photo: "", order: state.sisterConcerns.length + 1 }); renderDynamicLists(); };
+    const addConcern = () => { state.sisterConcerns.push({ name_en: "", name_bn: "", caption_en: "", caption_bn: "", dialog_en: "", dialog_bn: "", color: "#1e293b", photos: [], photo: "", order: state.sisterConcerns.length + 1 }); renderDynamicLists(); };
     const addArea = () => { state.businessAreas.push({ name_en: "", name_bn: "", order: state.businessAreas.length + 1 }); renderDynamicLists(); };
     const addBiz = () => { state.businessLines.push({ title_en: "", title_bn: "", desc_en: "", desc_bn: "", order: state.businessLines.length + 1 }); renderDynamicLists(); };
     const addCycle = () => { state.cycleItems.push({ step: state.cycleItems.length + 1, order: state.cycleItems.length + 1, visible: true }); renderDynamicLists(); };
     const addDir = () => { state.directors.push({ order: state.directors.length + 1 }); renderDynamicLists(); };
     const addProd = () => { state.products.push({ order: state.products.length + 1 }); renderDynamicLists(); };
     const genCode = () => { state.activationCodes.unshift({ code: `ELT-${Math.floor(100000 + Math.random() * 900000)}`, note: "", status: "active" }); renderDynamicLists(); showToast("Code generated ✓"); };
+    const addSubAdmin = () => { state.subAdmins.push({ name: "", userId: "", password: "", status: "active" }); renderDynamicLists(); };
 
     document.getElementById("btnAddAboutSec").onclick = addAboutSec;
     document.getElementById("btnAddPlanSec").onclick = addPlanSec;
@@ -888,6 +1036,7 @@
     document.getElementById("btnAddDir").onclick = addDir;
     document.getElementById("btnAddProd").onclick = addProd;
     document.getElementById("btnGenCode").onclick = genCode;
+    document.getElementById("btnAddSubAdmin").onclick = addSubAdmin;
 
     document.querySelectorAll("[data-quickadd]").forEach(b => b.onclick = () => {
       const t = b.dataset.quickadd;
@@ -920,53 +1069,57 @@
       const d = snap.val();
       fields.forEach(k => { if (document.getElementById(k) && d[k] !== undefined) document.getElementById(k).value = d[k]; });
 
-      document.getElementById("bottomLineColor").value = d.bottomLineColor || "#0f172a";
-      document.getElementById("aboutBannerColor").value = d.aboutBannerColor || "#0f172a";
-      document.getElementById("dirBannerColor").value = d.dirBannerColor || "#0f172a";
-      document.getElementById("plansBannerColor").value = d.plansBannerColor || "#0f172a";
-      document.getElementById("productsBannerColor").value = d.productsBannerColor || "#0f172a";
-      document.getElementById("showCycleSection").checked = d.showCycleSection !== false;
-      document.getElementById("missionVisionStack").checked = d.missionVisionStack !== false;
-      document.getElementById("footerStaticOnly").checked = d.footerStaticOnly !== false;
-      document.getElementById("productGalleryMode").value = d.productGalleryMode || "gallery";
-      document.getElementById("groupProductsByCategory").checked = d.groupProductsByCategory !== false;
+      bottomLineColor.value = d.bottomLineColor || "#0f172a";
+      aboutBannerColor.value = d.aboutBannerColor || "#0f172a";
+      dirBannerColor.value = d.dirBannerColor || "#0f172a";
+      plansBannerColor.value = d.plansBannerColor || "#0f172a";
+      productsBannerColor.value = d.productsBannerColor || "#0f172a";
+      showCycleSection.checked = d.showCycleSection !== false;
+      missionVisionStack.checked = d.missionVisionStack !== false;
+      footerStaticOnly.checked = d.footerStaticOnly !== false;
+      productGalleryMode.value = d.productGalleryMode || "gallery";
+      groupProductsByCategory.checked = d.groupProductsByCategory !== false;
 
       const pl = d.portalLinks || {};
-      document.getElementById("portalLoginLabel_en").value = pl.loginLabel_en || "Shareholder Login";
-      document.getElementById("portalLoginLabel_bn").value = pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন";
-      document.getElementById("portalAppUrl").value = pl.appUrl || "https://app.eltronbd.com";
-      document.getElementById("portalApplyLabel_en").value = pl.applyLabel_en || "Share Application Form";
-      document.getElementById("portalApplyLabel_bn").value = pl.applyLabel_bn || "শেয়ার আবেদন ফরম";
-      document.getElementById("portalApplyUrl").value = pl.applyUrl || "https://apply.eltronbd.com";
+      portalLoginLabel_en.value = pl.loginLabel_en || "Shareholder Login";
+      portalLoginLabel_bn.value = pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন";
+      portalAppUrl.value = pl.appUrl || "https://app.eltronbd.com";
+      portalApplyLabel_en.value = pl.applyLabel_en || "Share Application Form";
+      portalApplyLabel_bn.value = pl.applyLabel_bn || "শেয়ার আবেদন ফরম";
+      portalApplyUrl.value = pl.applyUrl || "https://apply.eltronbd.com";
 
       const cMeta = d.concernMeta || {};
-      document.getElementById("concernHeading_en").value = cMeta.heading_en || "Our Sister Concern";
-      document.getElementById("concernHeading_bn").value = cMeta.heading_bn || "আওয়ার সিস্টার কনসার্ন";
-      document.getElementById("concernHeadingColor").value = cMeta.headingColor || "#0f172a";
-      document.getElementById("concernFontSize").value = cMeta.fontSize || 13;
-      document.getElementById("concernTextColor").value = cMeta.textColor || "#1e293b";
-      document.getElementById("concernSide").value = cMeta.side || "left";
+      concernHeading_en.value = cMeta.heading_en || "Our Sister Concern";
+      concernHeading_bn.value = cMeta.heading_bn || "আওয়ার সিস্টার কনসার্ন";
+      concernHeadingColor.value = cMeta.headingColor || "#0f172a";
+      concernFontSize.value = cMeta.fontSize || 13;
+      concernTextColor.value = cMeta.textColor || "#1e293b";
+      concernSide.value = cMeta.side || "left";
 
       const dMeta = d.directorMeta || {};
-      document.getElementById("directorAspect").value = dMeta.aspectRatio || "4 / 5";
-      document.getElementById("directorFit").value = dMeta.objectFit || "contain";
+      directorAspect.value = dMeta.aspectRatio || "4 / 5";
+      directorFit.value = dMeta.objectFit || "contain";
 
       const theme = d.theme || {};
-      document.getElementById("themeBgColor").value = theme.bgColor || "#ffffff";
-      document.getElementById("themeTextColor").value = theme.textColor || "#0f172a";
-      document.getElementById("themeAccentColor").value = theme.accentColor || "#d97706";
-      document.getElementById("themeFontFamily").value = theme.fontFamily || "system-ui, 'Noto Sans Bengali', sans-serif";
-      document.getElementById("themeFontSize").value = theme.fontSize || 15;
-      document.getElementById("themeImgFilter").value = theme.imgFilter || "none";
+      themeBgColor.value = theme.bgColor || "#ffffff";
+      themeTextColor.value = theme.textColor || "#0f172a";
+      themeAccentColor.value = theme.accentColor || "#d97706";
+      themeFontFamily.value = theme.fontFamily || "system-ui, 'Noto Sans Bengali', sans-serif";
+      themeFontSize.value = theme.fontSize || 15;
+      themeImgFilter.value = theme.imgFilter || "none";
 
       const meta = d.homeCycleMeta || {};
-      document.getElementById("cycleLayout").value = meta.layout || "grid";
-      document.getElementById("combinedPhoto").value = meta.combinedPhoto || "";
+      cycleLayout.value = meta.layout || "grid";
+      combinedPhoto.value = meta.combinedPhoto || "";
 
       state.aboutSections = toArr(d.aboutSections);
       state.planSections = toArr(d.planSections);
       state.contactBoxes = toArr(d.contactBoxes);
-      state.sisterConcerns = toArr(d.sisterConcerns || d.systemConcerns);
+      state.subAdmins = toArr(d.subAdmins);
+      state.sisterConcerns = toArr(d.sisterConcerns || d.systemConcerns).map(sc => ({
+        ...sc,
+        photos: toArr(sc.photos).length ? toArr(sc.photos) : (sc.photo ? [sc.photo] : [])
+      }));
       state.businessAreas = toArr(d.businessAreas);
       state.businessLines = toArr(d.businessLines);
       state.cycleItems = toArr(d.cycleItems);
@@ -983,53 +1136,62 @@
       btn.disabled = true;
       statusEl.textContent = "Saving...";
       try {
+        const snap = await get(ref(db, "eltron_website"));
+        const existing = snap.exists() ? snap.val() : {};
+
+        const normalizedConcerns = state.sisterConcerns.map(sc => {
+          const photos = getConcernPhotos(sc).filter(Boolean);
+          return { ...sc, photos, photo: photos[0] || "" };
+        });
+
         const payload = {
-          bottomLineColor: document.getElementById("bottomLineColor").value,
-          aboutBannerColor: document.getElementById("aboutBannerColor").value,
-          dirBannerColor: document.getElementById("dirBannerColor").value,
-          plansBannerColor: document.getElementById("plansBannerColor").value,
-          productsBannerColor: document.getElementById("productsBannerColor").value,
-          showCycleSection: document.getElementById("showCycleSection").checked,
-          missionVisionStack: document.getElementById("missionVisionStack").checked,
-          footerStaticOnly: document.getElementById("footerStaticOnly").checked,
-          productGalleryMode: document.getElementById("productGalleryMode").value,
-          groupProductsByCategory: document.getElementById("groupProductsByCategory").checked,
+          bottomLineColor: bottomLineColor.value,
+          aboutBannerColor: aboutBannerColor.value,
+          dirBannerColor: dirBannerColor.value,
+          plansBannerColor: plansBannerColor.value,
+          productsBannerColor: productsBannerColor.value,
+          showCycleSection: showCycleSection.checked,
+          missionVisionStack: missionVisionStack.checked,
+          footerStaticOnly: footerStaticOnly.checked,
+          productGalleryMode: productGalleryMode.value,
+          groupProductsByCategory: groupProductsByCategory.checked,
           portalLinks: {
-            loginLabel_en: document.getElementById("portalLoginLabel_en").value.trim() || "Shareholder Login",
-            loginLabel_bn: document.getElementById("portalLoginLabel_bn").value.trim() || "শেয়ারহোল্ডার লগইন",
-            appUrl: document.getElementById("portalAppUrl").value.trim() || "https://app.eltronbd.com",
-            applyLabel_en: document.getElementById("portalApplyLabel_en").value.trim() || "Share Application Form",
-            applyLabel_bn: document.getElementById("portalApplyLabel_bn").value.trim() || "শেয়ার আবেদন ফরম",
-            applyUrl: document.getElementById("portalApplyUrl").value.trim() || "https://apply.eltronbd.com"
+            loginLabel_en: portalLoginLabel_en.value.trim() || "Shareholder Login",
+            loginLabel_bn: portalLoginLabel_bn.value.trim() || "শেয়ারহোল্ডার লগইন",
+            appUrl: portalAppUrl.value.trim() || "https://app.eltronbd.com",
+            applyLabel_en: portalApplyLabel_en.value.trim() || "Share Application Form",
+            applyLabel_bn: portalApplyLabel_bn.value.trim() || "শেয়ার আবেদন ফরম",
+            applyUrl: portalApplyUrl.value.trim() || "https://apply.eltronbd.com"
           },
           concernMeta: {
-            heading_en: document.getElementById("concernHeading_en").value,
-            heading_bn: document.getElementById("concernHeading_bn").value,
-            headingColor: document.getElementById("concernHeadingColor").value,
-            fontSize: Number(document.getElementById("concernFontSize").value) || 13,
-            textColor: document.getElementById("concernTextColor").value,
-            side: document.getElementById("concernSide").value
+            heading_en: concernHeading_en.value,
+            heading_bn: concernHeading_bn.value,
+            headingColor: concernHeadingColor.value,
+            fontSize: Number(concernFontSize.value) || 13,
+            textColor: concernTextColor.value,
+            side: concernSide.value
           },
           directorMeta: {
-            aspectRatio: document.getElementById("directorAspect").value,
-            objectFit: document.getElementById("directorFit").value
+            aspectRatio: directorAspect.value,
+            objectFit: directorFit.value
           },
           theme: {
-            bgColor: document.getElementById("themeBgColor").value,
-            textColor: document.getElementById("themeTextColor").value,
-            accentColor: document.getElementById("themeAccentColor").value,
-            fontFamily: document.getElementById("themeFontFamily").value,
-            fontSize: Number(document.getElementById("themeFontSize").value) || 15,
-            imgFilter: document.getElementById("themeImgFilter").value
+            bgColor: themeBgColor.value,
+            textColor: themeTextColor.value,
+            accentColor: themeAccentColor.value,
+            fontFamily: themeFontFamily.value,
+            fontSize: Number(themeFontSize.value) || 15,
+            imgFilter: themeImgFilter.value
           },
           homeCycleMeta: {
-            layout: document.getElementById("cycleLayout").value,
-            combinedPhoto: document.getElementById("combinedPhoto").value
+            layout: cycleLayout.value,
+            combinedPhoto: combinedPhoto.value
           },
           aboutSections: state.aboutSections,
           planSections: state.planSections,
           contactBoxes: state.contactBoxes,
-          sisterConcerns: state.sisterConcerns,
+          subAdmins: sessionRole === "super" ? state.subAdmins : toArr(existing.subAdmins),
+          sisterConcerns: normalizedConcerns,
           businessAreas: state.businessAreas,
           businessLines: state.businessLines,
           cycleItems: state.cycleItems,
@@ -1053,12 +1215,45 @@
       try { await signInWithEmailAndPassword(auth, loginEmail.value, loginPass.value); }
       catch (e) { loginMsg.textContent = e.message; }
     };
-    document.getElementById("btnLogout").onclick = () => signOut(auth);
+
+    document.getElementById("btnSubLogin").onclick = async () => {
+      const uid = subLoginId.value.trim();
+      const pw = subLoginPass.value;
+      if (!uid || !pw) { loginMsg.textContent = "Enter User ID and Password."; return; }
+      try {
+        const snap = await get(ref(db, "eltron_website/subAdmins"));
+        const list = toArr(snap.val());
+        const found = list.find(u => String(u.userId || "").trim().toLowerCase() === uid.toLowerCase() && String(u.password || "") === pw && (u.status || "active") === "active");
+        if (!found) { loginMsg.textContent = "Invalid User ID or Password."; return; }
+        sessionRole = "sub";
+        activeSubUser = found.userId;
+        loginMsg.textContent = "";
+        loginBox.style.display = "none";
+        adminApp.style.display = "block";
+        btnLogout.style.display = "inline-block";
+        applyRoleUI();
+        await loadData();
+      } catch (e) {
+        loginMsg.textContent = e.message;
+      }
+    };
+
+    document.getElementById("btnLogout").onclick = async () => {
+      if (sessionRole === "super") await signOut(auth);
+      sessionRole = null; activeSubUser = null;
+      adminApp.style.display = "none"; btnLogout.style.display = "none"; loginBox.style.display = "block";
+    };
+
     onAuthStateChanged(auth, async (u) => {
-      loginBox.style.display = u ? "none" : "block";
-      adminApp.style.display = u ? "block" : "none";
-      btnLogout.style.display = u ? "inline-block" : "none";
-      if (u) await loadData();
+      if (u) {
+        sessionRole = "super"; activeSubUser = u.email;
+        loginBox.style.display = "none"; adminApp.style.display = "block"; btnLogout.style.display = "inline-block";
+        applyRoleUI();
+        await loadData();
+      } else if (sessionRole !== "sub") {
+        sessionRole = null;
+        loginBox.style.display = "block"; adminApp.style.display = "none"; btnLogout.style.display = "none";
+      }
     });
   </script>
 </body>
