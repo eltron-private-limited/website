@@ -22,8 +22,11 @@
     .panel { display:none; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
     .panel.active { display:block; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
     label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
     input, textarea, select { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box; background:#fff; }
+    input[type="color"] { padding:4px; height:42px; cursor:pointer; }
+    input[type="range"] { padding:0; accent-color:#d97706; }
     textarea { min-height:80px; }
     .item-card { border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-top:12px; background:#f8fafc; }
     .item-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
@@ -33,6 +36,7 @@
     .preview-thumb { max-height:120px; max-width:100%; object-fit:contain; display:block; margin:0 auto 8px; }
     .save-bar { background:#0f172a; color:#fff; padding:14px 18px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap; }
     #loginBox { max-width:400px; margin:60px auto; background:#fff; padding:24px; border-radius:14px; border:1px solid #e2e8f0; }
+    .hint-inline { font-size:12px; color:#475569; margin-top:4px; }
 
     .toast { position:fixed; top:20px; right:18px; z-index:999; background:#16a34a; color:#fff; padding:12px 18px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 12px 28px rgba(22,163,74,.35); opacity:0; transform:translateY(-10px); transition:opacity .25s ease, transform .25s ease; pointer-events:none; }
     .toast.show { opacity:1; transform:translateY(0); }
@@ -64,7 +68,9 @@
       <button class="tab-btn" data-tab="about">এবাউট সেটিংস</button>
       <button class="tab-btn" data-tab="directors">ডিরেক্টরস সেটিংস</button>
       <button class="tab-btn" data-tab="plans">মিশন ও ভিশন সেটিংস</button>
-      <button class="tab-btn" data-tab="products">পণ্য ও কার্যক্রম সেটিংস</button>
+      <button class="tab-btn" data-tab="products">পণ্য ও গ্যালারি সেটিংস</button>
+      <button class="tab-btn" data-tab="portal">পোর্টাল ও অ্যাক্টিভেশন কোড</button>
+      <button class="tab-btn" data-tab="theme">থিম, ফন্ট ও কালার</button>
     </div>
 
     <section id="tab-home" class="panel active">
@@ -107,7 +113,37 @@
         <div><label>Detailed Overview (English)</label><textarea id="heroDetail_en"></textarea></div>
       </div>
 
-      <hr style="margin:22px 0;" />
+      <div style="margin-top:12px;">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600;">
+          <input id="hideHeroZoomHint" type="checkbox" checked style="width:auto;" />
+          হোম পেজের বড় ছবির ওপর "জুম করে দেখার জন্য এখানে ক্লিক করুন" লেখা লুকিয়ে রাখুন (ক্লিক করলে জুম চালু থাকবে)
+        </label>
+      </div>
+
+      <hr style="margin:24px 0;" />
+      <h4>সিস্টেম কনসার্ন (System Concern — বাম পাশে সিরিয়াল ও মুভেবল ছবি)</h4>
+      <div class="grid-3">
+        <div><label>হেডিং (বাংলা)</label><input id="concernHeading_bn" placeholder="সিস্টেম কনসার্ন" /></div>
+        <div><label>Heading (English)</label><input id="concernHeading_en" placeholder="System Concern" /></div>
+        <div><label>হেডিং কালার</label><input id="concernHeadingColor" type="color" value="#0f172a" /></div>
+        <div>
+          <label>লেখার সাইজ (8px – 10px)</label>
+          <input id="concernFontSize" type="range" min="8" max="10" step="0.5" value="9.5" />
+          <div id="concernFontSizeVal" class="hint-inline">9.5px</div>
+        </div>
+        <div><label>লেখার কালার</label><input id="concernTextColor" type="color" value="#1e293b" /></div>
+        <div>
+          <label>কলাম অবস্থান</label>
+          <select id="concernSide">
+            <option value="left">বাম দিকে (Left)</option>
+            <option value="right">ডান দিকে (Right)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="btnAddConcern" class="btn btn-soft" style="margin-top:12px;">+ সিস্টেম কনসার্ন পয়েন্ট যোগ করুন</button>
+      <div id="concernList"></div>
+
+      <hr style="margin:24px 0;" />
       <h4>সাইকেল / কম্বাইন সেকশন সেটিংস</h4>
       <div class="grid-2">
         <div><label>সাইকেল শিরোনাম (বাংলা)</label><input id="cycleTitle_bn" /></div>
@@ -139,12 +175,31 @@
     <section id="tab-about" class="panel">
       <h3>এবাউট সেটিংস</h3>
       <div class="grid-2">
+        <div><label>এবাউট ব্যানার শিরোনাম (বাংলা)</label><input id="aboutBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd." /></div>
+        <div><label>About Banner Title (English)</label><input id="aboutBannerTitle_en" placeholder="ELTRON PRIVATE Ltd." /></div>
+        <div><label>ব্যানার শিরোনামের কালার</label><input id="aboutBannerColor" type="color" value="#0f172a" /></div>
+        <div>
+          <label>এবাউট বড় ছবি (হোমপেজের মতো)</label>
+          <input id="aboutHeroFile" type="file" accept="image/*" />
+          <input id="aboutHeroPhoto" placeholder="URL বা data:image/..." style="margin-top:6px;" />
+          <div id="aboutHeroPreviewBox" class="preview-box" style="display:none;">
+            <img id="aboutHeroPreview" class="preview-thumb" alt="About hero preview" />
+            <button type="button" id="btnClearAboutHero" class="btn btn-danger">এবাউট ছবি মুছুন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
         <div><label>কোম্পানির পরিচিতি (বাংলা)</label><textarea id="about_bn"></textarea></div>
         <div><label>About Company (English)</label><textarea id="about_en"></textarea></div>
         <div><label>ঠিকানা (বাংলা)</label><input id="address_bn" /></div>
         <div><label>Address (English)</label><input id="address_en" /></div>
       </div>
-      <label>মোবাইল / যোগাযোগ নম্বর</label><input id="phone" />
+      <div class="grid-2">
+        <div><label>মোবাইল / যোগাযোগ নম্বর</label><input id="phone" /></div>
+        <div><label>অফিশিয়াল ইমেইল</label><input id="email" type="email" placeholder="info@eltronbd.com" /></div>
+        <div><label>ওয়েবসাইট ঠিকানা</label><input id="websiteUrl" placeholder="https://eltronbd.com" /></div>
+      </div>
 
       <h4 style="margin-top:20px;">কার্যক্রম এলাকা (যেমন: চট্টগ্রাম, ঢাকা)</h4>
       <button type="button" id="btnAddArea" class="btn btn-soft">+ এলাকা যোগ করুন</button>
@@ -157,12 +212,35 @@
 
     <section id="tab-directors" class="panel">
       <h3>ডিরেক্টরস সেটিংস (পদবি ও বাণী ডাইনামিক)</h3>
-      <button type="button" id="btnAddDir" class="btn btn-soft">+ সদস্য / বাণী যোগ করুন</button>
+      <div class="grid-3">
+        <div>
+          <label>ছবির ফ্রেম অনুপাত (চওড়া কমাতে)</label>
+          <select id="directorAspect">
+            <option value="4 / 5">4:5 (হালকা লম্বা — সুপারিশকৃত)</option>
+            <option value="3 / 4">3:4 (পোর্ট্রেট)</option>
+            <option value="1 / 1">1:1 (স্কয়ার)</option>
+          </select>
+        </div>
+        <div>
+          <label>ছবি ফিট (Cover / Contain)</label>
+          <select id="directorFit">
+            <option value="cover">Cover (পুরো ঘর ঢাকবে)</option>
+            <option value="contain">Contain (সম্পূর্ণ ছবি)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="btnAddDir" class="btn btn-soft" style="margin-top:12px;">+ সদস্য / বাণী যোগ করুন</button>
       <div id="dirList"></div>
     </section>
 
     <section id="tab-plans" class="panel">
       <h3>মিশন ও ভিশন সেটিংস</h3>
+      <div style="margin-bottom:12px;">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600;">
+          <input id="missionVisionStack" type="checkbox" checked style="width:auto;" />
+          কম্পিউটার/ল্যাপটপ ও মোবাইল—উভয় ডিভাইসে মিশন ও ভিশন উপরে-নিচে (Vertical) দেখান
+        </label>
+      </div>
       <div class="grid-2">
         <div><label>মিশন (বাংলা)</label><textarea id="mission_bn"></textarea></div>
         <div><label>Mission (English)</label><textarea id="mission_en"></textarea></div>
@@ -177,12 +255,98 @@
         <div><label>ফুটার (বাংলা)</label><input id="footerText_bn" /></div>
         <div><label>Footer (English)</label><input id="footerText_en" /></div>
       </div>
+      <div style="margin-top:10px;">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600;">
+          <input id="footerStaticOnly" type="checkbox" checked style="width:auto;" />
+          ফুটারের ফোন, ইমেইল ও ওয়েবসাইট পাবলিক ভিউতে নন-ইন্টারেক্টিভ (ক্লিক করলে কোনো অ্যাকশন হবে না) রাখুন
+        </label>
+      </div>
     </section>
 
     <section id="tab-products" class="panel">
-      <h3>পণ্য ও কার্যক্রম সেটিংস</h3>
-      <button type="button" id="btnAddProd" class="btn btn-soft">+ পণ্য যোগ করুন</button>
+      <h3>পণ্য ও গ্যালারি সেটিংস</h3>
+      <div class="grid-3">
+        <div>
+          <label>গ্যালারি ভিউ মোড</label>
+          <select id="productGalleryMode">
+            <option value="gallery">কম্প্যাক্ট গ্যালারি (১০০০–২০০০ ছবির জন্য দ্রুত)</option>
+            <option value="cards">বিস্তৃত কার্ড গ্রিড</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="btnAddProd" class="btn btn-soft" style="margin-top:12px;">+ পণ্য / ছবি যোগ করুন</button>
       <div id="prodList"></div>
+    </section>
+
+    <section id="tab-portal" class="panel">
+      <h3>পোর্টাল লিংক ও শেয়ারহোল্ডার অ্যাক্টিভেশন কোড</h3>
+      <div class="grid-2">
+        <div>
+          <label>শেয়ারহোল্ডার লগইন লেবেল (বাংলা — স্ল্যাশ ছাড়া)</label>
+          <input id="portalLoginLabel_bn" placeholder="শেয়ারহোল্ডার লগইন" />
+        </div>
+        <div>
+          <label>Shareholder Login Label (English)</label>
+          <input id="portalLoginLabel_en" placeholder="Shareholder Login" />
+        </div>
+        <div>
+          <label>মূল অ্যাপস / পোর্টাল URL</label>
+          <input id="portalAppUrl" placeholder="https://app.eltronbd.com" />
+        </div>
+        <div>
+          <label>শেয়ার আবেদন ফরম লেবেল (বাংলা)</label>
+          <input id="portalApplyLabel_bn" placeholder="শেয়ার আবেদন ফরম" />
+        </div>
+        <div>
+          <label>Share Application Label (English)</label>
+          <input id="portalApplyLabel_en" placeholder="Share Application Form" />
+        </div>
+        <div>
+          <label>আবেদন ফরম URL</label>
+          <input id="portalApplyUrl" placeholder="https://apply.eltronbd.com" />
+        </div>
+      </div>
+
+      <hr style="margin:20px 0;" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <h4 style="margin:0;">অ্যাক্টিভেশন / গোপনীয়তা কোড (শেয়ার আবেদন ফরমের জন্য)</h4>
+        <button type="button" id="btnGenCode" class="btn btn-info">+ নতুন কোড তৈরি করুন</button>
+      </div>
+      <div id="codeList"></div>
+    </section>
+
+    <section id="tab-theme" class="panel">
+      <h3>গ্লোবাল থিম, ফন্ট ও কালার সেটিংস (সব মেনুর জন্য)</h3>
+      <div class="grid-3">
+        <div><label>পেজ ব্যাকগ্রাউন্ড কালার</label><input id="themeBgColor" type="color" value="#ffffff" /></div>
+        <div><label>মূল টেক্সট কালার</label><input id="themeTextColor" type="color" value="#0f172a" /></div>
+        <div><label>অ্যাকসেন্ট / হাইলাইট কালার</label><input id="themeAccentColor" type="color" value="#d97706" /></div>
+        <div>
+          <label>ফন্ট ফ্যামিলি</label>
+          <select id="themeFontFamily">
+            <option value="system-ui, 'Noto Sans Bengali', sans-serif">System + Noto Sans Bengali</option>
+            <option value="'Inter', 'Hind Siliguri', sans-serif">Inter + Hind Siliguri</option>
+            <option value="Georgia, 'Noto Serif Bengali', serif">Serif (Classic Corporate)</option>
+          </select>
+        </div>
+        <div>
+          <label>বেস ফন্ট সাইজ (px)</label>
+          <input id="themeFontSize" type="number" min="12" max="22" value="15" />
+        </div>
+        <div>
+          <label>ছবির কালার ফিল্টার (সব মেনু)</label>
+          <select id="themeImgFilter">
+            <option value="none">স্বাভাবিক (None)</option>
+            <option value="grayscale(100%)">Grayscale</option>
+            <option value="sepia(35%)">Warm Sepia</option>
+            <option value="contrast(112%) saturate(110%)">Crisp Contrast</option>
+            <option value="brightness(105%)">Bright</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <button type="button" id="btnResetTheme" class="btn btn-soft">ডিফল্ট থিম রিসেট করুন</button>
+      </div>
     </section>
 
     <div class="save-bar">
@@ -221,7 +385,15 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    let state = { businessAreas: [], businessLines: [], cycleItems: [], directors: [], products: [] };
+    let state = {
+      businessAreas: [],
+      businessLines: [],
+      cycleItems: [],
+      directors: [],
+      products: [],
+      systemConcerns: [],
+      activationCodes: []
+    };
     const collapsed = {};
     const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {}).filter(Boolean);
 
@@ -234,6 +406,7 @@
       setPrev("logo", "logoPreviewBox", "logoPreview");
       setPrev("wallpaper", "wallPreviewBox", "wallPreview");
       setPrev("combinedPhoto", "combinedPreviewBox", "combinedPreview");
+      setPrev("aboutHeroPhoto", "aboutHeroPreviewBox", "aboutHeroPreview");
     }
 
     function bindClear(btnId, fileId, inpId, msg) {
@@ -247,11 +420,26 @@
     bindClear("btnClearLogo", "logoFile", "logo", "লোগো ক্লিয়ার হয়েছে (সেভ করলে আপডেট হবে)");
     bindClear("btnClearWall", "wallFile", "wallpaper", "ওয়ালপেপার ক্লিয়ার হয়েছে");
     bindClear("btnClearCombined", "combinedFile", "combinedPhoto", "কম্বাইন ছবি ক্লিয়ার হয়েছে");
+    bindClear("btnClearAboutHero", "aboutHeroFile", "aboutHeroPhoto", "এবাউট ছবি ক্লিয়ার হয়েছে");
     document.getElementById("btnDefaultLogo").onclick = () => {
       document.getElementById("logoFile").value = "";
       document.getElementById("logo").value = "assets/logo.png";
       syncPreviews();
       showToast("ডিফল্ট লোগো সেট হয়েছে");
+    };
+
+    document.getElementById("concernFontSize").addEventListener("input", (e) => {
+      document.getElementById("concernFontSizeVal").textContent = `${e.target.value}px`;
+    });
+
+    document.getElementById("btnResetTheme").onclick = () => {
+      document.getElementById("themeBgColor").value = "#ffffff";
+      document.getElementById("themeTextColor").value = "#0f172a";
+      document.getElementById("themeAccentColor").value = "#d97706";
+      document.getElementById("themeFontFamily").value = "system-ui, 'Noto Sans Bengali', sans-serif";
+      document.getElementById("themeFontSize").value = "15";
+      document.getElementById("themeImgFilter").value = "none";
+      showToast("ডিফল্ট থিম রিসেট হয়েছে");
     };
 
     function compressImage(file, maxW = 900, quality = 0.72) {
@@ -286,6 +474,7 @@
     bindFile("logoFile", "logo", 400);
     bindFile("wallFile", "wallpaper", 1280);
     bindFile("combinedFile", "combinedPhoto", 1100);
+    bindFile("aboutHeroFile", "aboutHeroPhoto", 1280);
 
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
@@ -332,6 +521,50 @@
     }
 
     function renderDynamicLists() {
+      document.getElementById("codeList").innerHTML = state.activationCodes.map((c, i) => `
+        <div class="item-card">
+          <div class="item-head">
+            <strong>কোড: ${c.code || "—"}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft" data-copycode="${i}">কপি</button>
+              <button type="button" class="btn btn-danger" data-del="activationCodes:${i}">ডিলিট</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <input value="${c.code || ""}" placeholder="অ্যাক্টিভেশন কোড" data-arr="activationCodes" data-i="${i}" data-k="code" />
+            <input value="${c.note || ""}" placeholder="আবেদনকারীর নাম / নোট" data-arr="activationCodes" data-i="${i}" data-k="note" />
+            <select data-arr="activationCodes" data-i="${i}" data-k="status">
+              <option value="active" ${(c.status || "active") === "active" ? "selected" : ""}>সক্রিয় (Active)</option>
+              <option value="used" ${c.status === "used" ? "selected" : ""}>ব্যবহৃত (Used)</option>
+              <option value="disabled" ${c.status === "disabled" ? "selected" : ""}>বন্ধ (Disabled)</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("concernList").innerHTML = state.systemConcerns.map((sc, i) => itemCardShell(
+        "systemConcerns", i, state.systemConcerns.length, sc.text_bn || sc.text_en || sc.caption_bn || `পয়েন্ট ${i + 1}`,
+        `<div class="grid-3">
+          <input value="${sc.text_bn || ""}" placeholder="কনসার্ন লেখা (বাংলা)" data-arr="systemConcerns" data-i="${i}" data-k="text_bn" />
+          <input value="${sc.text_en || ""}" placeholder="Concern Text (English)" data-arr="systemConcerns" data-i="${i}" data-k="text_en" />
+          <input type="color" value="${sc.color || "#1e293b"}" data-arr="systemConcerns" data-i="${i}" data-k="color" title="লেখার কালার" />
+          <input value="${sc.caption_bn || ""}" placeholder="ছবির ক্যাপশন (যেমন: ক্যালিব্রেশন টেস্টিং)" data-arr="systemConcerns" data-i="${i}" data-k="caption_bn" />
+          <input value="${sc.caption_en || ""}" placeholder="Photo Caption (English)" data-arr="systemConcerns" data-i="${i}" data-k="caption_en" />
+          <select data-arr="systemConcerns" data-i="${i}" data-k="position">
+            <option value="bottom-left" ${(sc.position || "bottom-left") === "bottom-left" ? "selected" : ""}>নিচে বাম কোণায়</option>
+            <option value="bottom-right" ${sc.position === "bottom-right" ? "selected" : ""}>নিচে ডান কোণায়</option>
+            <option value="top-left" ${sc.position === "top-left" ? "selected" : ""}>উপরে বাম কোণায়</option>
+            <option value="top-right" ${sc.position === "top-right" ? "selected" : ""}>উপরে ডান কোণায়</option>
+            <option value="center" ${sc.position === "center" ? "selected" : ""}>মাঝখানে (Center)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <input type="file" accept="image/*" data-file="systemConcerns:${i}" />
+          <input value="${sc.photo || ""}" placeholder="ছবির URL" data-arr="systemConcerns" data-i="${i}" data-k="photo" />
+        </div>
+        ${sc.photo ? `<div class="preview-box"><img src="${sc.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="systemConcerns:${i}">ছবি মুছুন</button></div>` : ""}`
+      )).join("");
+
       document.getElementById("areaList").innerHTML = state.businessAreas.map((a, i) => itemCardShell(
         "businessAreas", i, state.businessAreas.length, a.name_bn || a.name_en || "এলাকা",
         `<div class="grid-2">
@@ -422,6 +655,14 @@
 
       document.querySelectorAll("[data-arr]").forEach(el => {
         el.oninput = () => { state[el.dataset.arr][el.dataset.i][el.dataset.k] = el.value; };
+        el.onchange = () => { state[el.dataset.arr][el.dataset.i][el.dataset.k] = el.value; };
+      });
+      document.querySelectorAll("[data-copycode]").forEach(b => {
+        b.onclick = () => {
+          const code = state.activationCodes[Number(b.dataset.copycode)]?.code || "";
+          navigator.clipboard?.writeText(code);
+          showToast(`কোড কপি হয়েছে: ${code}`);
+        };
       });
       document.querySelectorAll("[data-toggle]").forEach(b => {
         const [arr, i] = b.dataset.toggle.split(":");
@@ -470,19 +711,73 @@
       });
     }
 
+    document.getElementById("btnGenCode").onclick = () => {
+      const rnd = Math.floor(100000 + Math.random() * 900000);
+      state.activationCodes.unshift({ code: `ELT-${rnd}`, note: "", status: "active" });
+      renderDynamicLists();
+      showToast("নতুন অ্যাক্টিভেশন কোড তৈরি হয়েছে ✓");
+    };
+    document.getElementById("btnAddConcern").onclick = () => {
+      state.systemConcerns.push({ text_bn: "", text_en: "", caption_bn: "", caption_en: "", color: "#1e293b", position: "bottom-left", photo: "", order: state.systemConcerns.length + 1 });
+      renderDynamicLists();
+    };
     document.getElementById("btnAddArea").onclick = () => { state.businessAreas.push({ name_bn: "", name_en: "", order: state.businessAreas.length + 1 }); renderDynamicLists(); };
     document.getElementById("btnAddBiz").onclick = () => { state.businessLines.push({ title_bn: "", title_en: "", desc_bn: "", desc_en: "", order: state.businessLines.length + 1 }); renderDynamicLists(); };
     document.getElementById("btnAddCycle").onclick = () => { state.cycleItems.push({ step: state.cycleItems.length + 1, order: state.cycleItems.length + 1, visible: true }); renderDynamicLists(); };
     document.getElementById("btnAddDir").onclick = () => { state.directors.push({ order: state.directors.length + 1 }); renderDynamicLists(); };
     document.getElementById("btnAddProd").onclick = () => { state.products.push({ order: state.products.length + 1 }); renderDynamicLists(); };
 
-    const fields = ["companyName_bn","companyName_en","companyTag_bn","companyTag_en","logo","wallpaper","heroDesc_bn","heroDesc_en","heroDetail_bn","heroDetail_en","about_bn","about_en","address_bn","address_en","phone","mission_bn","mission_en","vision_bn","vision_en","currentPlan_bn","currentPlan_en","futurePlan_bn","futurePlan_en","footerText_bn","footerText_en"];
+    const fields = [
+      "companyName_bn","companyName_en","companyTag_bn","companyTag_en","logo","wallpaper",
+      "heroDesc_bn","heroDesc_en","heroDetail_bn","heroDetail_en",
+      "aboutBannerTitle_bn","aboutBannerTitle_en","aboutHeroPhoto",
+      "about_bn","about_en","address_bn","address_en","phone","email","websiteUrl",
+      "mission_bn","mission_en","vision_bn","vision_en",
+      "currentPlan_bn","currentPlan_en","futurePlan_bn","futurePlan_en",
+      "footerText_bn","footerText_en"
+    ];
 
     async function loadData() {
       const snap = await get(ref(db, "eltron_website"));
       if (!snap.exists()) { renderDynamicLists(); syncPreviews(); return; }
       const d = snap.val();
       fields.forEach(k => { if (document.getElementById(k) && d[k] !== undefined) document.getElementById(k).value = d[k]; });
+
+      document.getElementById("hideHeroZoomHint").checked = d.hideHeroZoomHint !== false;
+      document.getElementById("aboutBannerColor").value = d.aboutBannerColor || "#0f172a";
+      document.getElementById("missionVisionStack").checked = d.missionVisionStack !== false;
+      document.getElementById("footerStaticOnly").checked = d.footerStaticOnly !== false;
+      document.getElementById("productGalleryMode").value = d.productGalleryMode || "gallery";
+
+      const pl = d.portalLinks || {};
+      document.getElementById("portalLoginLabel_bn").value = pl.loginLabel_bn || "শেয়ারহোল্ডার লগইন";
+      document.getElementById("portalLoginLabel_en").value = pl.loginLabel_en || "Shareholder Login";
+      document.getElementById("portalAppUrl").value = pl.appUrl || "https://app.eltronbd.com";
+      document.getElementById("portalApplyLabel_bn").value = pl.applyLabel_bn || "শেয়ার আবেদন ফরম";
+      document.getElementById("portalApplyLabel_en").value = pl.applyLabel_en || "Share Application Form";
+      document.getElementById("portalApplyUrl").value = pl.applyUrl || "https://apply.eltronbd.com";
+
+      const cMeta = d.concernMeta || {};
+      document.getElementById("concernHeading_bn").value = cMeta.heading_bn || "সিস্টেম কনসার্ন";
+      document.getElementById("concernHeading_en").value = cMeta.heading_en || "System Concern";
+      document.getElementById("concernHeadingColor").value = cMeta.headingColor || "#0f172a";
+      document.getElementById("concernFontSize").value = cMeta.fontSize || 9.5;
+      document.getElementById("concernFontSizeVal").textContent = `${cMeta.fontSize || 9.5}px`;
+      document.getElementById("concernTextColor").value = cMeta.textColor || "#1e293b";
+      document.getElementById("concernSide").value = cMeta.side || "left";
+
+      const dMeta = d.directorMeta || {};
+      document.getElementById("directorAspect").value = dMeta.aspectRatio || "4 / 5";
+      document.getElementById("directorFit").value = dMeta.objectFit || "cover";
+
+      const theme = d.theme || {};
+      document.getElementById("themeBgColor").value = theme.bgColor || "#ffffff";
+      document.getElementById("themeTextColor").value = theme.textColor || "#0f172a";
+      document.getElementById("themeAccentColor").value = theme.accentColor || "#d97706";
+      document.getElementById("themeFontFamily").value = theme.fontFamily || "system-ui, 'Noto Sans Bengali', sans-serif";
+      document.getElementById("themeFontSize").value = theme.fontSize || 15;
+      document.getElementById("themeImgFilter").value = theme.imgFilter || "none";
+
       const meta = d.homeCycleMeta || {};
       document.getElementById("cycleTitle_bn").value = meta.title_bn || "";
       document.getElementById("cycleTitle_en").value = meta.title_en || "";
@@ -490,11 +785,14 @@
       document.getElementById("cycleSub_en").value = meta.subtitle_en || "";
       document.getElementById("cycleLayout").value = meta.layout || "grid";
       document.getElementById("combinedPhoto").value = meta.combinedPhoto || "";
+
+      state.systemConcerns = toArr(d.systemConcerns);
       state.businessAreas = toArr(d.businessAreas);
       state.businessLines = toArr(d.businessLines);
       state.cycleItems = toArr(d.cycleItems);
       state.directors = toArr(d.directors);
       state.products = toArr(d.products);
+      state.activationCodes = toArr(d.activationCodes);
       renderDynamicLists();
       syncPreviews();
     }
@@ -506,6 +804,39 @@
       statusEl.textContent = "সেভ হচ্ছে...";
       try {
         const payload = {
+          hideHeroZoomHint: document.getElementById("hideHeroZoomHint").checked,
+          aboutBannerColor: document.getElementById("aboutBannerColor").value,
+          missionVisionStack: document.getElementById("missionVisionStack").checked,
+          footerStaticOnly: document.getElementById("footerStaticOnly").checked,
+          productGalleryMode: document.getElementById("productGalleryMode").value,
+          portalLinks: {
+            loginLabel_bn: document.getElementById("portalLoginLabel_bn").value.trim() || "শেয়ারহোল্ডার লগইন",
+            loginLabel_en: document.getElementById("portalLoginLabel_en").value.trim() || "Shareholder Login",
+            appUrl: document.getElementById("portalAppUrl").value.trim() || "https://app.eltronbd.com",
+            applyLabel_bn: document.getElementById("portalApplyLabel_bn").value.trim() || "শেয়ার আবেদন ফরম",
+            applyLabel_en: document.getElementById("portalApplyLabel_en").value.trim() || "Share Application Form",
+            applyUrl: document.getElementById("portalApplyUrl").value.trim() || "https://apply.eltronbd.com"
+          },
+          concernMeta: {
+            heading_bn: document.getElementById("concernHeading_bn").value,
+            heading_en: document.getElementById("concernHeading_en").value,
+            headingColor: document.getElementById("concernHeadingColor").value,
+            fontSize: Number(document.getElementById("concernFontSize").value) || 9.5,
+            textColor: document.getElementById("concernTextColor").value,
+            side: document.getElementById("concernSide").value
+          },
+          directorMeta: {
+            aspectRatio: document.getElementById("directorAspect").value,
+            objectFit: document.getElementById("directorFit").value
+          },
+          theme: {
+            bgColor: document.getElementById("themeBgColor").value,
+            textColor: document.getElementById("themeTextColor").value,
+            accentColor: document.getElementById("themeAccentColor").value,
+            fontFamily: document.getElementById("themeFontFamily").value,
+            fontSize: Number(document.getElementById("themeFontSize").value) || 15,
+            imgFilter: document.getElementById("themeImgFilter").value
+          },
           homeCycleMeta: {
             title_bn: document.getElementById("cycleTitle_bn").value,
             title_en: document.getElementById("cycleTitle_en").value,
@@ -514,11 +845,13 @@
             layout: document.getElementById("cycleLayout").value,
             combinedPhoto: document.getElementById("combinedPhoto").value
           },
+          systemConcerns: state.systemConcerns,
           businessAreas: state.businessAreas,
           businessLines: state.businessLines,
           cycleItems: state.cycleItems,
           directors: state.directors,
-          products: state.products
+          products: state.products,
+          activationCodes: state.activationCodes
         };
         fields.forEach(k => payload[k] = document.getElementById(k).value);
         await set(ref(db, "eltron_website"), payload);
