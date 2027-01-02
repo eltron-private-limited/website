@@ -45,7 +45,6 @@
     .item-card { border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin-top:12px; background:#f8fafc; }
     .item-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
     .item-body.collapsed { display:none; }
-    .item-toolbar { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; align-items:center; margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; }
     .preview-box { margin-top:8px; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:8px; }
     .preview-thumb { max-height:120px; max-width:100%; object-fit:contain; display:block; margin:0 auto 8px; }
 
@@ -56,7 +55,6 @@
 
     .save-bar { background:#0f172a; color:#fff; padding:14px 18px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap; }
     #loginBox { max-width:400px; margin:60px auto; background:#fff; padding:24px; border-radius:14px; border:1px solid #e2e8f0; }
-    .hint-inline { font-size:12px; color:#475569; margin-top:4px; }
 
     .toast { position:fixed; top:20px; right:18px; z-index:999; background:#16a34a; color:#fff; padding:12px 18px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 12px 28px rgba(22,163,74,.35); opacity:0; transform:translateY(-10px); transition:opacity .25s ease, transform .25s ease; pointer-events:none; }
     .toast.show { opacity:1; transform:translateY(0); }
@@ -92,26 +90,26 @@
       <h3 style="margin-top:0;">Add New Items</h3>
       <div class="new-entry-grid">
         <div class="entry-tile">
-          <div><h4>+ Sister Concern</h4><p>Menu item, movable image, caption & dialogue.</p></div>
+          <div><h4>+ About Section</h4><p>Custom headline + paragraph for About page.</p></div>
+          <button type="button" class="btn btn-primary" data-quickadd="aboutSec">+ About Section</button>
+        </div>
+        <div class="entry-tile">
+          <div><h4>+ Mission/Vision Section</h4><p>Custom headline + paragraph for Plans page.</p></div>
+          <button type="button" class="btn btn-primary" data-quickadd="planSec">+ Plan Section</button>
+        </div>
+        <div class="entry-tile">
+          <div><h4>+ Contact / Info Box</h4><p>Label + value (Mobile, Email, BIN, RJSC).</p></div>
+          <button type="button" class="btn btn-soft" data-quickadd="contact">+ Info Box</button>
+        </div>
+        <div class="entry-tile">
+          <div><h4>+ Sister Concern</h4><p>Menu item, photo, caption & dialogue.</p></div>
           <button type="button" class="btn btn-primary" data-quickadd="concern">+ Sister Concern</button>
         </div>
         <div class="entry-tile">
-          <div><h4>+ Home Image / Step</h4><p>Optional image/step below sister concern.</p></div>
-          <button type="button" class="btn btn-primary" data-quickadd="cycle">+ Step / Image</button>
-        </div>
-        <div class="entry-tile">
-          <div><h4>+ Director / Message</h4><p>Photo, role, bio & message.</p></div>
-          <button type="button" class="btn btn-primary" data-quickadd="director">+ Director</button>
-        </div>
-        <div class="entry-tile">
-          <div><h4>+ Product / Gallery</h4><p>Grouped by category (Laptop, Bulb, Fan).</p></div>
-          <button type="button" class="btn btn-primary" data-quickadd="product">+ Product</button>
-        </div>
-        <div class="entry-tile">
-          <div><h4>+ Area / Business Line</h4><p>Operating areas & business sectors.</p></div>
+          <div><h4>+ Director / Product</h4><p>Add member or product item.</p></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-soft" data-quickadd="area">+ Area</button>
-            <button type="button" class="btn btn-soft" data-quickadd="biz">+ Business</button>
+            <button type="button" class="btn btn-soft" data-quickadd="director">+ Director</button>
+            <button type="button" class="btn btn-soft" data-quickadd="product">+ Product</button>
           </div>
         </div>
         <div class="entry-tile">
@@ -135,7 +133,7 @@
       <!-- Home Page -->
       <section id="tab-home" class="panel active">
         <div class="acc-block open" id="acc-home-hero">
-          <button type="button" class="acc-head"><span>1. Hero Image, Logo & Company Title</span><span class="acc-arrow">▼</span></button>
+          <button type="button" class="acc-head"><span>1. Top Intro Card, Header Image & Company Title</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
               <div><label>Company Name (English)</label><input id="companyName_en" /></div>
@@ -157,7 +155,7 @@
                 </div>
               </div>
               <div>
-                <label>Main Hero Image (Full View, No Crop)</label>
+                <label>Home Header Image (Full View, No Crop)</label>
                 <input id="wallFile" type="file" accept="image/*" />
                 <input id="wallpaper" placeholder="URL or data:image/..." style="margin-top:6px;" />
                 <div id="wallPreviewBox" class="preview-box" style="display:none;">
@@ -176,16 +174,13 @@
         </div>
 
         <div class="acc-block" id="acc-home-concern">
-          <button type="button" class="acc-head"><span>2. Sister Concern Menu (Font Size 8–32px, Color) & Movable Images</span><span class="acc-arrow">▼</span></button>
+          <button type="button" class="acc-head"><span>2. Sister Concern Menu (Font Size 8–32px, Color) & Images</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-3">
-              <div><label>Menu Heading (English)</label><input id="concernHeading_en" placeholder="Our Sister Concern" /></div>
-              <div><label>মেনু হেডিং (বাংলা)</label><input id="concernHeading_bn" placeholder="আওয়ার সিস্টার কনসার্ন" /></div>
-              <div><label>Heading & Underline Color</label><input id="concernHeadingColor" type="color" value="#0f172a" /></div>
-              <div>
-                <label>Menu Font Size (px — e.g. 10, 12, 14, 20)</label>
-                <input id="concernFontSize" type="number" min="8" max="32" step="1" value="13" />
-              </div>
+              <div><label>Menu Heading (English)</label><input id="concernHeading_en" /></div>
+              <div><label>মেনু হেডিং (বাংলা)</label><input id="concernHeading_bn" /></div>
+              <div><label>Heading Color</label><input id="concernHeadingColor" type="color" value="#0f172a" /></div>
+              <div><label>Menu Font Size (px — 8–32)</label><input id="concernFontSize" type="number" min="8" max="32" step="1" value="13" /></div>
               <div><label>Menu Text Color</label><input id="concernTextColor" type="color" value="#1e293b" /></div>
               <div>
                 <label>Menu Side</label>
@@ -201,7 +196,7 @@
         </div>
 
         <div class="acc-block" id="acc-home-cycle">
-          <button type="button" class="acc-head"><span>3. Lower Home Image / Optional Steps (No Cycle Heading)</span><span class="acc-arrow">▼</span></button>
+          <button type="button" class="acc-head"><span>3. Lower Home Image / Optional Steps</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:10px;">
               <input id="showCycleSection" type="checkbox" checked style="width:auto;" />
@@ -266,8 +261,8 @@
           <button type="button" class="acc-head"><span>1. About Header, Hero Image & Optional Caption</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
-              <div><label>Banner Title (English)</label><input id="aboutBannerTitle_en" placeholder="ELTRON PRIVATE Ltd." /></div>
-              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="aboutBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd." /></div>
+              <div><label>Banner Title (English)</label><input id="aboutBannerTitle_en" /></div>
+              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="aboutBannerTitle_bn" /></div>
               <div><label>Hero Caption (English — optional)</label><input id="aboutHeroCaption_en" /></div>
               <div><label>ছবির ক্যাপশন (বাংলা — ঐচ্ছিক)</label><input id="aboutHeroCaption_bn" /></div>
               <div><label>Title Color</label><input id="aboutBannerColor" type="color" value="#0f172a" /></div>
@@ -284,12 +279,19 @@
           </div>
         </div>
 
-        <div class="acc-block" id="acc-about-text">
-          <button type="button" class="acc-head"><span>2. Company Profile, Scope & Contact Info</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-block open" id="acc-about-sections">
+          <button type="button" class="acc-head"><span>2. Dynamic Headlines & Paragraphs (No Code Needed)</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <p style="margin:0 0 10px;font-size:13px;color:#475569;">Add any headline + paragraph block (e.g., Company Profile, Scope, Business Lines, Operating Areas, Compliance) and reorder freely.</p>
+            <button type="button" id="btnAddAboutSec" class="btn btn-primary">+ Add Headline & Paragraph</button>
+            <div id="aboutSecList"></div>
+          </div>
+        </div>
+
+        <div class="acc-block" id="acc-about-contacts">
+          <button type="button" class="acc-head"><span>3. Contact Boxes (Address, Phone, Email + Extra Info)</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
-              <div><label>Company Profile & Scope (English)</label><textarea id="about_en" placeholder="Engineers team, procurement, calibration, training..."></textarea></div>
-              <div><label>কোম্পানির পরিচিতি ও পরিধি (বাংলা)</label><textarea id="about_bn" placeholder="ইঞ্জিনিয়ারদের সমন্বয়ে গঠিত, প্রকিউরমেন্ট, ক্যালিব্রেশন, ট্রেনিং..."></textarea></div>
               <div><label>Address (English)</label><input id="address_en" /></div>
               <div><label>ঠিকানা (বাংলা)</label><input id="address_bn" /></div>
             </div>
@@ -298,17 +300,24 @@
               <div><label>Official Email</label><input id="email" type="email" /></div>
               <div><label>Website URL</label><input id="websiteUrl" /></div>
             </div>
+            <h4 style="margin:18px 0 6px;">Extra Custom Info Boxes (Label + Value)</h4>
+            <button type="button" id="btnAddContact" class="btn btn-soft">+ Add Info Box</button>
+            <div id="contactList"></div>
           </div>
         </div>
 
-        <div class="acc-block" id="acc-about-areas">
-          <button type="button" class="acc-head"><span>3. Business Lines & Operating Areas</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-block" id="acc-about-text">
+          <button type="button" class="acc-head"><span>4. Legacy Fields (Business Lines, Areas & Base Profile)</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
-            <h4>Business Lines / Sectors (Shown above Areas)</h4>
+            <div class="grid-2">
+              <div><label>Company Profile (English)</label><textarea id="about_en"></textarea></div>
+              <div><label>কোম্পানির পরিচিতি (বাংলা)</label><textarea id="about_bn"></textarea></div>
+            </div>
+            <h4>Business Lines / Sectors</h4>
             <button type="button" id="btnAddBiz" class="btn btn-soft">+ Add Business Sector</button>
             <div id="bizList"></div>
 
-            <h4 style="margin-top:20px;">Operating Areas (Shown below Business Lines)</h4>
+            <h4 style="margin-top:20px;">Operating Areas</h4>
             <button type="button" id="btnAddArea" class="btn btn-soft">+ Add Area</button>
             <div id="areaList"></div>
           </div>
@@ -321,8 +330,8 @@
           <button type="button" class="acc-head"><span>1. Directors Header, Hero Image & Optional Caption</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
-              <div><label>Banner Title (English)</label><input id="dirBannerTitle_en" placeholder="ELTRON PRIVATE Ltd. — Board of Directors" /></div>
-              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="dirBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd. — পরিচালনা পর্ষদ" /></div>
+              <div><label>Banner Title (English)</label><input id="dirBannerTitle_en" /></div>
+              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="dirBannerTitle_bn" /></div>
               <div><label>Hero Caption (English — optional)</label><input id="dirHeroCaption_en" /></div>
               <div><label>ছবির ক্যাপশন (বাংলা — ঐচ্ছিক)</label><input id="dirHeroCaption_bn" /></div>
               <div><label>Banner Color</label><input id="dirBannerColor" type="color" value="#0f172a" /></div>
@@ -352,7 +361,7 @@
                 </select>
               </div>
               <div>
-                <label>Photo Fit (No Crop)</label>
+                <label>Photo Fit</label>
                 <select id="directorFit">
                   <option value="contain">Contain (Full View — No Crop)</option>
                   <option value="cover">Cover (Fill Frame)</option>
@@ -371,8 +380,8 @@
           <button type="button" class="acc-head"><span>1. Mission & Vision Header, Hero Image & Optional Caption</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
-              <div><label>Banner Title (English)</label><input id="plansBannerTitle_en" placeholder="ELTRON PRIVATE Ltd. — Mission & Vision" /></div>
-              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="plansBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd. — মিশন ও ভিশন" /></div>
+              <div><label>Banner Title (English)</label><input id="plansBannerTitle_en" /></div>
+              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="plansBannerTitle_bn" /></div>
               <div><label>Hero Caption (English — optional)</label><input id="plansHeroCaption_en" /></div>
               <div><label>ছবির ক্যাপশন (বাংলা — ঐচ্ছিক)</label><input id="plansHeroCaption_bn" /></div>
               <div><label>Banner Color</label><input id="plansBannerColor" type="color" value="#0f172a" /></div>
@@ -408,6 +417,14 @@
             </div>
           </div>
         </div>
+
+        <div class="acc-block open" id="acc-plans-sections">
+          <button type="button" class="acc-head"><span>3. Extra Custom Sections (Headline + Paragraph)</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body">
+            <button type="button" id="btnAddPlanSec" class="btn btn-primary">+ Add Headline & Paragraph</button>
+            <div id="planSecList"></div>
+          </div>
+        </div>
       </section>
 
       <!-- Products & Gallery -->
@@ -416,8 +433,8 @@
           <button type="button" class="acc-head"><span>1. Products Header, Hero Image & Optional Caption</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
-              <div><label>Banner Title (English)</label><input id="productsBannerTitle_en" placeholder="ELTRON PRIVATE Ltd. — Products & Gallery" /></div>
-              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="productsBannerTitle_bn" placeholder="ELTRON PRIVATE Ltd. — পণ্য ও গ্যালারি" /></div>
+              <div><label>Banner Title (English)</label><input id="productsBannerTitle_en" /></div>
+              <div><label>ব্যানার শিরোনাম (বাংলা)</label><input id="productsBannerTitle_bn" /></div>
               <div><label>Hero Caption (English — optional)</label><input id="productsHeroCaption_en" /></div>
               <div><label>ছবির ক্যাপশন (বাংলা — ঐচ্ছিক)</label><input id="productsHeroCaption_bn" /></div>
               <div><label>Banner Color</label><input id="productsBannerColor" type="color" value="#0f172a" /></div>
@@ -471,11 +488,11 @@
           <button type="button" class="acc-head"><span>Portal Links & Activation Codes</span><span class="acc-arrow">▼</span></button>
           <div class="acc-body">
             <div class="grid-2">
-              <div><label>Login Label (English)</label><input id="portalLoginLabel_en" placeholder="Shareholder Login" /></div>
-              <div><label>লগইন লেবেল (বাংলা)</label><input id="portalLoginLabel_bn" placeholder="শেয়ারহোল্ডার লগইন" /></div>
+              <div><label>Login Label (English)</label><input id="portalLoginLabel_en" /></div>
+              <div><label>লগইন লেবেল (বাংলা)</label><input id="portalLoginLabel_bn" /></div>
               <div><label>Main App URL</label><input id="portalAppUrl" /></div>
-              <div><label>Apply Label (English)</label><input id="portalApplyLabel_en" placeholder="Share Application Form" /></div>
-              <div><label>আবেদন লেবেল (বাংলা)</label><input id="portalApplyLabel_bn" placeholder="শেয়ার আবেদন ফরম" /></div>
+              <div><label>Apply Label (English)</label><input id="portalApplyLabel_en" /></div>
+              <div><label>আবেদন লেবেল (বাংলা)</label><input id="portalApplyLabel_bn" /></div>
               <div><label>Application Form URL</label><input id="portalApplyUrl" /></div>
             </div>
             <hr style="margin:18px 0;" />
@@ -559,7 +576,10 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    let state = { businessAreas: [], businessLines: [], cycleItems: [], directors: [], products: [], sisterConcerns: [], activationCodes: [] };
+    let state = {
+      aboutSections: [], planSections: [], contactBoxes: [],
+      businessAreas: [], businessLines: [], cycleItems: [], directors: [], products: [], sisterConcerns: [], activationCodes: []
+    };
     const collapsed = {};
     const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {}).filter(Boolean);
 
@@ -677,7 +697,7 @@
       renderDynamicLists();
     }
 
-    function itemCardShell(listName, i, total, labelText, bodyHtml, extraLeft = "") {
+    function itemCardShell(listName, i, total, labelText, bodyHtml) {
       const col = isCollapsed(listName, i);
       return `
         <div class="item-card">
@@ -691,15 +711,38 @@
               <button type="button" class="btn btn-danger" data-del="${listName}:${i}">Delete</button>
             </div>
           </div>
-          <div class="item-body ${col ? "collapsed" : ""}">
-            ${bodyHtml}
-            <div class="item-toolbar"><div>${extraLeft}</div></div>
-          </div>
+          <div class="item-body ${col ? "collapsed" : ""}">${bodyHtml}</div>
         </div>
       `;
     }
 
+    function renderSectionEditor(listName, targetId) {
+      const arr = state[listName];
+      document.getElementById(targetId).innerHTML = arr.map((s, i) => itemCardShell(
+        listName, i, arr.length, s.title_en || s.title_bn || "Section",
+        `<div class="grid-2">
+          <input value="${s.title_en || ""}" placeholder="Headline (English)" data-arr="${listName}" data-i="${i}" data-k="title_en" />
+          <input value="${s.title_bn || ""}" placeholder="হেডলাইন (বাংলা)" data-arr="${listName}" data-i="${i}" data-k="title_bn" />
+          <textarea placeholder="Paragraph (English)" data-arr="${listName}" data-i="${i}" data-k="body_en">${s.body_en || ""}</textarea>
+          <textarea placeholder="প্যারাগ্রাফ (বাংলা)" data-arr="${listName}" data-i="${i}" data-k="body_bn">${s.body_bn || ""}</textarea>
+        </div>`
+      )).join("");
+    }
+
     function renderDynamicLists() {
+      renderSectionEditor("aboutSections", "aboutSecList");
+      renderSectionEditor("planSections", "planSecList");
+
+      document.getElementById("contactList").innerHTML = state.contactBoxes.map((c, i) => itemCardShell(
+        "contactBoxes", i, state.contactBoxes.length, c.label_en || c.label_bn || "Info Box",
+        `<div class="grid-2">
+          <input value="${c.label_en || ""}" placeholder="Label (English — e.g. BIN)" data-arr="contactBoxes" data-i="${i}" data-k="label_en" />
+          <input value="${c.label_bn || ""}" placeholder="লেবেল (বাংলা — যেমন বিআইএন)" data-arr="contactBoxes" data-i="${i}" data-k="label_bn" />
+          <input value="${c.value_en || ""}" placeholder="Value (English)" data-arr="contactBoxes" data-i="${i}" data-k="value_en" />
+          <input value="${c.value_bn || ""}" placeholder="মান (বাংলা)" data-arr="contactBoxes" data-i="${i}" data-k="value_bn" />
+        </div>`
+      )).join("");
+
       document.getElementById("codeList").innerHTML = state.activationCodes.map((c, i) => `
         <div class="item-card">
           <div class="item-head">
@@ -729,29 +772,11 @@
           <input type="color" value="${sc.color || "#1e293b"}" data-arr="sisterConcerns" data-i="${i}" data-k="color" />
           <input value="${sc.caption_en || ""}" placeholder="Caption (English — optional)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_en" />
           <input value="${sc.caption_bn || ""}" placeholder="ক্যাপশন (বাংলা — ঐচ্ছিক)" data-arr="sisterConcerns" data-i="${i}" data-k="caption_bn" />
-          <select data-arr="sisterConcerns" data-i="${i}" data-k="position">
-            <option value="bottom-left" ${(sc.position || "bottom-left") === "bottom-left" ? "selected" : ""}>Bottom Left</option>
-            <option value="bottom-center" ${sc.position === "bottom-center" ? "selected" : ""}>Bottom Center</option>
-            <option value="bottom-right" ${sc.position === "bottom-right" ? "selected" : ""}>Bottom Right</option>
-            <option value="top-left" ${sc.position === "top-left" ? "selected" : ""}>Top Left</option>
-            <option value="top-center" ${sc.position === "top-center" ? "selected" : ""}>Top Center</option>
-            <option value="top-right" ${sc.position === "top-right" ? "selected" : ""}>Top Right</option>
-            <option value="center" ${sc.position === "center" ? "selected" : ""}>Center</option>
-          </select>
+          <input type="file" accept="image/*" data-file="sisterConcerns:${i}" />
         </div>
         <div class="grid-2" style="margin-top:8px;">
-          <textarea placeholder="Dialogue / Description (English — optional)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_en">${sc.dialog_en || ""}</textarea>
-          <textarea placeholder="ডায়ালগ / বিবরণ (বাংলা — ঐচ্ছিক)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_bn">${sc.dialog_bn || ""}</textarea>
-        </div>
-        <div class="grid-3" style="margin-top:8px;">
-          <select data-arr="sisterConcerns" data-i="${i}" data-k="imgWidth">
-            <option value="100%" ${(sc.imgWidth || "100%") === "100%" ? "selected" : ""}>Full (100%)</option>
-            <option value="75%" ${sc.imgWidth === "75%" ? "selected" : ""}>75%</option>
-            <option value="50%" ${sc.imgWidth === "50%" ? "selected" : ""}>50%</option>
-            <option value="35%" ${sc.imgWidth === "35%" ? "selected" : ""}>35%</option>
-          </select>
-          <input type="number" min="120" max="520" value="${sc.imgHeight || 260}" data-arr="sisterConcerns" data-i="${i}" data-k="imgHeight" />
-          <input type="file" accept="image/*" data-file="sisterConcerns:${i}" />
+          <textarea placeholder="Dialogue / Description (English)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_en">${sc.dialog_en || ""}</textarea>
+          <textarea placeholder="ডায়ালগ / বিবরণ (বাংলা)" data-arr="sisterConcerns" data-i="${i}" data-k="dialog_bn">${sc.dialog_bn || ""}</textarea>
         </div>
         <input value="${sc.photo || ""}" placeholder="Photo URL" data-arr="sisterConcerns" data-i="${i}" data-k="photo" style="margin-top:8px;" />
         ${sc.photo ? `<div class="preview-box"><img src="${sc.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="sisterConcerns:${i}">Clear Photo</button></div>` : ""}`
@@ -770,8 +795,6 @@
         `<div class="grid-2">
           <input value="${b.title_en || ""}" placeholder="Sector (English)" data-arr="businessLines" data-i="${i}" data-k="title_en" />
           <input value="${b.title_bn || ""}" placeholder="খাতের নাম (বাংলা)" data-arr="businessLines" data-i="${i}" data-k="title_bn" />
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
           <textarea placeholder="Details (English)" data-arr="businessLines" data-i="${i}" data-k="desc_en">${b.desc_en || ""}</textarea>
           <textarea placeholder="বিস্তারিত (বাংলা)" data-arr="businessLines" data-i="${i}" data-k="desc_bn">${b.desc_bn || ""}</textarea>
         </div>`
@@ -782,19 +805,14 @@
         `<div class="grid-2">
           <input value="${c.step || i + 1}" placeholder="Step" data-arr="cycleItems" data-i="${i}" data-k="step" />
           <input value="${c.order || i + 1}" type="number" placeholder="Order" data-arr="cycleItems" data-i="${i}" data-k="order" />
-          <input value="${c.title_en || ""}" placeholder="Title (English — optional)" data-arr="cycleItems" data-i="${i}" data-k="title_en" />
-          <input value="${c.title_bn || ""}" placeholder="শিরোনাম (বাংলা — ঐচ্ছিক)" data-arr="cycleItems" data-i="${i}" data-k="title_bn" />
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <textarea placeholder="Details (English — optional)" data-arr="cycleItems" data-i="${i}" data-k="desc_en">${c.desc_en || ""}</textarea>
-          <textarea placeholder="বিস্তারিত (বাংলা — ঐচ্ছিক)" data-arr="cycleItems" data-i="${i}" data-k="desc_bn">${c.desc_bn || ""}</textarea>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
+          <input value="${c.title_en || ""}" placeholder="Title (English)" data-arr="cycleItems" data-i="${i}" data-k="title_en" />
+          <input value="${c.title_bn || ""}" placeholder="শিরোনাম (বাংলা)" data-arr="cycleItems" data-i="${i}" data-k="title_bn" />
+          <textarea placeholder="Details (English)" data-arr="cycleItems" data-i="${i}" data-k="desc_en">${c.desc_en || ""}</textarea>
+          <textarea placeholder="বিস্তারিত (বাংলা)" data-arr="cycleItems" data-i="${i}" data-k="desc_bn">${c.desc_bn || ""}</textarea>
           <input type="file" accept="image/*" data-file="cycleItems:${i}" />
           <input value="${c.photo || ""}" placeholder="Photo URL" data-arr="cycleItems" data-i="${i}" data-k="photo" />
         </div>
-        ${c.photo ? `<div class="preview-box"><img src="${c.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="cycleItems:${i}">Clear Photo</button></div>` : ""}`,
-        `<label style="margin:0;"><input type="checkbox" ${c.visible !== false ? "checked" : ""} data-vis="cycleItems:${i}" style="width:auto;" /> Visible</label>`
+        ${c.photo ? `<div class="preview-box"><img src="${c.photo}" class="preview-thumb" alt="" /><button type="button" class="btn btn-danger" data-clearphoto="cycleItems:${i}">Clear Photo</button></div>` : ""}`
       )).join("");
 
       document.getElementById("dirList").innerHTML = state.directors.map((d, i) => itemCardShell(
@@ -807,14 +825,10 @@
           <input value="${d.name_bn || d.name || ""}" placeholder="নাম (বাংলা)" data-arr="directors" data-i="${i}" data-k="name_bn" />
           <input value="${d.messageTitle_en || ""}" placeholder="Message Title (English)" data-arr="directors" data-i="${i}" data-k="messageTitle_en" />
           <input value="${d.messageTitle_bn || ""}" placeholder="বাণীর শিরোনাম (বাংলা)" data-arr="directors" data-i="${i}" data-k="messageTitle_bn" />
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
           <textarea placeholder="Profile (English)" data-arr="directors" data-i="${i}" data-k="profile_en">${d.profile_en || ""}</textarea>
           <textarea placeholder="প্রোফাইল (বাংলা)" data-arr="directors" data-i="${i}" data-k="profile_bn">${d.profile_bn || ""}</textarea>
           <textarea placeholder="Message (English)" data-arr="directors" data-i="${i}" data-k="message_en">${d.message_en || ""}</textarea>
           <textarea placeholder="বাণী (বাংলা)" data-arr="directors" data-i="${i}" data-k="message_bn">${d.message_bn || ""}</textarea>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
           <input type="file" accept="image/*" data-file="directors:${i}" />
           <input value="${d.photo || ""}" placeholder="Photo URL" data-arr="directors" data-i="${i}" data-k="photo" />
         </div>
@@ -826,15 +840,11 @@
         `<div class="grid-2">
           <input value="${p.name_en || ""}" placeholder="Name (English)" data-arr="products" data-i="${i}" data-k="name_en" />
           <input value="${p.name_bn || p.name || ""}" placeholder="নাম (বাংলা)" data-arr="products" data-i="${i}" data-k="name_bn" />
-          <input list="categorySuggestions" value="${p.category_en || p.category || ""}" placeholder="Category (English — Laptop, Bulb, Fan)" data-arr="products" data-i="${i}" data-k="category_en" />
-          <input list="categorySuggestions" value="${p.category_bn || ""}" placeholder="ক্যাটাগরি (বাংলা — ঐচ্ছিক)" data-arr="products" data-i="${i}" data-k="category_bn" />
+          <input list="categorySuggestions" value="${p.category_en || p.category || ""}" placeholder="Category (English)" data-arr="products" data-i="${i}" data-k="category_en" />
+          <input list="categorySuggestions" value="${p.category_bn || ""}" placeholder="ক্যাটাগরি (বাংলা)" data-arr="products" data-i="${i}" data-k="category_bn" />
           <input value="${p.order || i + 1}" type="number" placeholder="Order" data-arr="products" data-i="${i}" data-k="order" />
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
           <textarea placeholder="Description (English)" data-arr="products" data-i="${i}" data-k="desc_en">${p.desc_en || ""}</textarea>
           <textarea placeholder="বিস্তারিত (বাংলা)" data-arr="products" data-i="${i}" data-k="desc_bn">${p.desc_bn || p.desc || ""}</textarea>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
           <input type="file" accept="image/*" data-file="products:${i}" />
           <input value="${p.photo || ""}" placeholder="Photo URL" data-arr="products" data-i="${i}" data-k="photo" />
         </div>
@@ -847,7 +857,6 @@
       });
       document.querySelectorAll("[data-copycode]").forEach(b => b.onclick = () => { navigator.clipboard?.writeText(state.activationCodes[Number(b.dataset.copycode)]?.code || ""); showToast("Copied"); });
       document.querySelectorAll("[data-toggle]").forEach(b => { const [arr, i] = b.dataset.toggle.split(":"); b.onclick = () => toggleCollapse(arr, Number(i)); });
-      document.querySelectorAll("[data-vis]").forEach(el => { const [arr, i] = el.dataset.vis.split(":"); el.onchange = () => { state[arr][i].visible = el.checked; }; });
       document.querySelectorAll("[data-clearphoto]").forEach(b => { const [arr, i] = b.dataset.clearphoto.split(":"); b.onclick = () => { state[arr][Number(i)].photo = ""; renderDynamicLists(); }; });
       document.querySelectorAll("[data-file]").forEach(el => {
         const [arr, i] = el.dataset.file.split(":");
@@ -858,7 +867,10 @@
       document.querySelectorAll("[data-del]").forEach(b => { const [arr, i] = b.dataset.del.split(":"); b.onclick = () => { if (!confirm("Delete?")) return; state[arr].splice(Number(i), 1); renderDynamicLists(); }; });
     }
 
-    const addConcern = () => { state.sisterConcerns.push({ name_en: "", name_bn: "", caption_en: "", caption_bn: "", dialog_en: "", dialog_bn: "", color: "#1e293b", position: "bottom-left", imgWidth: "100%", imgHeight: 260, photo: "", order: state.sisterConcerns.length + 1 }); renderDynamicLists(); };
+    const addAboutSec = () => { state.aboutSections.push({ title_en: "", title_bn: "", body_en: "", body_bn: "", order: state.aboutSections.length + 1 }); renderDynamicLists(); };
+    const addPlanSec = () => { state.planSections.push({ title_en: "", title_bn: "", body_en: "", body_bn: "", order: state.planSections.length + 1 }); renderDynamicLists(); };
+    const addContact = () => { state.contactBoxes.push({ label_en: "", label_bn: "", value_en: "", value_bn: "", order: state.contactBoxes.length + 1 }); renderDynamicLists(); };
+    const addConcern = () => { state.sisterConcerns.push({ name_en: "", name_bn: "", caption_en: "", caption_bn: "", dialog_en: "", dialog_bn: "", color: "#1e293b", photo: "", order: state.sisterConcerns.length + 1 }); renderDynamicLists(); };
     const addArea = () => { state.businessAreas.push({ name_en: "", name_bn: "", order: state.businessAreas.length + 1 }); renderDynamicLists(); };
     const addBiz = () => { state.businessLines.push({ title_en: "", title_bn: "", desc_en: "", desc_bn: "", order: state.businessLines.length + 1 }); renderDynamicLists(); };
     const addCycle = () => { state.cycleItems.push({ step: state.cycleItems.length + 1, order: state.cycleItems.length + 1, visible: true }); renderDynamicLists(); };
@@ -866,6 +878,9 @@
     const addProd = () => { state.products.push({ order: state.products.length + 1 }); renderDynamicLists(); };
     const genCode = () => { state.activationCodes.unshift({ code: `ELT-${Math.floor(100000 + Math.random() * 900000)}`, note: "", status: "active" }); renderDynamicLists(); showToast("Code generated ✓"); };
 
+    document.getElementById("btnAddAboutSec").onclick = addAboutSec;
+    document.getElementById("btnAddPlanSec").onclick = addPlanSec;
+    document.getElementById("btnAddContact").onclick = addContact;
     document.getElementById("btnAddConcern").onclick = addConcern;
     document.getElementById("btnAddArea").onclick = addArea;
     document.getElementById("btnAddBiz").onclick = addBiz;
@@ -876,12 +891,12 @@
 
     document.querySelectorAll("[data-quickadd]").forEach(b => b.onclick = () => {
       const t = b.dataset.quickadd;
+      if (t === "aboutSec") { addAboutSec(); openTabAndAcc("about", "acc-about-sections"); }
+      if (t === "planSec") { addPlanSec(); openTabAndAcc("plans", "acc-plans-sections"); }
+      if (t === "contact") { addContact(); openTabAndAcc("about", "acc-about-contacts"); }
       if (t === "concern") { addConcern(); openTabAndAcc("home", "acc-home-concern"); }
-      if (t === "cycle") { addCycle(); openTabAndAcc("home", "acc-home-cycle"); }
       if (t === "director") { addDir(); openTabAndAcc("directors", null); }
       if (t === "product") { addProd(); openTabAndAcc("products", null); }
-      if (t === "area") { addArea(); openTabAndAcc("about", "acc-about-areas"); }
-      if (t === "biz") { addBiz(); openTabAndAcc("about", "acc-about-areas"); }
       if (t === "code") { genCode(); openTabAndAcc("portal", null); }
     });
 
@@ -948,6 +963,9 @@
       document.getElementById("cycleLayout").value = meta.layout || "grid";
       document.getElementById("combinedPhoto").value = meta.combinedPhoto || "";
 
+      state.aboutSections = toArr(d.aboutSections);
+      state.planSections = toArr(d.planSections);
+      state.contactBoxes = toArr(d.contactBoxes);
       state.sisterConcerns = toArr(d.sisterConcerns || d.systemConcerns);
       state.businessAreas = toArr(d.businessAreas);
       state.businessLines = toArr(d.businessLines);
@@ -1008,6 +1026,9 @@
             layout: document.getElementById("cycleLayout").value,
             combinedPhoto: document.getElementById("combinedPhoto").value
           },
+          aboutSections: state.aboutSections,
+          planSections: state.planSections,
+          contactBoxes: state.contactBoxes,
           sisterConcerns: state.sisterConcerns,
           businessAreas: state.businessAreas,
           businessLines: state.businessLines,
