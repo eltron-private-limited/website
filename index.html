@@ -26,6 +26,12 @@
     .page { display:none; }
     .page.active { display:block; }
 
+    /* প্রতিটি পেজের শুরুতে হেডার ব্যানার + বড় ফ্রন্ট ছবি */
+    .page-banner { background:#0f172a; color:#fff; border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .page-banner img { height:38px; background:#fff; padding:4px 8px; border-radius:8px; object-fit:contain; filter:var(--img-filter); }
+    .page-banner-title { margin:0; font-size:clamp(16px,3.2vw,24px); font-weight:700; }
+    .page-hero-img { width:100%; max-height:380px; object-fit:cover; border-radius:14px; margin-bottom:18px; display:block; cursor:pointer; box-shadow:0 10px 24px rgba(15,23,42,.12); filter:var(--img-filter); }
+
     /* মূল হিরো ছবি সবসময় সবার উপরে */
     .hero { position:relative; overflow:hidden; background-color:#0f172a; background-image:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:26px 22px; border-radius:16px; display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-height:220px; background-size:cover; background-position:center; box-shadow:0 12px 30px rgba(15,23,42,.18); cursor:pointer; }
     .hero.has-wall::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(11,18,32,.72),rgba(15,23,42,.62)); z-index:0; }
@@ -36,7 +42,6 @@
     #heroDesc { margin:0 0 6px; color:#f1f5f9; max-width:720px; line-height:1.55; }
     #heroDetail { margin:0; color:#e2e8f0; max-width:760px; font-size:14px; line-height:1.6; }
 
-    /* হিরো ছবির নিচে বাম পাশে সিস্টার কনসার্ন মেনু + পাশে মুভেবল ছবি ও ডায়ালগ */
     .home-grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:20px; }
     @media (min-width:860px) {
       .home-grid.has-concerns.side-left { grid-template-columns:250px 1fr; align-items:start; }
@@ -68,6 +73,15 @@
     .gallery-cap { padding:6px 8px; font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .stack-col { display:flex; flex-direction:column; gap:16px; }
     .empty { text-align:center; padding:36px 16px; color:var(--muted); border:1px dashed var(--border); border-radius:12px; background:rgba(255,255,255,.96); }
+
+    /* ক্যাটাগরি ফিল্টার ও গ্রুপ সেকশন */
+    .cat-filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .cat-pill { background:#fff; border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; color:var(--text); }
+    .cat-pill.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .cat-group { background:rgba(255,255,255,.96); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:18px; }
+    .cat-group-head { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--accent); padding-bottom:8px; margin-bottom:12px; }
+    .cat-group-title { margin:0; font-size:17px; font-weight:700; }
+    .cat-count { font-size:12px; background:#f1f5f9; border:1px solid var(--border); padding:3px 10px; border-radius:999px; font-weight:600; }
 
     .bottom-custom-wrap { margin-top:20px; text-align:center; }
     .bottom-custom-wrap img { max-width:100%; max-height:140px; object-fit:cover; border-radius:10px; display:block; margin:0 auto 8px; filter:var(--img-filter); }
@@ -147,7 +161,6 @@
 
   <main>
     <section id="page-home" class="page active">
-      <!-- ১. মূল হিরো ছবি ও শিরোনাম সবসময় সবার উপরে -->
       <div id="heroBox" class="hero">
         <img id="heroLogo" src="assets/logo.png" alt="ELTRON Logo" />
         <div>
@@ -157,7 +170,6 @@
         </div>
       </div>
 
-      <!-- ২. হিরো ছবির নিচে বাম পাশে সিস্টার কনসার্ন মেনু এবং ডান পাশে কন্টেন্ট/ছবি -->
       <div id="homeGrid" class="home-grid">
         <aside id="concernPanel" class="concern-panel" style="display:none;">
           <h3 id="concernHeading" class="concern-heading">আওয়ার সিস্টার কনসার্ন</h3>
@@ -216,11 +228,21 @@
     </section>
 
     <section id="page-directors" class="page">
-      <h2 id="lblDirectorsTitle" style="margin-top:0;">পরিচালনা পর্ষদ / ডিরেক্টরস</h2>
+      <div class="page-banner" id="dirBanner">
+        <img class="page-banner-logo" src="assets/logo.png" alt="" />
+        <h2 class="page-banner-title" id="dirBannerTitle">ELTRON PRIVATE Ltd.</h2>
+      </div>
+      <img id="dirHeroImg" class="page-hero-img" src="" alt="" style="display:none;" />
+      <h3 id="lblDirectorsTitle" style="margin:0 0 12px;">পরিচালনা পর্ষদ / ডিরেক্টরস</h3>
       <div id="directorsList" style="display:grid;gap:16px;"></div>
     </section>
 
     <section id="page-plans" class="page">
+      <div class="page-banner" id="plansBanner">
+        <img class="page-banner-logo" src="assets/logo.png" alt="" />
+        <h2 class="page-banner-title" id="plansBannerTitle">ELTRON PRIVATE Ltd.</h2>
+      </div>
+      <img id="plansHeroImg" class="page-hero-img" src="" alt="" style="display:none;" />
       <div id="plansGrid" class="grid-2">
         <div class="card"><h3 id="lblMission">মিশন</h3><p id="missionText"></p></div>
         <div class="card"><h3 id="lblVision">ভিশন</h3><p id="visionText"></p></div>
@@ -230,8 +252,14 @@
     </section>
 
     <section id="page-products" class="page">
-      <h2 id="lblProductsTitle" style="margin-top:0;">পণ্য ও গ্যালারি</h2>
-      <div id="productsList" class="gallery-grid"></div>
+      <div class="page-banner" id="productsBanner">
+        <img class="page-banner-logo" src="assets/logo.png" alt="" />
+        <h2 class="page-banner-title" id="productsBannerTitle">ELTRON PRIVATE Ltd.</h2>
+      </div>
+      <img id="productsHeroImg" class="page-hero-img" src="" alt="" style="display:none;" />
+      <h3 id="lblProductsTitle" style="margin:0 0 10px;">পণ্য ও গ্যালারি</h3>
+      <div id="catFilterBar" class="cat-filter-bar"></div>
+      <div id="productsList"></div>
     </section>
   </main>
 
@@ -298,6 +326,7 @@
     };
 
     let lang = "bn";
+    let activeCategory = "__ALL__";
     let modalList = [];
     let modalIndex = -1;
     let zoom = 1;
@@ -309,11 +338,15 @@
       heroDesc_bn: "", heroDesc_en: "", heroDetail_bn: "", heroDetail_en: "",
       bottomLine_bn: "", bottomLine_en: "", bottomLineColor: "#0f172a", bottomBannerImg: "",
       aboutBannerTitle_bn: "", aboutBannerTitle_en: "", aboutBannerColor: "#0f172a", aboutHeroPhoto: "",
+      dirBannerTitle_bn: "", dirBannerTitle_en: "", dirBannerColor: "#0f172a", dirHeroPhoto: "",
+      plansBannerTitle_bn: "", plansBannerTitle_en: "", plansBannerColor: "#0f172a", plansHeroPhoto: "",
+      productsBannerTitle_bn: "", productsBannerTitle_en: "", productsBannerColor: "#0f172a", productsHeroPhoto: "",
       footerText_bn: "© ২০২৭ এলট্রন প্রাইভেট লিমিটেড। সর্বস্বত্ব সংরক্ষিত।",
       footerText_en: "© 2027 Eltron Private Limited. All rights reserved.",
       footerStaticOnly: true,
       missionVisionStack: true,
       productGalleryMode: "gallery",
+      groupProductsByCategory: true,
       portalLinks: {
         loginLabel_bn: "শেয়ারহোল্ডার লগইন", loginLabel_en: "Shareholder Login",
         appUrl: "https://app.eltronbd.com",
@@ -368,20 +401,17 @@
         document.getElementById("gateMsg").textContent = lang === "bn" ? "ইউজার আইডি ও পাসওয়ার্ড দিন।" : "Enter User ID and Password.";
         return;
       }
-      const target = (siteData.portalLinks?.appUrl || "https://app.eltronbd.com") + "?prefill=" + encodeURIComponent(uid);
-      window.open(target, "_blank", "noopener");
+      window.open((siteData.portalLinks?.appUrl || "https://app.eltronbd.com") + "?prefill=" + encodeURIComponent(uid), "_blank", "noopener");
     });
 
     document.getElementById("btnGateCodeGo").addEventListener("click", () => {
       const code = document.getElementById("gateCodeInput").value.trim().toUpperCase();
-      const codes = toArr(siteData.activationCodes);
-      const valid = codes.some(c => String(c.code || "").trim().toUpperCase() === code && (c.status || "active") === "active");
+      const valid = toArr(siteData.activationCodes).some(c => String(c.code || "").trim().toUpperCase() === code && (c.status || "active") === "active");
       if (!valid) {
         document.getElementById("gateMsg").textContent = lang === "bn" ? "সঠিক বা সক্রিয় অ্যাক্টিভেশন কোড দিন।" : "Invalid or inactive activation code.";
         return;
       }
-      const target = (siteData.portalLinks?.applyUrl || "https://apply.eltronbd.com") + "?code=" + encodeURIComponent(code);
-      window.open(target, "_blank", "noopener");
+      window.open((siteData.portalLinks?.applyUrl || "https://apply.eltronbd.com") + "?code=" + encodeURIComponent(code), "_blank", "noopener");
     });
 
     document.getElementById("langToggle").addEventListener("click", () => {
@@ -439,6 +469,25 @@
       root.setProperty("--dir-fit", dm.objectFit || "cover");
     }
 
+    function bindPageBanner(bannerId, titleId, imgId, titleKey, colorKey, photoKey, fallbackTitle) {
+      const logo = (siteData.logo || "").trim() || "assets/logo.png";
+      const banner = document.getElementById(bannerId);
+      const titleEl = document.getElementById(titleId);
+      const imgEl = document.getElementById(imgId);
+      const title = pick(siteData, titleKey) || fallbackTitle;
+      banner.querySelector(".page-banner-logo").src = logo;
+      banner.style.backgroundColor = siteData[colorKey] || "#0f172a";
+      titleEl.textContent = title;
+      const photo = (siteData[photoKey] || "").trim();
+      if (photo) {
+        imgEl.src = photo;
+        imgEl.style.display = "block";
+        imgEl.onclick = () => openModal([{ title, photo, fields: [{ lbl: siteData.companyName_bn || "ELTRON PRIVATE Ltd.", val: title }] }], 0);
+      } else {
+        imgEl.style.display = "none";
+      }
+    }
+
     function render() {
       applyTheme();
       const t = (k) => siteData[`${k}_${lang}`] || siteData[`${k}_bn`] || siteData[`${k}_en`] || "";
@@ -474,6 +523,11 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.textContent = b.dataset[lang]);
       document.getElementById("companyName").textContent = t("companyName");
       document.getElementById("heroTitle").textContent = t("companyName");
+
+      /* ডিরেক্টরস, মিশন ও ভিশন, পণ্য ও গ্যালারি — প্রতিটিতে হেডার ব্যানার + বড় ছবি */
+      bindPageBanner("dirBanner", "dirBannerTitle", "dirHeroImg", "dirBannerTitle", "dirBannerColor", "dirHeroPhoto", `${t("companyName")} — ${lang === "bn" ? "পরিচালনা পর্ষদ" : "Board of Directors"}`);
+      bindPageBanner("plansBanner", "plansBannerTitle", "plansHeroImg", "plansBannerTitle", "plansBannerColor", "plansHeroPhoto", `${t("companyName")} — ${lang === "bn" ? "মিশন ও ভিশন" : "Mission & Vision"}`);
+      bindPageBanner("productsBanner", "productsBannerTitle", "productsHeroImg", "productsBannerTitle", "productsBannerColor", "productsHeroPhoto", `${t("companyName")} — ${lang === "bn" ? "পণ্য ও গ্যালারি" : "Products & Gallery"}`);
 
       const aboutTitle = pick(siteData, "aboutBannerTitle") || t("companyName");
       const aboutTitleEl = document.getElementById("aboutCompanyTitle");
@@ -539,7 +593,7 @@
       document.getElementById("lblDirectorsTitle").textContent = lang === "bn" ? "পরিচালনা পর্ষদ / ডিরেক্টরস" : "Board of Directors";
       document.getElementById("lblProductsTitle").textContent = lang === "bn" ? "পণ্য ও গ্যালারি" : "Products & Gallery";
 
-      /* বাম পাশে পরিষ্কার সিস্টার কনসার্ন মেনু (আন্ডারলাইনসহ) + আলাদা মুভেবল ছবি ও ডায়ালগ */
+      /* সিস্টার কনসার্ন মেনু ও মুভেবল ছবি */
       const cMeta = siteData.concernMeta || {};
       const rawConcerns = toArr(siteData.sisterConcerns || siteData.systemConcerns).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       const concerns = rawConcerns.filter(sc => (pick(sc, "name") || pick(sc, "text") || pick(sc, "caption") || sc.photo));
@@ -566,10 +620,7 @@
           photo: sc.photo || "",
           fields: [{ lbl: lang === "bn" ? "বিবরণ" : "Details", val: pick(sc, "dialog") || pick(sc, "text") }]
         }));
-
-        document.getElementById("concernList").querySelectorAll("[data-scmenu]").forEach(el => {
-          el.addEventListener("click", () => openModal(scModal, Number(el.dataset.scmenu)));
-        });
+        document.getElementById("concernList").querySelectorAll("[data-scmenu]").forEach(el => el.addEventListener("click", () => openModal(scModal, Number(el.dataset.scmenu))));
 
         const mediaConcerns = concerns.filter(sc => sc.photo || pick(sc, "caption") || pick(sc, "dialog"));
         if (mediaConcerns.length) {
@@ -603,7 +654,7 @@
         homeGrid.className = "home-grid";
       }
 
-      /* খালি ধাপ বাদ দিয়ে শুধু তথ্যযুক্ত সাইকেল আইটেম দেখানো */
+      /* সাইকেল আইটেম */
       const meta = siteData.homeCycleMeta || {};
       const layout = meta.layout || "grid";
       const cycleItems = toArr(siteData.cycleItems)
@@ -663,6 +714,7 @@
         showcase.style.display = "none";
       }
 
+      /* ডিরেক্টরস */
       const dirs = toArr(siteData.directors).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       const dirBox = document.getElementById("directorsList");
       dirBox.innerHTML = dirs.length ? dirs.map((d, idx) => {
@@ -690,32 +742,80 @@
       }));
       dirBox.querySelectorAll("[data-didx]").forEach(el => el.addEventListener("click", () => openModal(dirModal, Number(el.dataset.didx))));
 
+      /* পণ্য ও গ্যালারি — ক্যাটাগরি অনুযায়ী গ্রুপিং (ল্যাপটপ, বাল্ব, ফ্যান একসাথে) */
       const prods = toArr(siteData.products).sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       const prodBox = document.getElementById("productsList");
+      const filterBar = document.getElementById("catFilterBar");
       const isGallery = (siteData.productGalleryMode || "gallery") === "gallery";
-      prodBox.className = isGallery ? "gallery-grid" : "grid-2";
-      prodBox.innerHTML = prods.length ? prods.map((p, idx) => isGallery ? `
-        <div class="gallery-tile" data-pidx="${idx}">
-          ${p.photo ? `<img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" />` : `<div style="height:125px;background:#f1f5f9;"></div>`}
-          <div class="gallery-cap">${pick(p, "name") || ""}</div>
-        </div>
-      ` : `
-        <div class="card" data-pidx="${idx}" style="cursor:pointer;">
-          ${p.photo ? `<div class="media-box" style="margin-bottom:12px;border-radius:10px;"><img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" /></div>` : ""}
-          <h3 style="margin:0 0 6px;">${pick(p, "name")}</h3>
-          ${pick(p, "category") ? `<div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px;">${pick(p, "category")}</div>` : ""}
-          <p class="muted" style="margin:0;line-height:1.55;">${pick(p, "desc")}</p>
-        </div>
-      `).join("") : `<div class="empty">${lang === "bn" ? "কোনো পণ্য যুক্ত করা হয়নি।" : "No products yet."}</div>`;
+      const groupByCat = siteData.groupProductsByCategory !== false;
 
-      const prodModal = prods.map(p => ({
+      if (!prods.length) {
+        filterBar.innerHTML = "";
+        prodBox.innerHTML = `<div class="empty">${lang === "bn" ? "কোনো পণ্য যুক্ত করা হয়নি।" : "No products yet."}</div>`;
+        return;
+      }
+
+      const groupsMap = new Map();
+      prods.forEach((p, globalIdx) => {
+        const cat = (pick(p, "category") || (lang === "bn" ? "অন্যান্য" : "General")).trim();
+        if (!groupsMap.has(cat)) groupsMap.set(cat, []);
+        groupsMap.get(cat).push({ ...p, _globalIdx: globalIdx });
+      });
+
+      const cats = Array.from(groupsMap.keys());
+      if (activeCategory !== "__ALL__" && !groupsMap.has(activeCategory)) activeCategory = "__ALL__";
+
+      filterBar.innerHTML = [
+        `<button type="button" class="cat-pill ${activeCategory === "__ALL__" ? "active" : ""}" data-cat="__ALL__">${lang === "bn" ? "সব ক্যাটাগরি" : "All"} (${prods.length})</button>`,
+        ...cats.map(c => `<button type="button" class="cat-pill ${activeCategory === c ? "active" : ""}" data-cat="${c.replace(/"/g, "&quot;")}">${c} (${groupsMap.get(c).length})</button>`)
+      ].join("");
+
+      filterBar.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.onclick = () => { activeCategory = btn.dataset.cat; render(); };
+      });
+
+      const modalAll = prods.map(p => ({
         title: pick(p, "name"), photo: p.photo || "",
         fields: [
           { lbl: lang === "bn" ? "ধরণ" : "Category", val: pick(p, "category") },
           { lbl: lang === "bn" ? "বিস্তারিত" : "Details", val: pick(p, "desc") }
         ]
       }));
-      prodBox.querySelectorAll("[data-pidx]").forEach(el => el.addEventListener("click", () => openModal(prodModal, Number(el.dataset.pidx))));
+
+      const renderItems = (list) => list.map(p => isGallery ? `
+        <div class="gallery-tile" data-pidx="${p._globalIdx}">
+          ${p.photo ? `<img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" />` : `<div style="height:125px;background:#f1f5f9;"></div>`}
+          <div class="gallery-cap">${pick(p, "name") || ""}</div>
+        </div>
+      ` : `
+        <div class="card" data-pidx="${p._globalIdx}" style="cursor:pointer;">
+          ${p.photo ? `<div class="media-box" style="margin-bottom:12px;border-radius:10px;"><img src="${p.photo}" alt="${pick(p, "name")}" loading="lazy" /></div>` : ""}
+          <h3 style="margin:0 0 6px;">${pick(p, "name")}</h3>
+          ${pick(p, "category") ? `<div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px;">${pick(p, "category")}</div>` : ""}
+          <p class="muted" style="margin:0;line-height:1.55;">${pick(p, "desc")}</p>
+        </div>
+      `).join("");
+
+      const visibleCats = activeCategory === "__ALL__" ? cats : [activeCategory];
+      if (groupByCat) {
+        prodBox.innerHTML = visibleCats.map(cat => {
+          const items = groupsMap.get(cat) || [];
+          return `
+            <div class="cat-group">
+              <div class="cat-group-head">
+                <h4 class="cat-group-title">${cat}</h4>
+                <span class="cat-count">${items.length}</span>
+              </div>
+              <div class="${isGallery ? "gallery-grid" : "grid-2"}">${renderItems(items)}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        const flat = visibleCats.flatMap(cat => groupsMap.get(cat) || []);
+        prodBox.innerHTML = `<div class="${isGallery ? "gallery-grid" : "grid-2"}">${renderItems(flat)}</div>`;
+      }
+
+      prodBox.querySelectorAll("[data-pidx]").forEach(el => el.addEventListener("click", () => openModal(modalAll, Number(el.dataset.pidx))));
     }
 
     render();
